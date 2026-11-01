@@ -187,6 +187,17 @@ sim.correr([
     assert.match(sim.ultimo(j).text, /Mojave/);
   }],
 
+  ['01/11: la foto nueva queda con la referencia de TELEGRAM en la planilla (la ficha la muestra) y el link de Drive se le da al subirla', async () => {
+    // (del 31/10 al 01/11 se guardaba el link de Drive: es una pagina, Telegram no la puede mandar como foto y la ficha salia sin foto)
+    const jp = persona('administrador'), j = jp.telegram_id;
+    await sim.planilla({ USUARIOS: [jp], STOCK: [bici()] });
+    await ir(sim.boton(j, 'foto_B01'), sim.mensaje(j, { photo: [{ file_id: 'chica' }, { file_id: 'AgACfotoGrande' }] }));
+    await sim.esperarRed();
+    assert.strictEqual(sim.filas('STOCK')[0].foto_url, 'AgACfotoGrande');
+    assert.match(sim.ultimo(j).text, /Foto guardada/);
+    assert.match(sim.ultimo(j).text, /drive\.example\.invalid/, 'el link de Drive, para verla ahí');
+  }],
+
   ['"Consultar Stock" encuentra una busqueda de dos palabras (igual que escribir sin tocar el boton)', async () => {
     const jp = persona('administrador'), j = jp.telegram_id;
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici(), bici({ numero_serie: 'B02', marca: 'Venzo', modelo: 'Loki' })] });

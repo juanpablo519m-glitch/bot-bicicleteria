@@ -65,7 +65,23 @@ sim.correr([
       assert.ok(m, 'le tiene que llegar un mensaje al admin');
       assert.ok(/no se guardó en Drive/.test(m.text), 'le avisa: ' + String(m.text).slice(0, 120));
       assert.ok(/venció/.test(m.text), 'y le dice el motivo');
-      assert.ok(/queda la de Telegram/.test(m.text), 'y lo tranquiliza: la foto no se perdió');
+      assert.ok(/En el bot quedó igual/.test(m.text), 'y lo tranquiliza: la foto no se perdió');
+    } finally { axios.post = post; }
+  }],
+
+  ['01/11: si falla con una FACTURA, le dice la verdad: la factura no quedó guardada en ningún lado (antes decía "queda la de Telegram")', async () => {
+    const axios = require('axios');
+    const post = axios.post;
+    axios.post = async (url, ...r) => {
+      if (String(url).includes('upload/drive')) throw new Error('simulado: el permiso venció');
+      return post(url, ...r);
+    };
+    try {
+      await uploadToDrive(TG, 'factura_01-11-2026_101010.jpg', 'image/jpeg');
+      await sim.esperarRed();
+      const m = sim.ultimo(1);
+      assert.ok(/La factura no se guardó en Drive/.test(m.text) && /NO quedó guardada en ningún lado/.test(m.text), String(m.text).slice(0, 160));
+      assert.ok(!/queda la de Telegram/.test(m.text));
     } finally { axios.post = post; }
   }],
 
