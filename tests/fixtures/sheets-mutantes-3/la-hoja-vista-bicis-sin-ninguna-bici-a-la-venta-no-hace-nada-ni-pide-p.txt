@@ -1,0 +1,10 @@
+# con el motivo de Google
+  !! error: [vista rebuild] cuota agotada
+# un error sin cuerpo
+  !! error: [vista rebuild] Sin cuerpo
+# un cuerpo sin error
+  !! error: [vista rebuild] Cuerpo vacio
+# un error de red
+  !! error: [vista rebuild] socket hang up
+# la hoja VISTA_BICIS no existe en la planilla
+  !! error: [vista rebuild] Cannot read properties of undefined (reading 'properties')

@@ -1,0 +1,204 @@
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg {"responseType":"arraybuffer"}
+  .. POST https://api.groq.com/openai/v1/audio/transcriptions <formulario> "<LIMITE>\r\nContent-Disposition: form-data; name=\"file\"; filename=\"voice.ogg\"\r\nContent-Type: audio/ogg\r\n\r\narchivo\r\n<LIMITE>\r\nContent-Disposition: form-data; name=\"model\"\r\n\r\nwhisper-large-v3-turbo\r\n<LIMITE>\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\nes\r\n<LIMITE>--\r\n" {"headers":{"Authorization":"Bearer groq-de-prueba","content-type":"multipart/form-data; boundary=<LIMITE>"},"timeout":30000}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"quiero consultar el stock\"</i>"
+     (sin botones)
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"ver stock\"</i>"
+     (sin botones)
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"quiero buscar algo\"</i>"
+     (sin botones)
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"registrar un movimiento\"</i>"
+     (sin botones)
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"una entrada\"</i>"
+     (sin botones)
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"una salida\"</i>"
+     (sin botones)
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"ir al menú\"</i>"
+     (sin botones)
+  -> 301 [HTML] "Hola <b>Juan Pablo</b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"ir al inicio\"</i>"
+     (sin botones)
+  -> 301 [HTML] "Hola <b>Juan Pablo</b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"volver\"</i>"
+     (sin botones)
+  -> 301 [HTML] "Hola <b>Juan Pablo</b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"transferir una bici\"</i>"
+     (sin botones)
+  -> 301 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"una transferencia\"</i>"
+     (sin botones)
+  -> 301 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"talon\"</i>"
+     (sin botones)
+  -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"raleigh\"</i>"
+     (sin botones)
+  -> 301 [HTML] "📦 <b>8 resultados para \"raleigh\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"zzzz hola\"</i>"
+     (sin botones)
+  -> 301 [HTML] "No encontré \"zzzz hola\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "❌ No entendí el audio. Intentá escribir."
+     (sin botones)
+  sesion: "" {}
+> JuanPablo toca movimiento
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> JuanPablo manda {"voice":{"file_id":"v1"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v1"}
+  .. groq audio/transcriptions (audio)
+  -> 301 [HTML] "🎤 Entendí: <i>\"transferir\"</i>"
+     (sin botones)
+  -> 301 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> JuanPablo manda {"voice":{"file_id":"v2"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v2"}
+  -> 301 [HTML] "❌ No entendí el audio. Intentá escribir."
+     (sin botones)
+  sesion: "TRANSF2_ORIGEN" {}
+> JuanPablo manda {"voice":{"file_id":"v3"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  -> 301 [HTML] "❌ No pude obtener el audio."
+     (sin botones)
+  sesion: "TRANSF2_ORIGEN" {}
+> JuanPablo manda {"voice":{"file_id":"v4"}}
+  !! error: [tg] getFile: Telegram caido
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  -> 301 [HTML] "❌ No pude obtener el audio."
+     (sin botones)
+  sesion: "TRANSF2_ORIGEN" {}
+> JuanPablo manda {"voice":{"file_id":"v5"}}
+  -> 301 [HTML] "🎤 Transcribiendo..."
+     (sin botones)
+  .. getFile {"file_id":"v5"}
+  -> 301 [HTML] "❌ Error al transcribir: Groq caido"
+     (sin botones)
+  sesion: "TRANSF2_ORIGEN" {}
+> Desconocido manda {"voice":{"file_id":"v9"}}
+  -> 398 [HTML] "No estás registrado. Contactá al administrador."
+     (sin botones)
+  sesion: (ninguna)
+> JuanPablo toca voice_search
+  .. responde el boton (con id) ""
+  sesion: "TRANSF2_ORIGEN" {}

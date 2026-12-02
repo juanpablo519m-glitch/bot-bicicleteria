@@ -1,0 +1,155 @@
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_transf
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferencia</b>\nBuscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_PROD" {}
+> Empleado dice "zzzzz"
+  -> 302 [HTML] "❌ No encontré \"zzzzz\". Intentá con otro nombre."
+     (sin botones)
+  sesion: "MOV_TRANSF_PROD" {}
+> Empleado dice "casco sport"
+  -> 302 [HTML] "Producto: <b>Bell Casco Sport</b>\nUbicación actual: local\n\n¿A dónde lo transferís?"
+     [["🏪 Local|transf_local","🏭 Galpón|transf_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_DEST" {"numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","ubic_actual":"local"}
+> Empleado toca transf_galpon
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\nProducto: A01 - Bell Casco Sport\nDe: local → A: galpon"
+     [["✅ Confirmar|transf_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_CONF" {"numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","ubic_actual":"local","destino":"galpon"}
+> Empleado toca transf_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Bell Casco Sport</b> transferido a <b>galpon</b>."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"galpon","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ultima_actualizacion":"15-06-2026 12:12:18"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_transf
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferencia</b>\nBuscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_PROD" {}
+> Empleado dice "raleigh"
+  -> 302 [HTML] "Producto: <b>Raleigh Mojave 2.0</b>\nUbicación actual: local\n\n¿A dónde lo transferís?"
+     [["🏪 Local|transf_local","🏭 Galpón|transf_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_DEST" {"numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0","ubic_actual":"local"}
+> Empleado toca transf_local
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\nProducto: B01 - Raleigh Mojave 2.0\nDe: local → A: local"
+     [["✅ Confirmar|transf_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_CONF" {"numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0","ubic_actual":"local","destino":"local"}
+> Empleado toca transf_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Raleigh Mojave 2.0</b> transferido a <b>local</b>."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_transf
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferencia</b>\nBuscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_PROD" {}
+> Empleado dice "giant"
+  -> 302 [HTML] "Producto: <b>Giant Talon</b>\nUbicación actual: galpon\n\n¿A dónde lo transferís?"
+     [["🏪 Local|transf_local","🏭 Galpón|transf_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_DEST" {"numero_serie":"B02","marca":"Giant","modelo":"Talon","ubic_actual":"galpon"}
+> Empleado toca transf_local
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\nProducto: B02 - Giant Talon\nDe: galpon → A: local"
+     [["✅ Confirmar|transf_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_CONF" {"numero_serie":"B02","marca":"Giant","modelo":"Talon","ubic_actual":"galpon","destino":"local"}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_transf
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferencia</b>\nBuscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_PROD" {}
+> Empleado dice "bell"
+  -> 302 [HTML] "Producto: <b>Bell Casco Sport</b>\nUbicación actual: galpon\n\n¿A dónde lo transferís?"
+     [["🏪 Local|transf_local","🏭 Galpón|transf_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_DEST" {"numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","ubic_actual":"galpon"}
+> Empleado toca mt_pick_NO-HAY
+  .. responde el boton (con id) ""
+  sesion: "MOV_TRANSF_DEST" {"numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","ubic_actual":"galpon"}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_transf
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferencia</b>\nBuscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_PROD" {}
+> Empleado dice "a"
+  -> 302 [HTML] "🔍 3 coincidencias. ¿Cuál es?"
+     [["Raleigh Mojave 2.0 R29 (B01)|mt_pick_B01"],["Giant Talon R29 (B02)|mt_pick_B02"],["Bell Casco Sport (A01)|mt_pick_A01"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_PICK" {}
+> Empleado toca mt_pick_NO-HAY
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ No encontrado."
+     (sin botones)
+  sesion: "MOV_TRANSF_PICK" {}
+> Empleado toca mt_pick_B02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Producto: <b>Giant Talon</b>\nUbicación actual: galpon\n\n¿A dónde lo transferís?"
+     [["🏪 Local|transf_local","🏭 Galpón|transf_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_DEST" {"numero_serie":"B02","marca":"Giant","modelo":"Talon","ubic_actual":"galpon"}
+> Empleado toca transf_galpon
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\nProducto: B02 - Giant Talon\nDe: galpon → A: galpon"
+     [["✅ Confirmar|transf_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_TRANSF_CONF" {"numero_serie":"B02","marca":"Giant","modelo":"Talon","ubic_actual":"galpon","destino":"galpon"}
+> Empleado toca transf_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ No encontré ese producto en STOCK (sin número de serie o ya no está). No se transfirió nada."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}

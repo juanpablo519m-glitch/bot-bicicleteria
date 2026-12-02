@@ -1,0 +1,45 @@
+# get <X>/values/STOCK!A:Z -> true
+# GET <X>/values/STOCK!A:Z -> true
+# undefined <X>/values/STOCK!A:Z -> true
+# put <X>/values/STOCK!H5?valueInputOption=RAW -> true
+# PUT <X>/values/STOCK!H5 -> true
+# put <X>/values:batchUpdate -> false
+# put <X>:batchUpdate -> false
+# post <X>/values:batchUpdate -> true
+# post <X>/values:batchUpdate?x=1 -> true
+# post <X>/values:batchClear -> true
+# post <X>/values:batchClear?x=1 -> true
+# post <X>/values/STOCK!A:Z:append -> false
+# post <X>:batchUpdate -> false
+# post <X>/values:batchUpdateXX -> false
+# post https://www.googleapis.com/upload/drive/v3/files -> false
+# delete <X>/values/STOCK!A:Z -> false
+# patch <X>/values/STOCK!A:Z -> false
+# post <X>/values:batchGet -> false
+# sin pedido -> true y true
+# fallas pasajeras: 500:true 502:true 503:true 504:true 400:false 401:false 404:false 429:false 501:false
+# sin respuesta {"code":"ECONNRESET"} -> true
+# sin respuesta {"code":"ETIMEDOUT"} -> true
+# sin respuesta {"code":"ECONNABORTED"} -> true
+# sin respuesta {"code":"EAI_AGAIN"} -> true
+# sin respuesta {"message":"timeout of 20000ms exceeded"} -> true
+# sin respuesta {"message":"socket hang up"} -> true
+# sin respuesta {"message":"Request failed"} -> false
+# sin respuesta {"code":"ENOTFOUND","message":"x"} -> false
+# sin respuesta undefined -> false
+# sin respuesta null -> false
+# sin respuesta {} -> false
+# esperas [2000,6000]
+# 429 sin contador -> 10000
+# 429 contador 1 -> 20000
+# 429 contador 2 -> 30000
+# 429 contador 3 -> null
+# 503 sin contador -> 2000
+# 503 contador 1 -> 6000
+# 503 contador 2 -> null
+# sin respuesta contador 0 -> 2000
+# sin respuesta contador 1 -> null
+# 503 en un POST de agregar -> null
+# 429 en un POST de agregar (el 429 se repite siempre: Google no llego a hacer nada) -> 10000
+# error sin nada -> null
+# pedido sin nada -> null

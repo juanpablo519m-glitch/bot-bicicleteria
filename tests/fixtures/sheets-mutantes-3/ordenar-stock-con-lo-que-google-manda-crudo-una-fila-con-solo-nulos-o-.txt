@@ -1,0 +1,9 @@
+  .. PUT <PLANILLA>/values/STOCK!A2:S8?valueInputOption=USER_ENTERED {"values":[["","","0","","","","","","","","","","","","","","","",""],["bicicleta","Alfa","A","S2","y","y","y","y","y","y","y","y","y","y","y","y","y","y","y"],["bicicleta","Beta","B","S1","","","","","","","","","","","","","","",""],["","x","","","","","","","","","","","","","","","","",""],["","","","","","","","","","","","","","","","","","",""],["","","","","","","","","","","","","","","","","","",""],["","","","","","","","","","","","","","","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  !! log: [sort] STOCK ordenado por frecuencia de marca
+  !! log: [cache] users:0 stock:4 movs:0 facts:0
+  !! log: [fix-estado] S2 stock=0 → vendido
+  !! log: [fix-estado] S1 stock=0 → vendido
+  !! log: [fix-estado]  stock=0 → vendido
+  .. PUT <PLANILLA>/values/STOCK!A3:S3?valueInputOption=USER_ENTERED {"values":[[null,null,null,null,null,null,null,"vendido",null,null,null,null,null,null,null,null,null,null,null]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/STOCK!A4:S4?valueInputOption=USER_ENTERED {"values":[[null,null,null,null,null,null,null,"vendido",null,null,null,null,null,null,null,null,null,null,null]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/STOCK!H5?valueInputOption=RAW {"values":[["vendido"]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}

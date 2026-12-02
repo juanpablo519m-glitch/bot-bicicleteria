@@ -1,0 +1,17 @@
+  !! error: [cache] USUARIOS falló: simulador: fallo la lectura de USUARIOS
+  !! log: [cache] users:1 stock:1 movs:0 facts:0
+  !! error: [cache] USUARIOS falló: 
+  !! error: [cache] CATALOGO_PROVEEDORES falló: 
+  !! log: [cache] users:1 stock:1 movs:0 facts:0
+# state {"cacheReady":true,"sesionesCargadas":true}
+  !! error: [cache] SESIONES falló: simulador: fallo la lectura de SESIONES
+  !! log: [cache] users:1 stock:1 movs:0 facts:0
+# sesionesCargadas false, sesiones 0
+  !! log: [cache] users:1 stock:1 movs:0 facts:0
+# sesionesCargadas true, sesiones 1
+  !! error: [cache] CATALOGO_PROVEEDORES falló: simulador: fallo la lectura de CATALOGO_PROVEEDORES
+  !! log: [cache] users:1 stock:1 movs:0 facts:0
+# cache._catalogo = ["viejo"]
+  !! log: [cache] STOCK: hubo una escritura durante la lectura, se relee en la próxima
+  !! log: [cache] users:1 stock:3 movs:0 facts:0
+# cache.stock = [{"_rowNum":2,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"1","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","ficha_tecnica":"","foto_url":"","color":"Negro","codigo_proveedor":""},{"_rowNum":3,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B08","ubicacion":"local","stock_actual":"1","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","ficha_tecnica":"","foto_url":"","color":"Negro","codigo_proveedor":""},{"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B09","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro","_rowNum":4}]

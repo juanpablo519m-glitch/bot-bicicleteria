@@ -1,7 +1,26 @@
+# ESTE REPO ES PUBLICO: ninguna clave va al repo. Las claves viven en las variables del servicio (Easypanel) y en el .env de cada PC.
 .env
 *.env
+.env.*
+!.env.example
+# llaves y credenciales bajadas de Google u otros (la cuenta de servicio baja como un .json)
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+*-sa.json
+n8n-bicicleteria-*.json
+# copias de seguridad sueltas (suelen llevarse una clave adentro)
+*.bak
+*.orig
+# mediciones de las pruebas
+coverage/
+.nyc_output/
 node_modules/
 scripts/
 *.log
 .DS_Store
 package-lock.json
+# lo que se aparta del codigo (archivos viejos): no va al repo publico
+papelera/

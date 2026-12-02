@@ -1,0 +1,178 @@
+'use strict';
+// lib/importes.js (puras, sin red): indiceDni, lecturaDelMonto, dudaDeMonto, unirPrecio, conComa, limpiarPrecio y precioMostrado. El importe con coma decimal ("99,5", "1.250,50",
+// "$ 99,5") no parte el campo cuando hace falta unirlo, NO se une cuando el numero suelto es otra cosa (cuotas, mail, telefono) y, si pueden ser las dos cosas, NO SE ADIVINA:
+// se pregunta (dudaDeMonto). Correr desde bot-node:  node tests/importes.test.js
+const assert = require('assert');
+const { indiceDni, lecturaDelMonto, dudaDeMonto, unirPrecio, ubicarMail, limpiarPrecio, precioValido, conComa, precioMostrado } = require('../lib/importes');
+
+let ok = 0;
+const t = (n, fn) => { fn(); ok++; console.log('  ok  ' + n); };
+const campos = (s) => s.split(',').map(x => x.trim());
+const VENTA = { formaDePago: true, restoMax: 3 };
+
+t('indiceDni: un campo entero de 7 u 8 cifras o un CUIT con guiones (con espacios sueltos); si no hay, -1', () => {
+  assert.strictEqual(indiceDni(campos('Ana, Calle 1, 12345678, B')), 2);
+  assert.strictEqual(indiceDni(campos('Ana, Calle 1, 1234567, B')), 2);
+  assert.strictEqual(indiceDni(campos('Ana, Calle 1, 20-12345678-9, B')), 2);
+  assert.strictEqual(indiceDni(campos('Ana, Calle 1, 20 - 1234567 - 9, B')), 2);
+  assert.strictEqual(indiceDni(campos('Perez, Ana, Calle 1, 12345678, B')), 3);
+  for (const x of ['123456', '123456789', '20-12345678-90', '1-12345678-9', 'x12345678', '12345678x', 'Calle 12345678']) assert.strictEqual(indiceDni(['Ana', x]), -1, x);
+  assert.strictEqual(indiceDni([]), -1);
+});
+
+t('datos de factura (sin forma de pago despues): el numero y 1 o 2 digitos sueltos se unen siempre, aunque sea el ultimo campo (no hay duda: ahi van el mail y el telefono)', () => {
+  const u = (s, i) => unirPrecio(campos(s), i);
+  assert.deepStrictEqual(u('a, b, 99, 5', 2), ['a', 'b', '99,5']);
+  assert.deepStrictEqual(u('a, b, 99, 50, m@x.com, 1155550000', 2), ['a', 'b', '99,50', 'm@x.com', '1155550000']);
+  assert.deepStrictEqual(u('a, b, 1.250, 50', 2), ['a', 'b', '1.250,50']);
+  assert.deepStrictEqual(u('a, b, $ 99, 5', 2), ['a', 'b', '$ 99,5']);
+  assert.deepStrictEqual(u('a, b, $99, 05', 2), ['a', 'b', '$99,05']);
+  assert.deepStrictEqual(u('a, b, 280000, 12', 2), ['a', 'b', '280000,12']);
+  assert.strictEqual(lecturaDelMonto(campos('a, b, 99, 5'), 2), 'junto');
+  assert.strictEqual(dudaDeMonto(campos('a, b, 99, 5'), 2), null);
+});
+
+t('NO junta lo que no es un importe con su decimal (en el lugar del precio), con o sin forma de pago', () => {
+  for (const o of [undefined, { formaDePago: true }, VENTA]) {
+    const igual = (s, i) => { assert.deepStrictEqual(unirPrecio(campos(s), i, o), campos(s), s); assert.strictEqual(lecturaDelMonto(campos(s), i, o), 'separado', s); assert.strictEqual(dudaDeMonto(campos(s), i, o), null, s); };
+    igual('a, b, 99, 123', 2);           // tres digitos no son decimales
+    igual('a, b, 99, 5x', 2);            // ni lo que lleva letras
+    igual('a, b, 99, x5', 2);
+    igual('a, b, x99, 5', 2);            // el precio es un numero SOLO
+    igual('a, b, 99x, 5', 2);
+    igual('a, b, $, 5', 2);
+    igual('a, b, 99, ', 2);              // sin nada despues
+    igual('a, b, 99', 2);
+    igual('a, b, , 5', 2);
+    igual('a, b, 99, 5', 0);             // no es el lugar del precio
+    igual('a, b, 99, 5', 5);             // un lugar que no existe
+    igual('a, b, 99, 5', -1);
+  }
+  assert.deepStrictEqual(unirPrecio([], 0), []);
+});
+
+t('CON forma de pago despues (venta): si lo que sigue parece una forma de pago, PUEDE SER centavos o cuotas: es duda y no se adivina (con los dos importes posibles)', () => {
+  for (const [s, junto, suelto, resto] of [
+    ['a, b, 99, 5, Efectivo', '99,5', '99', '5'],
+    ['a, b, 99, 5, 3 cuotas', '99,5', '99', '5'],
+    ['a, b, 280000, 12, cuotas sin interes', '280000,12', '280000', '12'],           // el caso del revisor: $280000,12 o 12 cuotas
+    ['a, b, 15000, 3, cuotas', '15000,3', '15000', '3'],
+    ['a, b, 1.250, 50, Efectivo, m@x.com', '1.250,50', '1.250', '50'],
+    ['a, b, $ 99, 5, Efectivo', '$ 99,5', '$ 99', '5'],
+  ]) {
+    for (const o of [{ formaDePago: true }, VENTA]) {
+      assert.strictEqual(lecturaDelMonto(campos(s), 2, o), 'duda', s);
+      assert.deepStrictEqual(dudaDeMonto(campos(s), 2, o), { junto, suelto, resto }, s);
+      assert.deepStrictEqual(unirPrecio(campos(s), 2, o), campos(s), `${s}: con duda, unirPrecio no une solo`);
+    }
+  }
+});
+
+t('lo que el usuario elige cuando se le pregunta: "junto" une, "separado" deja todo como esta; y "junto" no inventa un importe donde no lo hay', () => {
+  const s = 'a, b, 280000, 12, cuotas sin interes';
+  assert.deepStrictEqual(unirPrecio(campos(s), 2, { ...VENTA, lectura: 'junto' }), ['a', 'b', '280000,12', 'cuotas sin interes']);
+  assert.deepStrictEqual(unirPrecio(campos(s), 2, { ...VENTA, lectura: 'separado' }), campos(s));
+  assert.deepStrictEqual(unirPrecio(campos('a, b, 99x, 5, Efectivo'), 2, { ...VENTA, lectura: 'junto' }), campos('a, b, 99x, 5, Efectivo'));
+  assert.deepStrictEqual(unirPrecio(campos('a, b, 99, 123, Efectivo'), 2, { ...VENTA, lectura: 'junto' }), campos('a, b, 99, 123, Efectivo'));
+});
+
+t('CON forma de pago: lo que sigue es un mail o un telefono: el numero suelto es la forma de pago (12 cuotas): no se une; solo se une si sobran campos (sin duda)', () => {
+  for (const s of ['a, b, 280000, 12, juan@mail.com, 1155667788', 'a, b, 280000, 12, 1155667788', 'a, b, 280000, 12, +54 9 11 5555-0000', 'a, b, 280000, 12, (011) 4555-0000']) {
+    assert.deepStrictEqual(unirPrecio(campos(s), 2, VENTA), campos(s), s);
+    assert.strictEqual(lecturaDelMonto(campos(s), 2, VENTA), 'separado', s);
+  }
+  // con mas campos de los que el formato admite despues del precio (3: forma de pago, mail, telefono) y lo que sigue no puede ser una forma de pago, la coma decimal es la que sobra
+  assert.strictEqual(lecturaDelMonto(campos('a, b, 99, 5, 12, m@x.com, 1155550000'), 2, VENTA), 'junto');
+  assert.deepStrictEqual(unirPrecio(campos('a, b, 99, 5, 12, m@x.com, 1155550000'), 2, VENTA), ['a', 'b', '99,5', '12', 'm@x.com', '1155550000']);
+  assert.deepStrictEqual(unirPrecio(campos('a, b, 99, 5, 12, m@x.com'), 2, { formaDePago: true, restoMax: 2 }), ['a', 'b', '99,5', '12', 'm@x.com']);
+  assert.deepStrictEqual(unirPrecio(campos('a, b, 99, 5, 12, m@x.com'), 2, VENTA), campos('a, b, 99, 5, 12, m@x.com'));   // justo en el borde: 3 campos despues, no sobra ninguno
+  // la cuenta justa de campos, con una "forma de pago" que es solo cifras ("50", "5"): no es una forma de pago: se pregunta (centavos o cuotas)
+  for (const s of ['a, b, 280000, 12', 'a, b, 99, 5', 'a, b, 1.250, 50']) {
+    assert.strictEqual(lecturaDelMonto(campos(s), 2, VENTA), 'duda', s);
+    assert.strictEqual(lecturaDelMonto(campos(s), 2, { formaDePago: true }), 'duda', s);
+    assert.deepStrictEqual(unirPrecio(campos(s), 2, VENTA), campos(s), s);
+  }
+  assert.deepStrictEqual(dudaDeMonto(campos('a, b, 280000, 12'), 2, VENTA), { junto: '280000,12', suelto: '280000', resto: '12' });
+  // sobran campos pero lo que sigue PUEDE ser una forma de pago: tampoco se adivina
+  assert.strictEqual(lecturaDelMonto(campos('a, b, 99, 5, Efectivo, m@x.com, 1155550000, otro'), 2, VENTA), 'duda');
+});
+
+t('carga manual de productos (soloSiSobra): despues del precio puede venir el rodado (cifras): solo se une si sobran campos y nunca pregunta', () => {
+  const o = { restoMax: 1, soloSiSobra: true };
+  assert.deepStrictEqual(unirPrecio(campos('bicicleta, Raleigh, Mojave, 2, 150.000, 50, 29'), 4, o), ['bicicleta', 'Raleigh', 'Mojave', '2', '150.000,50', '29']);
+  assert.deepStrictEqual(unirPrecio(campos('a, b, c, 2, 150000, 26'), 4, o), campos('a, b, c, 2, 150000, 26'));   // precio y rodado: justo
+  assert.deepStrictEqual(unirPrecio(campos('a, b, c, 2, 150000, 50, Rojo'), 4, o), ['a', 'b', 'c', '2', '150000,50', 'Rojo']);   // sobra uno: es el decimal, venga lo que venga
+  assert.strictEqual(lecturaDelMonto(campos('a, b, c, 2, 150000, 26'), 4, o), 'separado');
+  assert.strictEqual(lecturaDelMonto(campos('a, b, c, 2, 150000, 50, 29'), 4, o), 'junto');
+  assert.strictEqual(dudaDeMonto(campos('a, b, c, 2, 150000, 26'), 4, o), null);
+  assert.deepStrictEqual(unirPrecio(campos('a, b, c, 2, abc, 50, 29'), 4, o), campos('a, b, c, 2, abc, 50, 29'));
+});
+
+t('ubicarMail: lo que no es un mail ni un telefono va sumado a la forma de pago (como en la venta rapida); un mail, un telefono o nada, queda donde esta', () => {
+  assert.deepStrictEqual(ubicarMail('5', 'Efectivo'), { forma_pago: '5, Efectivo', mail: '' });
+  assert.deepStrictEqual(ubicarMail('Visa', '3 cuotas'), { forma_pago: 'Visa, 3 cuotas', mail: '' });
+  assert.deepStrictEqual(ubicarMail('Visa', 'cuota 3'), { forma_pago: 'Visa, cuota 3', mail: '' });   // termina en cifras pero no es un telefono
+  assert.deepStrictEqual(ubicarMail('Visa', '3 cuotas 12'), { forma_pago: 'Visa, 3 cuotas 12', mail: '' });
+  assert.deepStrictEqual(ubicarMail('', 'Efectivo'), { forma_pago: 'Efectivo', mail: '' });
+  assert.deepStrictEqual(ubicarMail('Efectivo', 'ana@example.invalid'), { forma_pago: 'Efectivo', mail: 'ana@example.invalid' });
+  assert.deepStrictEqual(ubicarMail('Efectivo', '1155550000'), { forma_pago: 'Efectivo', mail: '1155550000' });
+  assert.deepStrictEqual(ubicarMail('Efectivo', '+54 9 (11) 5555-0000'), { forma_pago: 'Efectivo', mail: '+54 9 (11) 5555-0000' });
+  assert.deepStrictEqual(ubicarMail('Efectivo', ''), { forma_pago: 'Efectivo', mail: '' });
+  assert.deepStrictEqual(ubicarMail('Efectivo', undefined), { forma_pago: 'Efectivo', mail: undefined });
+});
+
+t('limpiarPrecio: sin "$" ni espacios; con coma el decimal es la coma y el punto es de miles; sin coma un punto con 1 o 2 cifras es el decimal y con 3 son miles; lo que no es un numero normal da "x"', () => {
+  const casos = [['280000', '280000'], ['1.250', '1250'], ['1.250,50', '1250.50'], ['99,5', '99.5'], ['$ 99,5', '99.5'], ['$99,5', '99.5'], [' 15 000 ', '15000'], ['$ 15.000', '15000'], ['0', '0'], ['0,5', '0.5'], ['1 500', '1500'], ['15 000', '15000'], ['$ 280 000', '280000'], ['1 500,50', '1500.50'], ['1 234 567', '1234567'],
+    ['99.5', '99.5'], ['1250.50', '1250.50'], ['1.25', '1.25'], ['0.5', '0.5'], ['$ 99.5', '99.5'], ['280.000', '280000'], ['1.250.000', '1250000'], ['1.250.000,5', '1250000.5']];
+  for (const [e, s] of casos) assert.strictEqual(limpiarPrecio(e), s, e);
+  // un espacio solo vale como separador de miles (grupos de 3): '12 34' no es 1234 (se rechaza, como antes)
+  for (const malo of ['12 34', '1 5000', '1234 567', '12 345 67', '1 500 ,50', '99 ,5', '99, 5', '1.250 000', '5 0']) assert.ok(Number.isNaN(Number(limpiarPrecio(malo))), malo);
+  assert.strictEqual(limpiarPrecio(''), '');
+  assert.strictEqual(limpiarPrecio(null), '');
+  assert.strictEqual(limpiarPrecio(undefined), '');
+  assert.strictEqual(limpiarPrecio('$'), 'x');
+  assert.strictEqual(limpiarPrecio('  $ '), 'x');
+  assert.ok(Number.isNaN(Number(limpiarPrecio('$'))));
+  assert.ok(Number.isNaN(Number(limpiarPrecio('abc'))));
+  assert.ok(Number.isNaN(Number(limpiarPrecio('--5'))));
+  assert.strictEqual(limpiarPrecio(1250.5), '1250.5');   // un numero ya hecho se trata como su texto
+  // lo que no es un numero normal: "x" (no se acepta, se pregunta)
+  for (const raro of ['1e5', '1E5', '0x10', 'Infinity', '-Infinity', 'NaN', '-5', '+5', '5-', '12.34.5', '1250.500', '1,2,3', '1.250,5x', '99,', ',5', '.', '5.', '1.5e3', '٣', '1,a5', '1,x', '1,5,', '1.250,a50']) assert.strictEqual(limpiarPrecio(raro), 'x', raro);
+  assert.strictEqual(limpiarPrecio('   '), '');
+  assert.strictEqual(limpiarPrecio(0), '0');
+  assert.strictEqual(limpiarPrecio(280000), '280000');
+});
+
+t('precioValido: cifras con, a lo sumo, un decimal; vacio, "x", notacion cientifica, hexadecimal, infinito y negativos no', () => {
+  for (const v of ['280000', '99.5', '1250.50', 15000, '0.5', '1']) assert.strictEqual(precioValido(v), true, String(v));
+  for (const v of ['0', 0, '0.0', '00', '0.00']) assert.strictEqual(precioValido(v), false, `un cero no es un precio: ${v}`);   // (24/11, auditoria del stock)
+  for (const v of ['', 'x', '1e5', '0x10', 'Infinity', '-5', '5.', '.5', '1.2.3', ' ', null, undefined, NaN]) assert.strictEqual(precioValido(v), false, String(v));
+  assert.strictEqual(precioValido(limpiarPrecio('1e5')), false);
+  assert.strictEqual(precioValido(limpiarPrecio('')), false);
+  assert.strictEqual(precioValido(limpiarPrecio('$ 1.250,50')), true);
+});
+
+t('conComa: el precio guardado con punto decimal pasa a coma (como lo lee la planilla en es_AR); un entero, vacio o sin dato queda igual', () => {
+  assert.strictEqual(conComa('99.5'), '99,5');
+  assert.strictEqual(conComa('15000.50'), '15000,50');
+  assert.strictEqual(conComa('280000'), '280000');
+  assert.strictEqual(conComa(1250.5), '1250,5');
+  assert.strictEqual(conComa(0), '0');
+  assert.strictEqual(conComa(''), '');
+  assert.strictEqual(conComa(null), '');
+  assert.strictEqual(conComa(undefined), '');
+});
+
+t('precioMostrado: redondeado a 5000; uno positivo que redondea a 0 (de 1 a 2499) se muestra tal cual, nunca "$0"; sin precio, lo que se pida', () => {
+  assert.strictEqual(precioMostrado(300000, '-'), '$300.000');
+  assert.strictEqual(precioMostrado('280000', 'n/n'), '$280.000');
+  assert.strictEqual(precioMostrado(152000, '-'), '$150.000');
+  assert.strictEqual(precioMostrado(2500, '-'), '$5.000');
+  assert.strictEqual(precioMostrado(2499, '-'), '$2.499');
+  assert.strictEqual(precioMostrado(1100, '-'), '$1.100');
+  assert.strictEqual(precioMostrado('1', '-'), '$1');
+  assert.strictEqual(precioMostrado(1100.5, '-'), '$1.100,5');
+  for (const v of [0, '0', '', null, undefined, -5, 'abc', NaN, Infinity, 'Infinity']) assert.strictEqual(precioMostrado(v, 'n/n'), 'n/n', String(v));
+});
+
+console.log(`\n${ok} tests OK`);

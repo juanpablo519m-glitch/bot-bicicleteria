@@ -1,0 +1,99 @@
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"chica"},{"file_id":"grande"}]}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | factura_15-06-2026_120110.jpg | image/jpeg
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"grande"}
+  .. groq chat/completions {"model":"meta-llama/llama-4-scout-17b-16e-instruct","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/archivo.jpg"}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
+     [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"document":{"file_id":"DOC","mime_type":"application/pdf"}}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/docs/factura.pdf | factura_15-06-2026_120119.pdf | application/pdf
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. groq chat/completions {"model":"meta-llama/llama-4-scout-17b-16e-instruct","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"https://api.telegram.org/file/botTOKEN-DE-PRUEBA/docs/factura.pdf"}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
+     [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"document":{"file_id":"DOC2"}}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/docs/escaneo.png | factura_15-06-2026_120128.png | application/pdf
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. groq chat/completions {"model":"meta-llama/llama-4-scout-17b-16e-instruct","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"https://api.telegram.org/file/botTOKEN-DE-PRUEBA/docs/escaneo.png"}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
+     [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"document":{"file_id":"DOC3","mime_type":"application/pdf"}}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/docs/sinextension. | factura_15-06-2026_120137.pdf | application/pdf
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. groq chat/completions {"model":"meta-llama/llama-4-scout-17b-16e-instruct","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"https://api.telegram.org/file/botTOKEN-DE-PRUEBA/docs/sinextension."}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
+     [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+# Drive caido: no hay link, el resumen no lo nombra y la sesion no lo guarda
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | factura_15-06-2026_120146.jpg | image/jpeg
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  .. groq chat/completions {"model":"meta-llama/llama-4-scout-17b-16e-instruct","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/archivo.jpg"}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?"
+     [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":null}
+  [COMPRAS]
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"S","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B06","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":"L","color":"Verde"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}

@@ -1,0 +1,34 @@
+> JuanPablo toca t2_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ No encontré ese producto en STOCK (sin número de serie o ya no está). No se transfirió nada."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vrap_ok_NO-ESTA
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ No se encontró el producto."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca mov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>MOV-1781536452000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca mov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>MOV-1781536455000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca mov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>MOV-1781536458000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"MOV-1781536452000","tipo":"entrada","estado":"pendiente","id_producto":"P1","numero_serie":"S1","cantidad":"2","descripcion_movimiento":"entrada 2u S1","referencia_doc":"Remito","hash_duplicado":"S1-entrada-2-Remito","telegram_id_operador":"301","nombre_operador":"Juan Pablo","fecha_creacion":"15-06-2026 12:14:12"}
+    {"id_movimiento":"MOV-1781536455000","tipo":"entrada","estado":"pendiente","id_producto":"P2","cantidad":"2","descripcion_movimiento":"entrada 2u P2","referencia_doc":"Remito","hash_duplicado":"P2-entrada-2-Remito","telegram_id_operador":"301","nombre_operador":"Juan Pablo","fecha_creacion":"15-06-2026 12:14:15"}
+    {"id_movimiento":"MOV-1781536458000","tipo":"entrada","estado":"pendiente","numero_serie":"S3","cantidad":"2","descripcion_movimiento":"entrada 2u S3","referencia_doc":"Remito","hash_duplicado":"S3-entrada-2-Remito","telegram_id_operador":"301","nombre_operador":"Juan Pablo","fecha_creacion":"15-06-2026 12:14:18"}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"S","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B06","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":"L","color":"Verde"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}

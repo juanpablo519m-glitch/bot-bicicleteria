@@ -1,0 +1,235 @@
+> JuanPablo toca mov_nuevo
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca mov_nuevo
+  .. responde el boton (con id) ""
+  sesion: "MOV_TIPO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca mov_exist
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca mov_exist
+  .. responde el boton (con id) ""
+  sesion: "MOV_TIPO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca mov_transf
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca mov_transf
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca mov_e
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca mov_e
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca mov_s
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca mov_s
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca movsum_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca movsum_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca movnew_auto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca movnew_auto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca mt_pick_B01
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca mt_pick_B01
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca transf_local
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca transf_local
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca transf_galpon
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca transf_galpon
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca transf_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca transf_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca mp_pick_B01
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca mp_pick_B01
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca mov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca mov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca fact_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca fact_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca fprov_local
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca fprov_local
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca fprov_galpon
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca fprov_galpon
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca fprov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca fprov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca t2_or_local
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca t2_or_local
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca t2_or_galpon
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca t2_or_galpon
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca t2_cat_bici
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca t2_cat_bici
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca t2_pick_B01
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca t2_pick_B01
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca t2_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca t2_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca vr_edit
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca vr_edit
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca vr_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa confirmación ya no está abierta (ya se hizo, o se cerró). Antes de cargar la venta de nuevo, fijate en VENTAS que no esté."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca vr_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa confirmación ya no está abierta (ya se hizo, o se cerró). Antes de cargar la venta de nuevo, fijate en VENTAS que no esté."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca venta_edit
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca venta_edit
+  .. responde el boton (con id) ""
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca venta_ok_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa confirmación ya no está abierta (ya se hizo, o se cerró). Antes de cargar la venta de nuevo, fijate en VENTAS que no esté."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca venta_ok_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa confirmación ya no está abierta (ya se hizo, o se cerró). Antes de cargar la venta de nuevo, fijate en VENTAS que no esté."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+> JuanPablo toca vrap_ok_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa confirmación ya no está abierta (ya se hizo, o se cerró). Antes de cargar la venta de nuevo, fijate en VENTAS que no esté."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca vrap_ok_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa confirmación ya no está abierta (ya se hizo, o se cerró). Antes de cargar la venta de nuevo, fijate en VENTAS que no esté."
+     [["🏠 Menú|main_menu"]]
+  sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":1,"stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [MOVIMIENTOS_PENDIENTES]
+  [VENTAS_ACCESORIOS]
+  [VENTAS_BICICLETAS]
+  [FACTURAS]
+  [COMPRAS]
+  [USUARIOS]
+    {"telegram_id":301,"nombre":"Juan Pablo","rol":"administrador","activo":"TRUE"}
+    {"telegram_id":303,"nombre":"Rafael","rol":"administrador","activo":"TRUE"}
+    {"telegram_id":304,"nombre":"Aprobadora","rol":"aprobador","activo":"TRUE"}
+    {"telegram_id":302,"nombre":"Empleado","rol":"operador","activo":"TRUE"}
+    {"nombre":"Fila sin id","rol":"administrador","activo":"TRUE"}

@@ -1,0 +1,14 @@
+  .. POST https://oauth2.googleapis.com/token "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwcnVlYmFAZXhhbXBsZS5pbnZhbGlkIiwic2NvcGUiOiJodHRwczovL3d3dy5nb29nbGVhcGlzLmNvbS9hdXRoL3NwcmVhZHNoZWV0cyIsImF1ZCI6Imh0dHBzOi8vb2F1dGgyLmdvb2dsZWFwaXMuY29tL3Rva2VuIiwiZXhwIjoxNzgxNTQzMzIyLCJpYXQiOjE3ODE1Mzk3MjJ9.<FIRMA>" {"headers":{"Content-Type":"application/x-www-form-urlencoded"},"timeout":20000}
+# jwt cabecera {"alg":"RS256","typ":"JWT"} datos {"iss":"prueba@example.invalid","scope":"https://www.googleapis.com/auth/spreadsheets","aud":"https://oauth2.googleapis.com/token","exp":1781543322,"iat":1781539722} firma VALIDA
+# token token-google-de-prueba
+# segundo pedido, mismo permiso: sale del cache (no hay pedido nuevo)
+# token token-google-de-prueba
+# otro permiso (drive): se pide aparte
+  .. POST https://oauth2.googleapis.com/token "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwcnVlYmFAZXhhbXBsZS5pbnZhbGlkIiwic2NvcGUiOiJodHRwczovL3d3dy5nb29nbGVhcGlzLmNvbS9hdXRoL2RyaXZlIiwiYXVkIjoiaHR0cHM6Ly9vYXV0aDIuZ29vZ2xlYXBpcy5jb20vdG9rZW4iLCJleHAiOjE3ODE1NDMzMjIsImlhdCI6MTc4MTUzOTcyMn0.<FIRMA>" {"headers":{"Content-Type":"application/x-www-form-urlencoded"},"timeout":20000}
+# jwt cabecera {"alg":"RS256","typ":"JWT"} datos {"iss":"prueba@example.invalid","scope":"https://www.googleapis.com/auth/drive","aud":"https://oauth2.googleapis.com/token","exp":1781543322,"iat":1781539722} firma VALIDA
+# token token-google-de-prueba
+# a los 3.439.999 ms: sigue vigente
+# a los 3.440.000 ms (60 s antes de vencer): se renueva
+  .. POST https://oauth2.googleapis.com/token "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwcnVlYmFAZXhhbXBsZS5pbnZhbGlkIiwic2NvcGUiOiJodHRwczovL3d3dy5nb29nbGVhcGlzLmNvbS9hdXRoL3NwcmVhZHNoZWV0cyIsImF1ZCI6Imh0dHBzOi8vb2F1dGgyLmdvb2dsZWFwaXMuY29tL3Rva2VuIiwiZXhwIjoxNzgxNTQ2NzYyLCJpYXQiOjE3ODE1NDMxNjJ9.<FIRMA>" {"headers":{"Content-Type":"application/x-www-form-urlencoded"},"timeout":20000}
+# jwt cabecera {"alg":"RS256","typ":"JWT"} datos {"iss":"prueba@example.invalid","scope":"https://www.googleapis.com/auth/spreadsheets","aud":"https://oauth2.googleapis.com/token","exp":1781546762,"iat":1781543162} firma VALIDA
+# error: Google no contesta

@@ -1,0 +1,55 @@
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Perez, Ana 20-12345678-9, Calle 1, 12345678, B, 280000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Bell Casco Sport\n👤 Perez, Ana 20-12345678-9\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 $280000 — Efectivo"
+     [["✅ Confirmar|venta_ok_A01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","nombre":"Perez, Ana 20-12345678-9","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","precio":"280000","forma_pago":"Efectivo","mail":"","telefono":""}
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Perez, 20-12345678-90, Calle 1, 12345678, B, 280000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Bell Casco Sport\n👤 Perez, 20-12345678-90\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 $280000 — Efectivo"
+     [["✅ Confirmar|venta_ok_A01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","nombre":"Perez, 20-12345678-90","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","precio":"280000","forma_pago":"Efectivo","mail":"","telefono":""}
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Perez, Ana, Calle 1, 12345678, B, "
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 280000). Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Perez, Ana, Calle 1, 20-12345678-9, B, 150000, Efectivo, ana@example.invalid, 1155550000"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Bell Casco Sport\n👤 Perez, Ana\n🏠 Calle 1\n🪪 20-12345678-9\n🧾 Factura tipo B\n💵 $150000 — Efectivo\n📧 ana@example.invalid\n📞 1155550000"
+     [["✅ Confirmar|venta_ok_A01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","nombre":"Perez, Ana","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","precio":"150000","forma_pago":"Efectivo","mail":"ana@example.invalid","telefono":"1155550000"}
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Ana, Calle 1, 12345, B, , Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 280000). Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Ana, Calle 1, 12345, B, 0, Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 280000). Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+  [FACTURAS]

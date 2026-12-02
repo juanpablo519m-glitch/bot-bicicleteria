@@ -1,0 +1,11 @@
+# GET 503, primera vez -> reintento OK (true); pedidos de reintento 1; avisos ["[sheets] Google fallo un momento (503): reintento en 2 s"]; marcas {"p":1}
+# GET 503, segunda vez -> reintento OK (true); pedidos de reintento 1; avisos ["[sheets] Google fallo un momento (503): reintento en 6 s"]; marcas {"p":2}
+# GET 503, tercera vez: se rinde -> error: fallo; pedidos de reintento 0; avisos []; marcas {"p":2}
+# GET 429, primera vez -> reintento OK (true); pedidos de reintento 1; avisos ["[sheets] Google pidio esperar (limite por minuto): reintento en 10 s"]; marcas {"r":1}
+# GET 429, tercera vez -> reintento OK (true); pedidos de reintento 1; avisos ["[sheets] Google pidio esperar (limite por minuto): reintento en 30 s"]; marcas {"r":3}
+# GET 429, cuarta vez: se rinde -> error: fallo; pedidos de reintento 0; avisos []; marcas {"r":3}
+# GET sin respuesta (ECONNRESET), primera vez -> reintento OK (true); pedidos de reintento 1; avisos ["[sheets] Google fallo un momento (ECONNRESET): reintento en 2 s"]; marcas {"p":1}
+# GET sin respuesta, segunda vez: se rinde -> error: read ECONNRESET; pedidos de reintento 0; avisos []; marcas {"p":1}
+# un error de Telegram: no se toca -> error: fallo; pedidos de reintento 0; avisos []; marcas {}
+# un pedido sin direccion: no se toca -> error: fallo; pedidos de reintento 0; avisos []; marcas {}
+# un error sin pedido (sin config): se rinde -> error: fallo; pedidos de reintento 0; avisos []; marcas {}

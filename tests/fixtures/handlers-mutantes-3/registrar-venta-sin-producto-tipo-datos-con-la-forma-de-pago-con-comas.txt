@@ -1,0 +1,88 @@
+> Empleado toca venta_rapida
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n¿Qué tipo?"
+     [["🔧 Accesorio|vr_acc","🚲 Bicicleta|vr_bici"],["❌ Cancelar|main_menu"]]
+  sesion: (ninguna)
+> Empleado toca vr_acc
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Venta de accesorio</b>\n\nMandame los datos separados por coma:\n<code>Nombre cliente, Descripción, Precio, Forma de pago</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Casco Nutcase talle M, 15000, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VR_DATA" {"tipo":"accesorio"}
+> Empleado dice "Juan Perez, Casco, 15000"
+  -> 302 [HTML] "❌ Faltan datos. Necesito: Nombre cliente, Descripción, Precio, Forma de pago"
+     (sin botones)
+  sesion: "VR_DATA" {"tipo":"accesorio"}
+> Empleado dice "Juan Perez, Casco, mucho, Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 15000). Reintentá."
+     (sin botones)
+  sesion: "VR_DATA" {"tipo":"accesorio"}
+> Empleado dice "Juan Perez, Casco, -5, Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 15000). Reintentá."
+     (sin botones)
+  sesion: "VR_DATA" {"tipo":"accesorio"}
+> Empleado dice "Juan Perez, Casco nutcase, 15.000,50, Efectivo, 3 cuotas"
+  -> 302 [HTML] "❓ <b>No estoy seguro del monto</b>\n\nEscribiste: <code>Juan Perez, Casco nutcase, 15.000,50, Efectivo, 3 cuotas</code>\n\n1️⃣ $15000,50 — el 50 son los centavos\n2️⃣ $15000 — el 50 es otro dato (cuotas, forma de pago)\n\nTocá el que es. Si no, escribí los datos de nuevo."
+     [["1️⃣ $15000,50|monto_junto_mqfccfmg"],["2️⃣ $15000 (el 50 es otro dato)|monto_suelto_mqfccfmg"],["❌ Cancelar|main_menu"]]
+  sesion: "VR_DATA" {"tipo":"accesorio","montoDuda":{"id":"mqfccfmg","texto":"Juan Perez, Casco nutcase, 15.000,50, Efectivo, 3 cuotas"}}
+> Empleado toca monto_junto_mqfccfmg
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n👤 Juan Perez\n📦 Casco nutcase\n💵 $15000,50 — Efectivo, 3 cuotas\n\n⚠️ No bajo el stock: no encontré UN solo producto a la venta que coincida con esa descripción (si hace falta, bajalo desde la ficha: ⚡ Venta rápida)."
+     [["✅ Confirmar|vr_ok","✏️ Editar|vr_edit","❌ Cancelar|main_menu"]]
+  sesion: "VR_CONF" {"tipo":"accesorio","nombre":"Juan Perez","descripcion":"Casco nutcase","precio":"15000.50","forma_pago":"Efectivo, 3 cuotas","serie":"","cantidad":1}
+> Empleado toca vr_edit
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✏️ <b>Editar venta</b>\n\nMandame los datos separados por coma:\n<code>Nombre cliente, Descripción, Precio, Forma de pago</code>\n\n<i>Datos anteriores:</i>\n<code>Juan Perez, Casco nutcase, 15000,50, Efectivo, 3 cuotas</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VR_DATA" {"tipo":"accesorio"}
+> Empleado dice "Juan Perez, Casco nutcase, 15000, Debito"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n👤 Juan Perez\n📦 Casco nutcase\n💵 $15000 — Debito\n\n⚠️ No bajo el stock: no encontré UN solo producto a la venta que coincida con esa descripción (si hace falta, bajalo desde la ficha: ⚡ Venta rápida)."
+     [["✅ Confirmar|vr_ok","✏️ Editar|vr_edit","❌ Cancelar|main_menu"]]
+  sesion: "VR_CONF" {"tipo":"accesorio","nombre":"Juan Perez","descripcion":"Casco nutcase","precio":"15000","forma_pago":"Debito","serie":"","cantidad":1}
+> Empleado toca vr_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n👤 Juan Perez\n📦 Casco nutcase\n💵 $15000 — Debito\n\n⚠️ No bajé el stock: no encontré UN solo producto a la venta que coincida con esa descripción. Si hace falta, bajalo desde la ficha (⚡ Venta rápida)."
+     [["💰 Otra venta|venta_rapida","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vr_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: la venta de Casco nutcase a Juan Perez terminó a las 12:01:31. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca venta_rapida
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n¿Qué tipo?"
+     [["🔧 Accesorio|vr_acc","🚲 Bicicleta|vr_bici"],["❌ Cancelar|main_menu"]]
+  sesion: "" {}
+> Empleado toca vr_bici
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Venta de bicicleta</b>\n\nMandame los datos separados por coma:\n<code>Nombre cliente, Descripción, Precio, Forma de pago</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Casco Nutcase talle M, 15000, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VR_DATA" {"tipo":"bicicleta"}
+> Empleado dice " , Bici usada, 100000, Efectivo"
+  -> 302 [HTML] "❌ Faltan datos. Necesito: Nombre cliente, Descripción, Precio, Forma de pago"
+     (sin botones)
+  sesion: "VR_DATA" {"tipo":"bicicleta"}
+> Empleado dice "Beto, Bici usada, 100000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n👤 Beto\n📦 Bici usada\n💵 $100000 — Efectivo\n\n⚠️ No bajo el stock: no encontré UN solo producto a la venta que coincida con esa descripción (si hace falta, bajalo desde la ficha: ⚡ Venta rápida)."
+     [["✅ Confirmar|vr_ok","✏️ Editar|vr_edit","❌ Cancelar|main_menu"]]
+  sesion: "VR_CONF" {"tipo":"bicicleta","nombre":"Beto","descripcion":"Bici usada","precio":"100000","forma_pago":"Efectivo","serie":"","cantidad":1}
+> Empleado toca vr_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n👤 Beto\n📦 Bici usada\n💵 $100000 — Efectivo\n\n⚠️ No bajé el stock: no encontré UN solo producto a la venta que coincida con esa descripción. Si hace falta, bajalo desde la ficha (⚡ Venta rápida)."
+     [["💰 Otra venta|venta_rapida","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vr_edit
+  .. responde el boton (con id) ""
+  sesion: "" {}
+  [VENTAS_ACCESORIOS]
+    {"fecha":"15-06-2026 12:01:31","nombre":"Juan Perez","descripcion":"Casco nutcase","precio":"15000","forma_pago":"Debito","operador":"Empleado"}
+  [VENTAS_BICICLETAS]
+    {"fecha":"15-06-2026 12:01:49","nombre":"Beto","descripcion":"Bici usada","precio":"100000","forma_pago":"Efectivo","operador":"Empleado"}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}

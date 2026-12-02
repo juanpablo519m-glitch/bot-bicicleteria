@@ -1,7 +1,7 @@
-const BOT_TOKEN='8794560347:AAFLk7ZT6ktdnUex2RvZHYaXZuNhJ8eVVqY';
+const BOT_TOKEN=process.env.BOT_TOKEN;
 const TG=`https://api.telegram.org/bot${BOT_TOKEN}`;
 const ADMIN_ID='5307233657';
-const GROQ_KEY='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';
+const GROQ_KEY=process.env.GROQ_KEY;
 
 const usuarios=$('👥 GS: Usuarios').all().map(i=>i.json).filter(i=>i.telegram_id);
 const sesiones=$('🔄 GS: Sesiones').all().map(i=>i.json).filter(i=>i.telegram_id);

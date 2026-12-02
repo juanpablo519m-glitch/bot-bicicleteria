@@ -1,0 +1,89 @@
+> JuanPablo toca admin
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚙️ <b>Panel Admin:</b>"
+     [["👤 Agregar Usuario|adm_user"],["🧾 Cargar Datos Factura|factura"],["📦 Agregar Stock|fact_prov"],["🔄 Recargar datos del stock|adm_reload"],["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> Empleado toca admin
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Empleado toca adm_reload
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Empleado toca adm_user
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Empleado toca fact_prov
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Empleado toca fact_prov_foto
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Empleado toca fact_prov_texto
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Aprobadora toca admin
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Aprobadora toca adm_reload
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Aprobadora toca adm_user
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Aprobadora toca fact_prov
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Aprobadora toca fact_prov_foto
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Aprobadora toca fact_prov_texto
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> JuanPablo toca adm_reload
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔄 Recargando datos..."
+     (sin botones)
+  -> 301 [HTML] "✅ Datos actualizados.\n📦 Stock: 7 productos"
+     [["⚙️ Panel Admin|admin"]]
+  sesion: (ninguna)
+> JuanPablo toca adm_user
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Datos del usuario:\n<code>ID_telegram,nombre,rol</code>\nRoles: operador / aprobador / administrador"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "ADM_USER" {}
+> JuanPablo dice "9001,Rafa"
+  -> 301 [HTML] "Formato: ID,nombre,rol"
+     (sin botones)
+  sesion: "ADM_USER" {}
+> JuanPablo dice "9001, Rafa, jefe"
+  -> 301 [HTML] "❌ Rol inválido. Usá: operador / aprobador / administrador"
+     (sin botones)
+  sesion: "ADM_USER" {}
+> JuanPablo dice "302, Otro, operador"
+  -> 301 [HTML] "Ya existe ID 302."
+     (sin botones)
+  sesion: "" {}
+> JuanPablo toca adm_user
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Datos del usuario:\n<code>ID_telegram,nombre,rol</code>\nRoles: operador / aprobador / administrador"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "ADM_USER" {}
+> JuanPablo dice "9001, Rafa, aprobador"
+  -> 301 [HTML] "✅ Usuario Rafa (aprobador) agregado."
+     [["⚙️ Admin|admin"]]
+  sesion: "" {}
+> JuanPablo toca adm_user
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Datos del usuario:\n<code>ID_telegram,nombre,rol</code>\nRoles: operador / aprobador / administrador"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "ADM_USER" {}
+> JuanPablo dice "9002, Nora, operador, de mas"
+  -> 301 [HTML] "✅ Usuario Nora (operador) agregado."
+     [["⚙️ Admin|admin"]]
+  sesion: "" {}
+  [USUARIOS]
+    {"telegram_id":301,"nombre":"Juan Pablo","rol":"administrador","activo":"TRUE"}
+    {"telegram_id":304,"nombre":"Aprobadora","rol":"aprobador","activo":"TRUE"}
+    {"telegram_id":302,"nombre":"Empleado","rol":"operador","activo":"TRUE"}
+    {"telegram_id":"9001","nombre":"Rafa","rol":"aprobador","activo":"TRUE","fecha_alta":"15-06-2026 12:13:25"}
+    {"telegram_id":"9002","nombre":"Nora","rol":"operador","activo":"TRUE","fecha_alta":"15-06-2026 12:13:31"}

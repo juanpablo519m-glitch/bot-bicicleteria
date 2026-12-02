@@ -1,0 +1,27 @@
+  .. GET <PLANILLA>/values/USUARIOS!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/SESIONES!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/STOCK!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/MOVIMIENTOS_PENDIENTES!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/FACTURAS!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/CATALOGO_PROVEEDORES!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  !! log: [cache] users:1 stock:2 movs:1 facts:1
+# cache.usuarios = [{"_rowNum":2,"telegram_id":"301","nombre":"Juan Pablo","rol":"administrador","activo":"TRUE","fecha_alta":""}]
+# cache.sesiones = [{"_rowNum":2,"telegram_id":"301","estado":"WAIT_SEARCH","datos":"{}","ts":"hoy"}]
+# cache.stock = [{"_rowNum":2,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"1","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","ficha_tecnica":"","foto_url":"","color":"Negro","codigo_proveedor":""},{"_rowNum":3,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B02","ubicacion":"local","stock_actual":"0","stock_minimo":"1","estado_unidad":"vendido","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","ficha_tecnica":"","foto_url":"","color":"Negro","codigo_proveedor":""}]
+# cache.movimientos = [{"_rowNum":2,"id_movimiento":"MOV-1","tipo":"","estado":"pendiente","id_producto":"","numero_serie":"","cantidad":"","descripcion_movimiento":"","referencia_doc":"","hash_duplicado":"","telegram_id_operador":"","nombre_operador":"","telegram_id_aprobador":"","nombre_aprobador":"","fecha_creacion":"","fecha_aprobacion":"","motivo_rechazo":"","notas_aprobador":"","stock_antes":""}]
+# cache.facturas = [{"_rowNum":2,"id_factura":"FAC-1","nombre":"Ana","domicilio":"","dni_cuit":"","tipo":"","descripcion_producto":"","precio_venta":"","fecha":"","forma_pago":"","numero_serie":"","mail":"","telefono":"","factura_realizada":""}]
+# cache._catalogo = [{"_rowNum":2,"codigo_proveedor":"X-1","costo":"100","proveedor":"Dal Santo","detalle_original":"Bici"}]
+# state {"cacheReady":true,"sesionesCargadas":true}
+# segunda recarga: SESIONES ya no se lee (manda el cache)
+  .. GET <PLANILLA>/values/USUARIOS!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/STOCK!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/MOVIMIENTOS_PENDIENTES!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/FACTURAS!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/CATALOGO_PROVEEDORES!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  !! log: [cache] users:1 stock:2 movs:1 facts:1
+# dos recargas a la vez: solo una lee
+  .. GET <PLANILLA>/values/USUARIOS!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/STOCK!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/MOVIMIENTOS_PENDIENTES!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/FACTURAS!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/CATALOGO_PROVEEDORES!A:Z?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}

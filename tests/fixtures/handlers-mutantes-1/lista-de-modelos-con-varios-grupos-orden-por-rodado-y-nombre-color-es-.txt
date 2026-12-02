@@ -1,0 +1,103 @@
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "r"
+  -> 301 [HTML] "📦 <b>17 resultados para \"r\"</b>\nElegí un modelo:"
+     [["Orbea R29 (local)|prod_B16"],["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["Trek Loki R27.5 — 2 colores (local/galpon)|grp_B07"],["Quinto (local)|prod_S15"],["Bell Casco Sport — 2 colores (local/galpon)|grp_A01"],["Cateye Luz delantera (local)|prod_A05"],["Cateye Luz trasera (local)|prod_A04"],["Topeak Funda de cuadro (local)|prod_F01"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "mo"
+  -> 301 [HTML] "📦 <b>8 resultados para \"mo\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca grp_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R26</b> — 6 variante(s)\n¿Cuál buscás?"
+     [["R29 T:17 - Negro — 2 uds (local/galpon)|vgrp_B01"],["R29 T:19 - Rojo (local)|prod_B03"],["R29 T:17 - Rojo (local)|prod_B11"],["R29 T:19 - Negro (local)|prod_B12"],["R26 T:17 - Negro (local)|prod_B10"],["R26 T:15 (local)|prod_B04"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R29 Negro</b> — 2 unidades\nElegí cuál:"
+     [["B01 — local|prod_B01"],["B02 — galpon|prod_B02"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_B03
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R29 Rojo</b> — 1 unidades\nElegí cuál:"
+     [["B03 — local|prod_B03"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_B04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R26</b> — 1 unidades\nElegí cuál:"
+     [["B04 — local|prod_B04"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_B07
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Trek Loki R27.5</b> — 1 unidades\nElegí cuál:"
+     [["B07 — local|prod_B07"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca grp_B07
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Trek Loki R27.5</b> — 2 variante(s)\n¿Cuál buscás?"
+     [["R27.5 (local)|prod_B07"],["R27.5 - Verde (galpon)|prod_B08"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca grp_B06
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R26</b> — 6 variante(s)\n¿Cuál buscás?"
+     [["R29 T:17 - Negro — 2 uds (local/galpon)|vgrp_B01"],["R29 T:19 - Rojo (local)|prod_B03"],["R29 T:17 - Rojo (local)|prod_B11"],["R29 T:19 - Negro (local)|prod_B12"],["R26 T:17 - Negro (local)|prod_B10"],["R26 T:15 (local)|prod_B04"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca grp_B09
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ No hay variantes disponibles en stock para este modelo."
+     [["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_B06
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ Ya no quedan unidades disponibles de esa variante."
+     [["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_B09
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ Ya no quedan unidades disponibles de esa variante."
+     [["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_NO-HAY
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ No encontrado."
+     (sin botones)
+  sesion: "" {}
+> JuanPablo toca grp_NO-HAY
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ Modelo no encontrado."
+     (sin botones)
+  sesion: "" {}
+> JuanPablo toca vgrp_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Bell Casco Sport</b> — 1 unidades\nElegí cuál:"
+     [["A01 — local|prod_A01"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vgrp_B13
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 3.0 R29 Negro</b> — 1 unidades\nElegí cuál:"
+     [["B13 — local|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca prod_B02
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0</b> R29\nTalle: 17 | Color: Negro\n📍 galpon | Stock: 1 | disponible\n💰 Precio: $300.000 | Mín: $250.000"
+     [["⚡ Venta rápida|vrap_B02","🧾 Con factura|vender_B02"],["📷 Agregar foto|foto_B02"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca prod_NO-HAY
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Producto no encontrado."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca prod_B06
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0</b> R29\nTalle: 21 | Color: Gris\n📍 local | Stock: 0 | vendido\n💰 Precio: $300.000 | Mín: $250.000"
+     [["📷 Agregar foto|foto_B06"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}

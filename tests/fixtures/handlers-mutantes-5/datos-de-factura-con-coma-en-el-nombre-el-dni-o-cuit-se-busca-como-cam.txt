@@ -1,0 +1,69 @@
+> JuanPablo toca factura
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Datos para factura</b>\nMandame todo en un mensaje con este formato:\n\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Descripción, Precio, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan García, Av. Corrientes 123, 20-12345678-9, B, Trek Mountain Pro 29, 150000, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_DATA" {}
+> JuanPablo dice "Perez, Ana 20-12345678-9, Calle 1, 12345678, B, Casco, 1000"
+  -> 301 [HTML] "🧾 <b>Confirmar datos:</b>\nCliente: Perez, Ana 20-12345678-9\nDomicilio: Calle 1\nDNI/CUIT: 12345678\nTipo: B\nDescripción: Casco\nPrecio: $1000"
+     [["✅ Confirmar|fact_ok","❌ Cancelar|main_menu"]]
+  sesion: "FACT_CONF" {"nombre":"Perez, Ana 20-12345678-9","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","descripcion":"Casco","precio":"1000","mail":"","telefono":""}
+> JuanPablo toca factura
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Datos para factura</b>\nMandame todo en un mensaje con este formato:\n\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Descripción, Precio, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan García, Av. Corrientes 123, 20-12345678-9, B, Trek Mountain Pro 29, 150000, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_DATA" {}
+> JuanPablo dice "Perez, 20-12345678-90, Calle 1, 12345678, B, Casco, 1000"
+  -> 301 [HTML] "🧾 <b>Confirmar datos:</b>\nCliente: Perez, 20-12345678-90\nDomicilio: Calle 1\nDNI/CUIT: 12345678\nTipo: B\nDescripción: Casco\nPrecio: $1000"
+     [["✅ Confirmar|fact_ok","❌ Cancelar|main_menu"]]
+  sesion: "FACT_CONF" {"nombre":"Perez, 20-12345678-90","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","descripcion":"Casco","precio":"1000","mail":"","telefono":""}
+> JuanPablo toca factura
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Datos para factura</b>\nMandame todo en un mensaje con este formato:\n\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Descripción, Precio, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan García, Av. Corrientes 123, 20-12345678-9, B, Trek Mountain Pro 29, 150000, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_DATA" {}
+> JuanPablo dice "Perez, Ana, Calle 1, 12345678, B, Casco"
+  -> 301 [HTML] "❌ El precio no es válido. Usá solo números (ej: 150000). Reintentá."
+     (sin botones)
+  sesion: "FACT_DATA" {}
+> JuanPablo toca factura
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Datos para factura</b>\nMandame todo en un mensaje con este formato:\n\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Descripción, Precio, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan García, Av. Corrientes 123, 20-12345678-9, B, Trek Mountain Pro 29, 150000, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_DATA" {}
+> JuanPablo dice "Perez, Ana, Calle 1, 20-12345678-9, B, Casco, 1000, ana@example.invalid, 1155550000"
+  -> 301 [HTML] "🧾 <b>Confirmar datos:</b>\nCliente: Perez, Ana\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Casco\nPrecio: $1000\nMail: ana@example.invalid\nTeléfono: 1155550000"
+     [["✅ Confirmar|fact_ok","❌ Cancelar|main_menu"]]
+  sesion: "FACT_CONF" {"nombre":"Perez, Ana","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion":"Casco","precio":"1000","mail":"ana@example.invalid","telefono":"1155550000"}
+> JuanPablo toca factura
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Datos para factura</b>\nMandame todo en un mensaje con este formato:\n\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Descripción, Precio, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan García, Av. Corrientes 123, 20-12345678-9, B, Trek Mountain Pro 29, 150000, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_DATA" {}
+> JuanPablo dice "Perez, Ana, Calle 1, 2012345678, B, Casco, 1000"
+  -> 301 [HTML] "El tipo debe ser A, B o C. Reintentá."
+     (sin botones)
+  sesion: "FACT_DATA" {}
+> JuanPablo toca factura
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Datos para factura</b>\nMandame todo en un mensaje con este formato:\n\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Descripción, Precio, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan García, Av. Corrientes 123, 20-12345678-9, B, Trek Mountain Pro 29, 150000, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_DATA" {}
+> JuanPablo dice "Ana, Calle 1, 12345, B, Casco, "
+  -> 301 [HTML] "❌ El precio no es válido. Usá solo números (ej: 150000). Reintentá."
+     (sin botones)
+  sesion: "FACT_DATA" {}
+> JuanPablo toca factura
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Datos para factura</b>\nMandame todo en un mensaje con este formato:\n\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Descripción, Precio, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan García, Av. Corrientes 123, 20-12345678-9, B, Trek Mountain Pro 29, 150000, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_DATA" {}
+> JuanPablo dice "Ana, Calle 1, 12345, B, Casco, 0"
+  -> 301 [HTML] "❌ El precio no es válido. Usá solo números (ej: 150000). Reintentá."
+     (sin botones)
+  sesion: "FACT_DATA" {}
+> JuanPablo toca fact_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esta confirmación ya fue procesada o expiró."
+     [["🏠 Menú|main_menu"]]
+  sesion: "FACT_DATA" {}
+  [FACTURAS]

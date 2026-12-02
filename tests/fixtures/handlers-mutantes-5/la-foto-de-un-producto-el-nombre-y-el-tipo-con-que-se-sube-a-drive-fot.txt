@@ -1,0 +1,44 @@
+> JuanPablo toca foto_B04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Giant Atlas</b> (B04):"
+     [["❌ Cancelar|ficha_B04"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B04","marca":"Giant","modelo":"Atlas"}
+> JuanPablo manda {"photo":[{"file_id":"CHICA"},{"file_id":"GRANDE"}]}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | producto_B04_1781535773000.jpg | image/jpeg
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"GRANDE"}
+  -> 301 [HTML] "✅ Foto guardada para <b>Giant Atlas</b>.\n🔗 <a href=\"https://drive.example.invalid/f\">Ver en Drive</a>"
+     [["📋 Ver detalle|ficha_B04","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Cube Aim</b> (B05):"
+     [["❌ Cancelar|ficha_B05"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B05","marca":"Cube","modelo":"Aim"}
+> JuanPablo manda {"document":{"file_id":"DOC-PNG","mime_type":"image/png"}}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | producto_B05_1781535779000.png | image/png
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"DOC-PNG"}
+  -> 301 [HTML] "✅ Foto guardada para <b>Cube Aim</b>.\n🔗 <a href=\"https://drive.example.invalid/f\">Ver en Drive</a>"
+     [["📋 Ver detalle|ficha_B05","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_B06
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Trek Loki</b> (B06):"
+     [["❌ Cancelar|ficha_B06"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B06","marca":"Trek","modelo":"Loki"}
+> JuanPablo manda {"document":{"file_id":"DOC-SIN-TIPO"}}
+# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | producto_B06_1781535785000.jpg | image/jpeg
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"DOC-SIN-TIPO"}
+  -> 301 [HTML] "✅ Foto guardada para <b>Trek Loki</b>.\n🔗 <a href=\"https://drive.example.invalid/f\">Ver en Drive</a>"
+     [["📋 Ver detalle|ficha_B06","🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:02:53","foto_url":"GRANDE","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"S","ultima_actualizacion":"15-06-2026 12:02:59","foto_url":"DOC-PNG","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B06","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":"L","ultima_actualizacion":"15-06-2026 12:03:05","foto_url":"DOC-SIN-TIPO","color":"Verde"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}

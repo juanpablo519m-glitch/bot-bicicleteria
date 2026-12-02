@@ -1,0 +1,6 @@
+  .. GET <PLANILLA>/values/STOCK!A2:S1000?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# Google falla al leer, con su mensaje
+  !! error: [sort] cuota agotada
+# Google falla con un error sin cuerpo y con un cuerpo sin "error"
+  !! error: [sort] Sin cuerpo
+  !! error: [sort] Cuerpo vacio

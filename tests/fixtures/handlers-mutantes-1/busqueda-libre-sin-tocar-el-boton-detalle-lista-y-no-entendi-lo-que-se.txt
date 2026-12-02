@@ -1,0 +1,20 @@
+> Empleado dice "talon"
+  -> 302 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado dice "trek"
+  -> 302 [HTML] "📦 <b>Trek Loki R27.5</b> — 2 variante(s)\n¿Cuál buscás?"
+     [["R27.5 (local)|prod_B07"],["R27.5 - Verde (galpon)|prod_B08"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado dice "qwerty"
+  -> 302 [HTML] "No entendí ese mensaje. Usá el menú 👇"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"]]
+  sesion: "" {}
+> Empleado dice "B05"
+  -> 302 [HTML] "📦 <b>8 resultados para \"B05\"</b>\nElegí un modelo:"
+     [["Giant Talon R29 (local)|prod_B05"],["Raleigh Mojave 2.0 R29 — 4 colores (local/galpon)|grp_B01"],["Trek Loki R27.5 — 2 colores (local/galpon)|grp_B07"],["Cateye Luz delantera (local)|prod_A05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo dice "giant"
+  -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}

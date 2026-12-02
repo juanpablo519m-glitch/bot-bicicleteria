@@ -1,0 +1,5 @@
+  .. PUT <PLANILLA>/values/HISTORIAL!A3:N3?valueInputOption=USER_ENTERED {"values":[["solo nulos","","","","","","","","","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/HISTORIAL!A3:N3?valueInputOption=USER_ENTERED {"values":[["nulo y vacio","","","","","","","","","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/HISTORIAL!A5:N5?valueInputOption=USER_ENTERED {"values":[["nulo y un dato","","","","","","","","","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/HISTORIAL!A3:N3?valueInputOption=USER_ENTERED {"values":[["una fila nula entera","","","","","","","","","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# ["HISTORIAL!A3:N3","HISTORIAL!A3:N3","HISTORIAL!A5:N5","HISTORIAL!A3:N3"]

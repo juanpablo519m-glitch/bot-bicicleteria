@@ -1,0 +1,25 @@
+> Empleado dice "talon"
+  -> 302 [HTML] "Producto: <b>Giant Talon</b>\nUbicación actual: local\n\n¿A dónde lo transferís?"
+     [["🏪 Local|transf_local","🏭 Galpón|transf_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "" {"viejo":true}
+> Empleado dice "talon"
+  -> 302 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {"viejo":true}
+> JuanPablo dice "talon"
+  !! error: [sesion] datos corruptos para 301: Expected property name or '}' in JSON at position 1 (line 1 column 2) | {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigu
+  -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca main_menu
+  !! error: [sesion] datos corruptos para 301: Expected property name or '}' in JSON at position 1 (line 1 column 2) | {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigu
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Hola <b>Juan Pablo</b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+  [SESIONES]
+    {"telegram_id":302,"datos":"{\"viejo\":true}"}
+    {"telegram_id":302,"datos":"{}","ts":"15-06-2026 12:02:47"}
+    {"telegram_id":302,"datos":"{\"ultimo\":true}"}
+    {"telegram_id":301,"datos":"{}","ts":"15-06-2026 12:02:53"}
+    {"telegram_id":301,"datos":"{{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue "}

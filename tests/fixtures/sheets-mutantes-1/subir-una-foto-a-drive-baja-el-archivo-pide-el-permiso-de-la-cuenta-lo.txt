@@ -1,0 +1,24 @@
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/a.jpg {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://oauth2.googleapis.com/token "client_id=cliente-de-prueba&client_secret=secreto-de-prueba&refresh_token=permiso-de-prueba&grant_type=refresh_token" {"headers":{"Content-Type":"application/x-www-form-urlencoded"},"timeout":20000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink "--bicimqflllg8\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"producto_B01_1.jpg\",\"parents\":[\"1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD\"]}\r\n--bicimqflllg8\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqflllg8--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqflllg8"},"timeout":60000,"maxBodyLength":"Infinity"}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions {"role":"reader","type":"anyone"} {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+# link https://drive.example.invalid/archivo
+# otra subida: el permiso de la cuenta sale del cache
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/b.pdf {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink "--bicimqflllg8\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"factura_15-06-2026.pdf\",\"parents\":[\"1U-o_gMKtbxYDkWM_LWeZUTc2LdpxJuIP\"]}\r\n--bicimqflllg8\r\nContent-Type: application/pdf\r\n\r\narchivo\r\n--bicimqflllg8--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqflllg8"},"timeout":60000,"maxBodyLength":"Infinity"}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions {"role":"reader","type":"anyone"} {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+# link https://drive.example.invalid/archivo
+# sin tipo declarado: jpeg
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/c.jpg {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink "--bicimqflllg8\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"producto_B02.jpg\",\"parents\":[\"1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD\"]}\r\n--bicimqflllg8\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqflllg8--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqflllg8"},"timeout":60000,"maxBodyLength":"Infinity"}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions {"role":"reader","type":"anyone"} {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+# a los 3.439.999 ms el permiso sigue; a los 3.440.000 se renueva
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/d.jpg {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink "--bicimqfnnbrr\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"producto_B03.jpg\",\"parents\":[\"1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD\"]}\r\n--bicimqfnnbrr\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqfnnbrr--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqfnnbrr"},"timeout":60000,"maxBodyLength":"Infinity"}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions {"role":"reader","type":"anyone"} {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/e.jpg {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://oauth2.googleapis.com/token "client_id=cliente-de-prueba&client_secret=secreto-de-prueba&refresh_token=permiso-de-prueba&grant_type=refresh_token" {"headers":{"Content-Type":"application/x-www-form-urlencoded"},"timeout":20000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink "--bicimqfnnbrs\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"producto_B04.jpg\",\"parents\":[\"1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD\"]}\r\n--bicimqfnnbrs\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqfnnbrs--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqfnnbrs"},"timeout":60000,"maxBodyLength":"Infinity"}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions {"role":"reader","type":"anyone"} {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+  !! error: [drive upload] subió pero no pude darle link público: sin permiso para compartir
+# link https://drive.google.com/file/d/ID-SIN-LINK/view

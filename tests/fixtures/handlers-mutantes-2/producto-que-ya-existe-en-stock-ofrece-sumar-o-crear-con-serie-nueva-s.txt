@@ -1,0 +1,152 @@
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "accesorio, Raleigh, Mojave 2.0, 300000, 1, 29, 17, Negro, B01, 2, Remito 9"
+  -> 302 [HTML] "⚠️ <b>Ya existe este producto en stock:</b>\n\nSerie: <code>B01</code>\nRaleigh Mojave 2.0 — Talle 17 — Negro\nStock actual: <b>2</b> uds\n\n¿Qué querés hacer?"
+     [["🔄 Sumar 2 uds al stock de B01|movsum_B01"],["➕ Crear con serie nueva (auto)|movnew_auto"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B01","auto":false,"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"300000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito 9"}
+> Empleado toca movsum_B01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Entrada de <b>2</b> uds para <b>B01</b> enviada para aprobación (el stock se suma cuando un admin la apruebe).\nMovimiento <b>MOV-1781535997000</b>."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Entrada de stock de Empleado:\nProducto: B01 Raleigh Mojave 2.0\nCantidad: 2\nRef: Remito 9"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Entrada de stock de Empleado:\nProducto: B01 Raleigh Mojave 2.0\nCantidad: 2\nRef: Remito 9"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Entrada de stock de Empleado:\nProducto: B01 Raleigh Mojave 2.0\nCantidad: 2\nRef: Remito 9"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"MOV-1781535997000","tipo":"entrada","estado":"pendiente","id_producto":"B01","numero_serie":"B01","cantidad":"2","descripcion_movimiento":"entrada 2u B01","referencia_doc":"Remito 9","hash_duplicado":"B01-entrada-2-Remito 9","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:06:37"}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "accesorio, Raleigh, Mojave 2.0, 300000, 1, 29, 17, Negro, B01, 1, Remito 10"
+  -> 302 [HTML] "⚠️ <b>Ya existe este producto en stock:</b>\n\nSerie: <code>B01</code>\nRaleigh Mojave 2.0 — Talle 17 — Negro\nStock actual: <b>2</b> uds\n\n¿Qué querés hacer?"
+     [["🔄 Sumar 1 ud al stock de B01|movsum_B01"],["➕ Crear con serie nueva (auto)|movnew_auto"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B01","auto":false,"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"300000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":1,"referencia":"Remito 10"}
+> Empleado toca movnew_auto
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Producto <b>A03</b> creado y movimiento <b>MOV-1781536009000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: A03 Raleigh Mojave 2.0 T17 Negro\nCantidad: 1\nRef: Remito 10"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: A03 Raleigh Mojave 2.0 T17 Negro\nCantidad: 1\nRef: Remito 10"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: A03 Raleigh Mojave 2.0 T17 Negro\nCantidad: 1\nRef: Remito 10"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "accesorio, Raleigh, Mojave 2.0, 300000, 1, 29, 17, Negro, B01, 1, Remito 11"
+  -> 302 [HTML] "⚠️ <b>Ya existe este producto en stock:</b>\n\nSerie: <code>B01</code>\nRaleigh Mojave 2.0 — Talle 17 — Negro\nStock actual: <b>2</b> uds\n\n¿Qué querés hacer?"
+     [["🔄 Sumar 1 ud al stock de B01|movsum_B01"],["➕ Crear con serie nueva (auto)|movnew_auto"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B01","auto":false,"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"300000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":1,"referencia":"Remito 11"}
+> Empleado toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ El número de serie <code>B01</code> ya existe en STOCK. Cada unidad va con su propia serie."
+     [["➕ Crear con serie nueva (auto)|movnew_auto"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B01","auto":false,"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"300000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":1,"referencia":"Remito 11"}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "accesorio, Bell, Casco Sport, 15000, 1, , , , A01, 1, Remito 12"
+  -> 302 [HTML] "⚠️ <b>Ya existe este producto en stock:</b>\n\nSerie: <code>A01</code>\nBell Casco Sport\nStock actual: <b>5</b> uds\n\n¿Qué querés hacer?"
+     [["🔄 Sumar 1 ud al stock de A01|movsum_A01"],["➕ Crear con serie nueva (auto)|movnew_auto"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"A01","auto":false,"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","precio":"15000","precioMin":"15000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"","talle":"","color":"","cantidad":1,"referencia":"Remito 12"}
+> Empleado toca movsum_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Entrada de <b>1</b> ud para <b>A01</b> enviada para aprobación (el stock se suma cuando un admin la apruebe).\nMovimiento <b>MOV-1781536033000</b>."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Entrada de stock de Empleado:\nProducto: A01 Bell Casco Sport\nCantidad: 1\nRef: Remito 12"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Entrada de stock de Empleado:\nProducto: A01 Bell Casco Sport\nCantidad: 1\nRef: Remito 12"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Entrada de stock de Empleado:\nProducto: A01 Bell Casco Sport\nCantidad: 1\nRef: Remito 12"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"A03","ubicacion":"local","stock_actual":"0","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"0","precio_max":"300000","precio_min":"300000","rodado":"29","talle":"17","fecha_ingreso":"15-06-2026 12:06:49","ultima_actualizacion":"15-06-2026 12:06:49","color":"Negro"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"MOV-1781535997000","tipo":"entrada","estado":"pendiente","id_producto":"B01","numero_serie":"B01","cantidad":"2","descripcion_movimiento":"entrada 2u B01","referencia_doc":"Remito 9","hash_duplicado":"B01-entrada-2-Remito 9","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:06:37"}
+    {"id_movimiento":"MOV-1781536009000","tipo":"entrada","estado":"pendiente","id_producto":"A03","numero_serie":"A03","cantidad":"1","descripcion_movimiento":"entrada 1u A03","referencia_doc":"Remito 10","hash_duplicado":"A03-entrada-1-Remito 10","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:06:49"}
+    {"id_movimiento":"MOV-1781536033000","tipo":"entrada","estado":"pendiente","id_producto":"A01","numero_serie":"A01","cantidad":"1","descripcion_movimiento":"entrada 1u A01","referencia_doc":"Remito 12","hash_duplicado":"A01-entrada-1-Remito 12","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:07:13"}
+> Empleado toca movsum_B01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: la entrada de 1 de A01 terminó a las 12:07:13. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "bicicleta, Cube, Aim, 400000, 1, 29, M, Verde, B55, 1, Remito 13"
+  -> 302 [HTML] "📦 <b>Confirmar nuevo producto:</b>\nSerie: <b>B55</b>\nTipo: bicicleta | Cube Aim R29 TM Verde\nPrecio: $400000 | Stock mín: 1\n\n📥 Entrada: 1 unidades\nRef: Remito 13"
+     [["✅ Confirmar|movnew_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B55","auto":false,"tipo":"bicicleta","marca":"Cube","modelo":"Aim","precio":"400000","precioMin":"400000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"29","talle":"M","color":"Verde","cantidad":1,"referencia":"Remito 13"}
+> Empleado toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ El número de serie <code>B55</code> ya existe en STOCK. Cada unidad va con su propia serie."
+     [["➕ Crear con serie nueva (auto)|movnew_auto"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B55","auto":false,"tipo":"bicicleta","marca":"Cube","modelo":"Aim","precio":"400000","precioMin":"400000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"29","talle":"M","color":"Verde","cantidad":1,"referencia":"Remito 13"}
+> Empleado toca movnew_auto
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Producto <b>B56</b> creado y movimiento <b>MOV-1781536051000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B56 Cube Aim TM Verde\nCantidad: 1\nRef: Remito 13"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B56 Cube Aim TM Verde\nCantidad: 1\nRef: Remito 13"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B56 Cube Aim TM Verde\nCantidad: 1\nRef: Remito 13"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}

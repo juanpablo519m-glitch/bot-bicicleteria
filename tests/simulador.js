@@ -11,6 +11,8 @@ Object.assign(process.env, {
   BOT_TOKEN: 'TOKEN-DE-PRUEBA', SHEET_ID: 'PLANILLA-DE-PRUEBA', SA_EMAIL: 'prueba@example.invalid',
   SA_PRIVATE_KEY: privateKey.export({ type: 'pkcs8', format: 'pem' }), GROQ_KEY: 'groq-de-prueba',
   ADMIN_ID: '1', WEBHOOK_URL: 'https://bot.example.invalid/webhook',
+  // el secreto que Telegram manda en cada pedido al /webhook (18/11/2026), de mentira
+  WEBHOOK_SECRET: 'secreto-de-mentira-del-webhook-para-las-pruebas',
   // el permiso de Drive de Juan Pablo, de mentira (desde el 31/10/2026 el bot sube solo, sin n8n)
   GOOGLE_OAUTH_CLIENT_ID: 'cliente-de-prueba', GOOGLE_OAUTH_CLIENT_SECRET: 'secreto-de-prueba',
   GOOGLE_OAUTH_REFRESH: 'permiso-de-prueba',
@@ -21,13 +23,14 @@ for (const m of ['http', 'https']) {
 }
 
 const axios = require('axios');
-const DEMORA = 5;
+const DEMORA = Number(process.env.SIM_DEMORA) || 5;   // ms que tarda cada pedido (las pruebas "mutantes" lo bajan: tests/ayudas-mutantes.js)
 const demora = { lectura: DEMORA, escritura: DEMORA };   // un test puede hacer las escrituras mas lentas que las lecturas
 const realSetTimeout = global.setTimeout;
 const hojas = {};          // nombre -> filas; hojas.STOCK[0] = encabezados, hojas.STOCK[r-1] = fila r de la planilla
 const llamadas = [];       // todo lo que se le pidio a la "red": { metodo, url, body }
-const telegram = { enviados: [], webhook: null, transcripcion: '', ocr: '[]' };
+const telegram = { enviados: [], webhook: null, secreto: null, transcripcion: '', ocr: '[]' };
 const fallarLectura = new Set();   // hojas cuya proxima lectura falla (para simular a Google caido)
+const columnasMax = {};            // hoja -> cuantas columnas tiene la pestana (sin nada: todas). Escribir mas alla falla como en Google ("exceeds grid limits")
 let enVuelo = 0;
 
 const colNum = l => l.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;   // A -> 0
@@ -55,6 +58,9 @@ function leer(a1) {
 }
 function escribir(a1, valores, modo) {
   const r = rango(a1), filas = hojas[r.hoja] || (hojas[r.hoja] = []);
+  if (columnasMax[r.hoja] && r.c1 >= columnasMax[r.hoja]) {
+    throw Object.assign(new Error('Request failed with status code 400'), { response: { status: 400, data: { error: { code: 400, message: `Range ('${r.hoja}'!${a1.split('!')[1]}) exceeds grid limits. Max rows: 1000, max columns: ${columnasMax[r.hoja]}` } } } });
+  }
   valores.forEach((vals, i) => {
     const f = r.f0 + i;
     while (filas.length < f) filas.push([]);
@@ -90,7 +96,8 @@ function atender(metodo, url, body) {
       if (api === 'sendMessage') { telegram.enviados.push(body); return { ok: true, result: { message_id: telegram.enviados.length } }; }
       if (api === 'getFile') return { ok: true, result: { file_path: 'fotos/archivo.jpg' } };
       if (api === 'getWebhookInfo') return { ok: true, result: telegram.webhook || {} };
-      if (api === 'setWebhook') { telegram.webhook = { url: body.url, allowed_updates: body.allowed_updates }; return { ok: true, result: true }; }
+      // (como el Telegram de verdad: el secreto se guarda pero getWebhookInfo NO lo devuelve; queda aparte, en telegram.secreto)
+      if (api === 'setWebhook') { telegram.webhook = { url: body.url, allowed_updates: body.allowed_updates }; telegram.secreto = body.secret_token; return { ok: true, result: true }; }
       return { ok: true, result: true };   // answerCallbackQuery, sendPhoto
     });
   }
@@ -142,14 +149,18 @@ async function esperarRed() {
   throw new Error('quedaron pedidos colgados en el simulador');
 }
 
-const { HEADERS, cache, state, refreshCache } = require('../lib/sheets');
+const { HEADERS, POR_POSICION, cache, state, refreshCache } = require('../lib/sheets');
+/** Las columnas que el bot lee por su posicion (stock_antes en T): [campo, indice] de esa hoja. */
+const porPosicion = nombre => Object.entries(POR_POSICION[nombre] || {});
 
 // Arma la planilla falsa con filas como objetos ({ marca: 'Raleigh', ... }) y carga el cache del bot.
 async function planilla(datos) {
   for (const k of Object.keys(hojas)) delete hojas[k];
   for (const [nombre, filas] of Object.entries(datos)) {
     const enc = HEADERS[nombre] || Object.keys(filas[0] || {});
-    hojas[nombre] = [enc.slice(), ...filas.map(o => (Array.isArray(o) ? o : enc.map(h => (o[h] === undefined ? '' : o[h]))))];
+    // (un titulo repetido, como en la planilla real: el dato va solo en la primera columna)
+    const aFila = o => { const r = enc.map((h, i) => (o[h] === undefined || enc.indexOf(h) !== i ? '' : o[h])); for (const [c, i] of porPosicion(nombre)) if (o[c] !== undefined) r[i] = o[c]; return r; };
+    hojas[nombre] = [enc.slice(), ...filas.map(o => (Array.isArray(o) ? o : aFila(o)))];
   }
   for (const n of [...Object.keys(HEADERS), 'CATALOGO_PROVEEDORES', 'VISTA_BICIS'])
     if (!hojas[n]) hojas[n] = [HEADERS[n] ? HEADERS[n].slice() : ['col']];
@@ -157,17 +168,26 @@ async function planilla(datos) {
   llamadas.length = 0;
   diferidos.length = 0;
   fallarLectura.clear();
+  for (const k of Object.keys(columnasMax)) delete columnasMax[k];
   demora.lectura = demora.escritura = DEMORA;
   state.cacheReady = false;
   state.sesionesCargadas = false;
   cache.sesiones = [];
+  // (planilla nueva = bot recien arrancado: lo que vivia en su memoria se pierde -las ventas a verificar, lo ultimo que termino cada uno- y, como al arrancar
+  // (lib/arranque.js), las ventas a verificar se rearman desde la planilla. Las operaciones abiertas NO se retoman solas aca: eso lo prueban las pruebas del arranque)
+  require('../lib/venta-retenidas').olvidarRetenidas();
+  require('../lib/operacion').olvidarFines();
+  require('../lib/atencion').reiniciar();   // (ni arrancando ni apagando: lib/atencion.js)
   await refreshCache();
+  await require('../lib/venta-retenidas').rearmarRetenidas();
   await esperarRed();
 }
 // Filas de una hoja como objetos, con el numero de fila real de la planilla en _fila.
 function filas(nombre) {
   const [enc, ...resto] = hojas[nombre] || [[]];
-  return resto.map((f, i) => ({ _fila: i + 2, ...Object.fromEntries(enc.map((h, j) => [h, f[j] === undefined ? '' : f[j]])) }))
+  // (un titulo repetido: manda la primera columna, y la otra solo si la primera esta vacia; igual que lib/sheets.js. Los titulos vacios -VISTA_BICIS- como antes: el ultimo)
+  const fila = f => { const o = enc.reduce((x, h, j) => { if (vacia(h) || !(h in x) || vacia(x[h])) x[h] = f[j] === undefined ? '' : f[j]; return x; }, {}); for (const [c, i] of porPosicion(nombre)) o[c] = f[i] === undefined ? '' : f[i]; return o; };
+  return resto.map((f, i) => ({ _fila: i + 2, ...fila(f) }))
     .filter(o => Object.keys(o).some(k => k !== '_fila' && !vacia(o[k])));
 }
 
@@ -197,6 +217,6 @@ function correr(pruebas) {
 }
 
 module.exports = {
-  hojas, llamadas, telegram, fallarLectura, demora, planilla, filas, esperarRed, correrDiferidos,
+  hojas, llamadas, telegram, fallarLectura, columnasMax, demora, planilla, filas, esperarRed, correrDiferidos,
   texto, boton, mensaje, mensajesA, ultimo, botonesDe, correr,
 };

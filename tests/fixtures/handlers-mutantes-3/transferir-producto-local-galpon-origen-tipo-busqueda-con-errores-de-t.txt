@@ -1,0 +1,184 @@
+> Empleado toca transf2
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> Empleado toca t2_or_galpon
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>De galpon → local</b>\n¿Qué tipo de producto?"
+     [["🚲 Bicicleta|t2_cat_bici","🏗️ Cuadro|t2_cat_cuad"],["🔧 Accesorio|t2_cat_acc","🔍 Todos|t2_cat_todo"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CAT" {"origen":"galpon","destino":"local"}
+> Empleado toca t2_cat_bici
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Escribí la marca o modelo (toleramos errores de tipeo):"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"bicicleta"}
+> Empleado dice "zzzzz"
+  -> 302 [HTML] "❌ No encontré \"zzzzz\" en galpon. Intentá con otro nombre:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"bicicleta"}
+> Empleado dice "giant"
+  -> 302 [HTML] "🔍 Encontré 2 coincidencias. ¿Cuál es?"
+     [["Giant Talon R29 T:M Rojo (B02)|t2_pick_B02"],["Giant Talon R29 T:S Azul (B05)|t2_pick_B05"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_PICK" {"origen":"galpon","destino":"local","cat":"bicicleta"}
+> Empleado toca t2_pick_NO-HAY
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ Producto no encontrado."
+     (sin botones)
+  sesion: "TRANSF2_PICK" {"origen":"galpon","destino":"local","cat":"bicicleta"}
+> Empleado toca t2_pick_B05
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\n📦 Giant Talon R29 (B05)\n📐 Talle: S\n🎨 Color: Azul\n📍 galpon → local"
+     [["✅ Confirmar|t2_ok","❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CONF" {"origen":"galpon","destino":"local","cat":"bicicleta","numero_serie":"B05","marca":"Giant","modelo":"Talon","rodado":"29","talle":"S","color":"Azul"}
+> Empleado toca t2_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Giant Talon R29</b> transferido a <b>local</b>."
+     [["🔄 Otra transferencia|transf2","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca t2_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B05 a local terminó a las 12:20:08. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:20:08","color":"Azul"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Luz","numero_serie":"A03","ubicacion":"galpon","stock_actual":4,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"talle":"U","color":"Negro"}
+> Empleado toca transf2
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> Empleado toca t2_or_local
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>De local → galpon</b>\n¿Qué tipo de producto?"
+     [["🚲 Bicicleta|t2_cat_bici","🏗️ Cuadro|t2_cat_cuad"],["🔧 Accesorio|t2_cat_acc","🔍 Todos|t2_cat_todo"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CAT" {"origen":"local","destino":"galpon"}
+> Empleado toca t2_cat_acc
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Escribí la marca o modelo (toleramos errores de tipeo):"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"local","destino":"galpon","cat":"accesorio"}
+> Empleado dice "cask"
+  -> 302 [HTML] "❌ No encontré \"cask\" en local. Intentá con otro nombre:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"local","destino":"galpon","cat":"accesorio"}
+> Empleado toca t2_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B05 a local terminó a las 12:20:08. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"local","destino":"galpon","cat":"accesorio"}
+> Empleado toca transf2
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> Empleado toca t2_or_galpon
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>De galpon → local</b>\n¿Qué tipo de producto?"
+     [["🚲 Bicicleta|t2_cat_bici","🏗️ Cuadro|t2_cat_cuad"],["🔧 Accesorio|t2_cat_acc","🔍 Todos|t2_cat_todo"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CAT" {"origen":"galpon","destino":"local"}
+> Empleado toca t2_cat_todo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Escribí la marca o modelo (toleramos errores de tipeo):"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":""}
+> Empleado dice "luz"
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\n📦 Bell Luz (A03)\n📐 Talle: U\n🎨 Color: Negro\n📍 galpon → local"
+     [["✅ Confirmar|t2_ok","❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CONF" {"origen":"galpon","destino":"local","cat":"","numero_serie":"A03","marca":"Bell","modelo":"Luz","rodado":"","talle":"U","color":"Negro"}
+> Empleado toca t2_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Bell Luz</b> transferido a <b>local</b>."
+     [["🔄 Otra transferencia|transf2","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca transf2
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> Empleado toca t2_or_galpon
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>De galpon → local</b>\n¿Qué tipo de producto?"
+     [["🚲 Bicicleta|t2_cat_bici","🏗️ Cuadro|t2_cat_cuad"],["🔧 Accesorio|t2_cat_acc","🔍 Todos|t2_cat_todo"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CAT" {"origen":"galpon","destino":"local"}
+> Empleado toca t2_cat_cuad
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Escribí la marca o modelo (toleramos errores de tipeo):"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"cuadro"}
+> Empleado dice "raleigh"
+  -> 302 [HTML] "❌ No encontré \"raleigh\" en galpon. Intentá con otro nombre:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"cuadro"}
+> Empleado toca transf2
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> Empleado toca t2_or_local
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>De local → galpon</b>\n¿Qué tipo de producto?"
+     [["🚲 Bicicleta|t2_cat_bici","🏗️ Cuadro|t2_cat_cuad"],["🔧 Accesorio|t2_cat_acc","🔍 Todos|t2_cat_todo"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CAT" {"origen":"local","destino":"galpon"}
+> Empleado toca t2_cat_todo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Escribí la marca o modelo (toleramos errores de tipeo):"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"local","destino":"galpon","cat":""}
+> Empleado dice "trek"
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\n📦 Trek Loki (B04)\n📍 local → galpon"
+     [["✅ Confirmar|t2_ok","❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CONF" {"origen":"local","destino":"galpon","cat":"","numero_serie":"B04","marca":"Trek","modelo":"Loki","rodado":"","talle":"","color":""}
+> Empleado toca t2_cat_bici
+  .. responde el boton (con id) ""
+  sesion: "TRANSF2_CONF" {"origen":"local","destino":"galpon","cat":"","numero_serie":"B04","marca":"Trek","modelo":"Loki","rodado":"","talle":"","color":""}
+> Empleado toca t2_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Trek Loki</b> transferido a <b>galpon</b>."
+     [["🔄 Otra transferencia|transf2","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca transf2
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> Empleado toca t2_or_galpon
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>De galpon → local</b>\n¿Qué tipo de producto?"
+     [["🚲 Bicicleta|t2_cat_bici","🏗️ Cuadro|t2_cat_cuad"],["🔧 Accesorio|t2_cat_acc","🔍 Todos|t2_cat_todo"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CAT" {"origen":"galpon","destino":"local"}
+> Empleado toca t2_cat_acc
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Escribí la marca o modelo (toleramos errores de tipeo):"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"accesorio"}
+> Empleado dice "bell"
+  -> 302 [HTML] "❌ No encontré \"bell\" en galpon. Intentá con otro nombre:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"accesorio"}
+> Empleado toca t2_pick_A03
+  .. responde el boton (con id) ""
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"accesorio"}
+> Empleado toca t2_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B04 a galpon terminó a las 12:21:11. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"accesorio"}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000,"ultima_actualizacion":"15-06-2026 12:21:11"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:20:08","color":"Azul"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Luz","numero_serie":"A03","ubicacion":"local","stock_actual":4,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"talle":"U","ultima_actualizacion":"15-06-2026 12:20:41","color":"Negro"}

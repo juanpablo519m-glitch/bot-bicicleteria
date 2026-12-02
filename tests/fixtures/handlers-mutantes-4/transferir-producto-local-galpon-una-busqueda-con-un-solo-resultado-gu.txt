@@ -1,0 +1,51 @@
+> Empleado toca transf2
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>Transferir Producto</b>\n¿Desde dónde lo movés?"
+     [["🏪 Desde Local|t2_or_local","🏭 Desde Galpón|t2_or_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_ORIGEN" {}
+> Empleado toca t2_or_local
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔄 <b>De local → galpon</b>\n¿Qué tipo de producto?"
+     [["🚲 Bicicleta|t2_cat_bici","🏗️ Cuadro|t2_cat_cuad"],["🔧 Accesorio|t2_cat_acc","🔍 Todos|t2_cat_todo"],["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CAT" {"origen":"local","destino":"galpon"}
+> Empleado toca t2_cat_bici
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Escribí la marca o modelo (toleramos errores de tipeo):"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_BUSCA" {"origen":"local","destino":"galpon","cat":"bicicleta"}
+> Empleado dice "mojave"
+  -> 302 [HTML] "🔄 <b>Confirmar transferencia:</b>\n📦 Raleigh Mojave 2.0 R29 (B01)\n📐 Talle: 17\n🎨 Color: Negro\n📍 local → galpon"
+     [["✅ Confirmar|t2_ok","❌ Cancelar|main_menu"]]
+  sesion: "TRANSF2_CONF" {"origen":"local","destino":"galpon","cat":"bicicleta","numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0","rodado":"29","talle":"17","color":"Negro"}
+> Empleado toca t2_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Raleigh Mojave 2.0 R29</b> transferido a <b>galpon</b>."
+     [["🔄 Otra transferencia|transf2","🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"galpon","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:13:45","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":1,"stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VISTA_BICIS]
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B04","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"B05","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"B00","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🚲  CUBE  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B06 ","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🚲  RALEIGH  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B01","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🔧  CUADROS"}
+    {"🚲  GIANT  —  3 unidad(es)":"🔧  CUADROS  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"C01","":"$ 300.000"}

@@ -1,0 +1,135 @@
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.001), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Ana, Calle 1, 12345678, B, 280000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Bell Casco Sport\n👤 Ana\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 $280000 — Efectivo"
+     [["✅ Confirmar|venta_ok_A01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","precio":"280000","forma_pago":"Efectivo","mail":"","telefono":""}
+> Empleado toca venta_edit
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✏️ <b>Editar datos</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.001), Forma de pago, Mail, Teléfono</code>\n\n<i>Datos anteriores:</i>\n<code>Ana, Calle 1, 12345678, B, 280000, Efectivo, , </code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado toca vender_A02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Pro\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.001), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A02","descripcion":"Bell Casco Pro"}
+> Empleado dice "Beto, Calle 2, 12345, C, 99000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Bell Casco Pro\n👤 Beto\n🏠 Calle 2\n🪪 12345\n🧾 Factura tipo C\n💵 $99000 — Efectivo"
+     [["✅ Confirmar|venta_ok_A02","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"A02","descripcion":"Bell Casco Pro","nombre":"Beto","domicilio":"Calle 2","dni_cuit":"12345","tipo":"C","precio":"99000","forma_pago":"Efectivo","mail":"","telefono":""}
+> Empleado toca venta_ok_A02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Bell Casco Pro\n👤 Beto\n💵 $99000 — Efectivo\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.001), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Cata, Calle 3, 12345, C, 500, Efectivo, cata@example.invalid, 1155550000"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Bell Casco Sport\n👤 Cata\n🏠 Calle 3\n🪪 12345\n🧾 Factura tipo C\n💵 $500 — Efectivo\n📧 cata@example.invalid\n📞 1155550000"
+     [["✅ Confirmar|venta_ok_A01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","nombre":"Cata","domicilio":"Calle 3","dni_cuit":"12345","tipo":"C","precio":"500","forma_pago":"Efectivo","mail":"cata@example.invalid","telefono":"1155550000"}
+> Empleado toca venta_ok_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Bell Casco Sport\n👤 Cata\n💵 $500 — Efectivo\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vrap_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "⚡ <b>Venta rápida</b>\n📦 Bell Casco Sport\n💰 Precio sugerido: $15.001\n\nMandá nombre y forma de pago separados por coma:\n<code>Juan Pérez, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VRAP_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000.75}
+> Empleado dice "Dora, Efectivo"
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Sport\n👤 Dora\n💰 $15.001 — Efectivo"
+     [["✅ Confirmar|vrap_ok_A01","❌ Cancelar|main_menu"]]
+  sesion: "VRAP_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000.75,"nombre":"Dora","forma_pago":"Efectivo"}
+> Empleado toca vrap_ok_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta rápida registrada</b>\n\n📦 Bell Casco Sport\n👤 Dora\n💰 $15.001 — Efectivo"
+     [["📦 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vrap_A02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "⚡ <b>Venta rápida</b>\n📦 Bell Casco Pro\n💰 Precio sugerido: $300.001\n\nMandá nombre y forma de pago separados por coma:\n<code>Juan Pérez, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VRAP_DATA" {"numero_serie":"A02","descripcion":"Bell Casco Pro","precio":300000.5}
+> Empleado dice "Eli, Efectivo"
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Pro\n👤 Eli\n💰 $300.001 — Efectivo"
+     [["✅ Confirmar|vrap_ok_A02","❌ Cancelar|main_menu"]]
+  sesion: "VRAP_CONF" {"numero_serie":"A02","descripcion":"Bell Casco Pro","precio":300000.5,"nombre":"Eli","forma_pago":"Efectivo"}
+> Empleado toca vrap_ok_A02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta rápida registrada</b>\n\n📦 Bell Casco Pro\n👤 Eli\n💰 $300.001 — Efectivo"
+     [["📦 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+# la serie del producto tiene un espacio al final (dato sucio de la planilla)
+> Empleado toca vender_B06 
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Cube Aim R29 TS Gris\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B06 ","descripcion":"Cube Aim R29 TS Gris"}
+> Empleado dice "Ana Perez, Calle 1, 12345678, B, 280000, Efectivo, ana@example.invalid, 1155550000"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Cube Aim R29 TS Gris\n👤 Ana Perez\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 $280000 — Efectivo\n📧 ana@example.invalid\n📞 1155550000"
+     [["✅ Confirmar|venta_ok_B06 ","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"B06 ","descripcion":"Cube Aim R29 TS Gris","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","precio":"280000","forma_pago":"Efectivo","mail":"ana@example.invalid","telefono":"1155550000"}
+> Empleado toca venta_ok_B06
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Cube Aim R29 TS Gris\n👤 Ana Perez\n💵 $280000 — Efectivo\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vrap_B06 
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "⚡ <b>Venta rápida</b>\n📦 Cube Aim R29 TS Gris\n💰 Precio sugerido: $300.000\n\nMandá nombre y forma de pago separados por coma:\n<code>Juan Pérez, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VRAP_DATA" {"numero_serie":"B06 ","descripcion":"Cube Aim R29 TS Gris","precio":300000}
+> Empleado dice "Fede, Efectivo"
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Cube Aim R29 TS Gris\n👤 Fede\n💰 $300.000 — Efectivo"
+     [["✅ Confirmar|vrap_ok_B06 ","❌ Cancelar|main_menu"]]
+  sesion: "VRAP_CONF" {"numero_serie":"B06 ","descripcion":"Cube Aim R29 TS Gris","precio":300000,"nombre":"Fede","forma_pago":"Efectivo"}
+> Empleado toca vrap_ok_B06
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta rápida registrada</b>\n\n📦 Cube Aim R29 TS Gris\n👤 Fede\n💰 $300.000 — Efectivo"
+     [["📦 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":1,"stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:18:33","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":"3","stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000,"ultima_actualizacion":"15-06-2026 12:18:06"}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":"1","stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000,"ultima_actualizacion":"15-06-2026 12:18:15"}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [FACTURAS]
+    {"id_factura":"FAC-1781536668000","nombre":"Beto","domicilio":"Calle 2","dni_cuit":"12345","tipo":"C","descripcion_producto":"Bell Casco Pro","precio_venta":"99000","fecha":"15-06-2026 12:17:48","forma_pago":"Efectivo","numero_serie":"A02"}
+    {"id_factura":"FAC-1781536677000","nombre":"Cata","domicilio":"Calle 3","dni_cuit":"12345","tipo":"C","descripcion_producto":"Bell Casco Sport","precio_venta":"500","fecha":"15-06-2026 12:17:57","forma_pago":"Efectivo","numero_serie":"A01","mail":"cata@example.invalid","telefono":"1155550000"}
+    {"id_factura":"FAC-1781536704000","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","descripcion_producto":"Cube Aim R29 TS Gris","precio_venta":"280000","fecha":"15-06-2026 12:18:24","forma_pago":"Efectivo","numero_serie":"B06 ","mail":"ana@example.invalid","telefono":"1155550000"}
+  [VENTAS_ACCESORIOS]
+    {"fecha":"15-06-2026 12:17:48","nombre":"Beto","descripcion":"Bell Casco Pro","precio":"99000","forma_pago":"Efectivo","operador":"Empleado"}
+    {"fecha":"15-06-2026 12:17:57","nombre":"Cata","descripcion":"Bell Casco Sport","precio":"500","forma_pago":"Efectivo","operador":"Empleado"}
+    {"fecha":"15-06-2026 12:18:06","nombre":"Dora","descripcion":"Bell Casco Sport","precio":"15000,75","forma_pago":"Efectivo","operador":"Empleado"}
+    {"fecha":"15-06-2026 12:18:15","nombre":"Eli","descripcion":"Bell Casco Pro","precio":"300000,5","forma_pago":"Efectivo","operador":"Empleado"}
+  [VENTAS_BICICLETAS]
+    {"fecha":"15-06-2026 12:18:24","nombre":"Ana Perez","descripcion":"Cube Aim R29 TS Gris","precio":"280000","forma_pago":"Efectivo","operador":"Empleado"}
+    {"fecha":"15-06-2026 12:18:33","nombre":"Fede","descripcion":"Cube Aim R29 TS Gris","precio":"300000","forma_pago":"Efectivo","operador":"Empleado"}
+  [VISTA_BICIS]
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B04","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"B05","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"B00","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🚲  RALEIGH  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B01","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🔧  CUADROS"}
+    {"🚲  GIANT  —  3 unidad(es)":"🔧  CUADROS  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"C01","":"$ 300.000"}

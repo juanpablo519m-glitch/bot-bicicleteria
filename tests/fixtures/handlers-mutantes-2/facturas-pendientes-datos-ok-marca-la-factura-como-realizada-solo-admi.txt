@@ -1,0 +1,31 @@
+> Empleado toca factok_F1
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Sin permiso."
+     (sin botones)
+  sesion: (ninguna)
+> JuanPablo toca fact_pend
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F1"]]
+  -> 301 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Beto\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $99000\nFecha: 02-10-2026"
+     [["✅ Datos OK|factok_F2"]]
+  sesion: (ninguna)
+> JuanPablo toca factok_F1
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Factura <b>F1</b> marcada como realizada."
+     [["🧾 Ver más|fact_pend","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca factok_NO-HAY
+  !! error: [upsert] FACTURAS: no hay fila con id_factura=NO-HAY, no se crea una fila suelta
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ No pude marcar la factura <b>NO-HAY</b> (no está en la planilla, o Google no contestó). No se marcó nada: probá de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [FACTURAS]
+    {"id_factura":"F1","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Mojave","precio_venta":300000,"fecha":"01-10-2026 10:00:00","forma_pago":"Efectivo","numero_serie":"B01","factura_realizada":"SI"}
+    {"id_factura":"F2","nombre":"Beto","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Mojave","precio_venta":99000,"fecha":"02-10-2026 09:00:00","forma_pago":"Efectivo","numero_serie":"B01"}
+> JuanPablo toca fact_pend
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Beto\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $99000\nFecha: 02-10-2026"
+     [["✅ Datos OK|factok_F2"]]
+  sesion: "" {}

@@ -1,0 +1,9 @@
+  !! error: [bg append] HISTORIAL Google dijo que no
+  !! log: [cache] users:0 stock:1 movs:0 facts:0
+# orden de escritura ["MOV-1","null","FALLA","MOV-3"]
+  [HISTORIAL]
+    {"id_movimiento":"MOV-1"}
+    {"id_movimiento":"MOV-3"}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"4","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+# cache.stock = [{"_rowNum":2,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"4","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","ficha_tecnica":"","foto_url":"","color":"Negro","codigo_proveedor":""}]

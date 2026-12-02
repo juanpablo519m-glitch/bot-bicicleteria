@@ -1,0 +1,146 @@
+> JuanPablo toca apr_M1
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ El tipo del movimiento <b>M1</b> es \"<code>transferencia</code>\": tiene que ser entrada o salida. No lo aprobé ni toqué el stock: corregilo en la planilla o rechazalo."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":1,"stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VISTA_BICIS]
+> JuanPablo toca apr_M2
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ El tipo del movimiento <b>M2</b> es \"<code></code>\": tiene que ser entrada o salida. No lo aprobé ni toqué el stock: corregilo en la planilla o rechazalo."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":1,"stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VISTA_BICIS]
+> JuanPablo toca apr_M3
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>M3</b> aprobado.\nStock actualizado."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  -> 3 [HTML] "✅ Tu movimiento <b>M3</b> fue aprobado por Juan Pablo."
+     (sin botones)
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":"3","stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","ultima_actualizacion":"15-06-2026 12:14:55","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VISTA_BICIS]
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B04","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"B05","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"B00","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🚲  CUBE  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B06 ","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🚲  RALEIGH  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"B01","":"$ 300.000"}
+    {"🚲  GIANT  —  3 unidad(es)":"🔧  CUADROS"}
+    {"🚲  GIANT  —  3 unidad(es)":"🔧  CUADROS  —  1 unidad(es)"}
+    {"🚲  GIANT  —  3 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  3 unidad(es)":"C01","":"$ 300.000"}
+> JuanPablo toca apr_M4
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>M4</b> aprobado.\nStock actualizado."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  -> 3 [HTML] "✅ Tu movimiento <b>M4</b> fue aprobado por Juan Pablo."
+     (sin botones)
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":"3","stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","ultima_actualizacion":"15-06-2026 12:14:55","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:14:58","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VISTA_BICIS]
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"B04","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"B00","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"🚲  CUBE  —  1 unidad(es)"}
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"B06 ","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"🚲  RALEIGH  —  1 unidad(es)"}
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"B01","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"🔧  CUADROS"}
+    {"🚲  GIANT  —  2 unidad(es)":"🔧  CUADROS  —  1 unidad(es)"}
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"C01","":"$ 300.000"}
+> JuanPablo toca apr_M5
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>M5</b> aprobado.\nStock actualizado."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  -> 3 [HTML] "✅ Tu movimiento <b>M5</b> fue aprobado por Juan Pablo."
+     (sin botones)
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":"3","stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","ultima_actualizacion":"15-06-2026 12:14:55","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:14:58","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":"1","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:15:01","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VISTA_BICIS]
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"B04","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"B00","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"🚲  CUBE  —  1 unidad(es)"}
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"B06 ","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"🚲  RALEIGH  —  1 unidad(es)"}
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"B01","":"$ 300.000"}
+    {"🚲  GIANT  —  2 unidad(es)":"🔧  CUADROS"}
+    {"🚲  GIANT  —  2 unidad(es)":"🔧  CUADROS  —  1 unidad(es)"}
+    {"🚲  GIANT  —  2 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  GIANT  —  2 unidad(es)":"C01","":"$ 300.000"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"M1","tipo":"transferencia","estado":"pendiente","id_producto":"B01","numero_serie":"B01","cantidad":1,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M2","estado":"pendiente","id_producto":"B04","numero_serie":"B04","cantidad":1,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M3","tipo":"entrada","estado":"aprobado","id_producto":"B03","numero_serie":"B03","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:14:55","stock_antes":"1"}
+    {"id_movimiento":"M4","tipo":"salida","estado":"aprobado","id_producto":"B05","numero_serie":"B05","cantidad":1,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:14:58","stock_antes":"1"}
+    {"id_movimiento":"M5","tipo":"salida","estado":"aprobado","id_producto":"B06 ","numero_serie":"B06 ","cantidad":1,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:15:01","stock_antes":"2"}
+  [HISTORIAL]
+    {"id_movimiento":"M3","tipo":"entrada","estado":"aprobado","id_producto":"B03","cantidad":"2","referencia_doc":"Factura 1","telegram_id_operador":"3","nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:14:55"}
+    {"id_movimiento":"M4","tipo":"salida","estado":"aprobado","id_producto":"B05","cantidad":"1","referencia_doc":"Factura 1","telegram_id_operador":"3","nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:14:58"}
+    {"id_movimiento":"M5","tipo":"salida","estado":"aprobado","id_producto":"B06 ","cantidad":"1","referencia_doc":"Factura 1","telegram_id_operador":"3","nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:15:01"}

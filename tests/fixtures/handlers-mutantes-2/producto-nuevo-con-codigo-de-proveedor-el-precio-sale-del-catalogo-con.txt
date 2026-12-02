@@ -1,0 +1,90 @@
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, , 1, Compra Dal Santo, BIN7.0-29C"
+  -> 302 [HTML] "📦 <b>Confirmar nuevo producto:</b>\nSerie: <b>B04</b> (auto)\nTipo: bicicleta | Raleigh 7.0 R29 T17 Negro\nCosto: $105.000 | Máx: $170.000 | Mín: $140.000\n<i>📋 Dal Santo — Bici Raleigh 7.0 R29 C</i> | Stock mín: 1\n\n📥 Entrada: 1 unidades\nRef: Compra Dal Santo"
+     [["✅ Confirmar|movnew_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B04","auto":true,"tipo":"bicicleta","marca":"Raleigh","modelo":"7.0","precio":"170000","precioMin":"140000","precioCosto":"105000","codigoProv":"BIN7.0-29C","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":1,"referencia":"Compra Dal Santo"}
+> Empleado toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Producto <b>B04</b> creado y movimiento <b>MOV-1781535900000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B04 Raleigh 7.0 T17 Negro\nCantidad: 1\nRef: Compra Dal Santo"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B04 Raleigh 7.0 T17 Negro\nCantidad: 1\nRef: Compra Dal Santo"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B04 Raleigh 7.0 T17 Negro\nCantidad: 1\nRef: Compra Dal Santo"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "bicicleta, Stark, Cien, 0, 1, 26, 17, Azul, , 1, Compra, STK-100"
+  -> 302 [HTML] "📦 <b>Confirmar nuevo producto:</b>\nSerie: <b>B05</b> (auto)\nTipo: bicicleta | Stark Cien R26 T17 Azul\nCosto: $60.501 | Máx: $95.000 | Mín: $80.000\n<i>📋 Stark — Bici Stark 100</i> | Stock mín: 1\n\n📥 Entrada: 1 unidades\nRef: Compra"
+     [["✅ Confirmar|movnew_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B05","auto":true,"tipo":"bicicleta","marca":"Stark","modelo":"Cien","precio":"95000","precioMin":"80000","precioCosto":"60501","codigoProv":"STK-100","stMin":"1","rodado":"26","talle":"17","color":"Azul","cantidad":1,"referencia":"Compra"}
+> Empleado toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Producto <b>B05</b> creado y movimiento <b>MOV-1781535912000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B05 Stark Cien T17 Azul\nCantidad: 1\nRef: Compra"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B05 Stark Cien T17 Azul\nCantidad: 1\nRef: Compra"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B05 Stark Cien T17 Azul\nCantidad: 1\nRef: Compra"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> Empleado dice "bicicleta, Stark, Doscientos, 0, 1, 26, 17, Azul, , 1, Compra, NO-ESTA"
+  -> 302 [HTML] "📦 <b>Confirmar nuevo producto:</b>\nSerie: <b>B06</b> (auto)\nTipo: bicicleta | Stark Doscientos R26 T17 Azul\nPrecio: $0 | Stock mín: 1\n\n📥 Entrada: 1 unidades\nRef: Compra"
+     [["✅ Confirmar|movnew_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B06","auto":true,"tipo":"bicicleta","marca":"Stark","modelo":"Doscientos","precio":"0","precioMin":"0","precioCosto":"0","codigoProv":"NO-ESTA","stMin":"1","rodado":"26","talle":"17","color":"Azul","cantidad":1,"referencia":"Compra"}
+> Empleado toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Producto <b>B06</b> creado y movimiento <b>MOV-1781535924000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B06 Stark Doscientos T17 Azul\nCantidad: 1\nRef: Compra"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B06 Stark Doscientos T17 Azul\nCantidad: 1\nRef: Compra"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo producto + entrada de Empleado:\nProducto: B06 Stark Doscientos T17 Azul\nCantidad: 1\nRef: Compra"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"7.0","numero_serie":"B04","ubicacion":"local","stock_actual":"0","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"105000","precio_max":"170000","precio_min":"140000","rodado":"29","talle":"17","fecha_ingreso":"15-06-2026 12:05:00","ultima_actualizacion":"15-06-2026 12:05:00","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Negro","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Stark","modelo":"Cien","numero_serie":"B05","ubicacion":"local","stock_actual":"0","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"60501","precio_max":"95000","precio_min":"80000","rodado":"26","talle":"17","fecha_ingreso":"15-06-2026 12:05:12","ultima_actualizacion":"15-06-2026 12:05:12","color":"Azul","codigo_proveedor":"STK-100"}
+    {"tipo":"bicicleta","marca":"Stark","modelo":"Doscientos","numero_serie":"B06","ubicacion":"local","stock_actual":"0","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"0","precio_max":"0","precio_min":"0","rodado":"26","talle":"17","fecha_ingreso":"15-06-2026 12:05:24","ultima_actualizacion":"15-06-2026 12:05:24","color":"Azul","codigo_proveedor":"NO-ESTA"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"MOV-1781535900000","tipo":"entrada","estado":"pendiente","id_producto":"B04","numero_serie":"B04","cantidad":"1","descripcion_movimiento":"entrada 1u B04","referencia_doc":"Compra Dal Santo","hash_duplicado":"B04-entrada-1-Compra Dal Santo","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:05:00"}
+    {"id_movimiento":"MOV-1781535912000","tipo":"entrada","estado":"pendiente","id_producto":"B05","numero_serie":"B05","cantidad":"1","descripcion_movimiento":"entrada 1u B05","referencia_doc":"Compra","hash_duplicado":"B05-entrada-1-Compra","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:05:12"}
+    {"id_movimiento":"MOV-1781535924000","tipo":"entrada","estado":"pendiente","id_producto":"B06","numero_serie":"B06","cantidad":"1","descripcion_movimiento":"entrada 1u B06","referencia_doc":"Compra","hash_duplicado":"B06-entrada-1-Compra","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:05:24"}

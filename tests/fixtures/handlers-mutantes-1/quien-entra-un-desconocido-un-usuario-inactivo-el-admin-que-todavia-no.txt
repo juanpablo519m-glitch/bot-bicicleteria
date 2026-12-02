@@ -1,0 +1,56 @@
+> Desconocido dice "hola"
+  -> 399 [HTML] "No estás registrado. Contactá al administrador."
+     (sin botones)
+  sesion: (ninguna)
+> Desconocido toca main_menu
+  .. responde el boton (con id) ""
+  -> 399 [HTML] "No estás registrado. Contactá al administrador."
+     (sin botones)
+  sesion: (ninguna)
+> Inactivo dice "/start"
+  -> 303 [HTML] "Tu cuenta está inactiva."
+     (sin botones)
+  sesion: (ninguna)
+> Empleado dice "/start"
+  -> 302 [HTML] "Hola <b>Empleado</b> (operador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"]]
+  sesion: "" {}
+> JuanPablo dice "/start"
+  -> 301 [HTML] "Hola <b>Juan Pablo</b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+> JuanPablo dice "/refresh"
+  -> 301 [HTML] "🔄 Actualizando datos..."
+     (sin botones)
+  -> 301 [HTML] "✅ Listo. Stock: 28 productos"
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado dice "/refresh"
+  -> 302 [HTML] "No entendí ese mensaje. Usá el menú 👇"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"]]
+  sesion: "" {}
+  [USUARIOS]
+    {"telegram_id":301,"nombre":"Juan Pablo","rol":"administrador","activo":"TRUE"}
+    {"telegram_id":302,"nombre":"Empleado","rol":"operador","activo":"TRUE"}
+    {"telegram_id":303,"nombre":"Baja","rol":"operador","activo":"FALSE"}
+> AdminNuevo dice "/start"
+  -> 1 [HTML] "Hola <b>Prueba</b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+  [USUARIOS]
+    {"telegram_id":"1","nombre":"Prueba","rol":"administrador","activo":"TRUE","fecha_alta":"15-06-2026 12:01:25"}
+> AdminNuevo manda {"update_id":9001,"callback_query":{"id":"cb9001","from":{"id":1},"message":{"message_id":1,"chat":{"id":1}},"data":"main_menu"}}
+  .. responde el boton (con id) ""
+  -> 1 [HTML] "Hola <b></b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  [USUARIOS]
+    {"telegram_id":"1","rol":"administrador","activo":"TRUE","fecha_alta":"15-06-2026 12:01:28"}
+> AdminNuevo manda {"update_id":9002,"message":{"message_id":2,"from":{"id":1},"chat":{"id":1},"text":"/start"}}
+  -> 1 [HTML] "Hola <b></b> (administrador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  [USUARIOS]
+    {"telegram_id":"1","rol":"administrador","activo":"TRUE","fecha_alta":"15-06-2026 12:01:31"}
+> Empleado manda {"update_id":9003,"message":{"message_id":3,"from":{"id":302,"first_name":"Emp"},"chat":{"id":302},"sticker":{"file_id":"S"}}}
+> Empleado manda {"update_id":9004,"edited_message":{"message_id":3,"from":{"id":302},"chat":{"id":302},"text":"hola"}}
+> Empleado manda {"photo":[{"file_id":"F"}]}
+  sesion: (ninguna)

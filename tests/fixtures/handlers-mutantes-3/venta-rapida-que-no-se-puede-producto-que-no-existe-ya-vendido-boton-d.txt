@@ -1,0 +1,81 @@
+> JuanPablo toca vrap_NO-ESTA
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ Producto no encontrado."
+     (sin botones)
+  sesion: (ninguna)
+> JuanPablo toca vrap_B03
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ Sin stock: <b>Giant Talon</b> (B03) ya figura vendida o sin unidades. No registré ninguna venta."
+     [["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca vrap_ok_B02
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa confirmación ya no está abierta (ya se hizo, o se cerró). Antes de cargar la venta de nuevo, fijate en VENTAS que no esté."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca vrap_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚡ <b>Venta rápida</b>\n📦 Bell Casco Sport\n💰 Precio sugerido: $15.000\n\nMandá nombre y forma de pago separados por coma:\n<code>Juan Pérez, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VRAP_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000}
+> JuanPablo dice "Juan Perez, Efectivo"
+  -> 301 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Sport\n👤 Juan Perez\n💰 $15.000 — Efectivo"
+     [["✅ Confirmar|vrap_ok_A01","❌ Cancelar|main_menu"]]
+  sesion: "VRAP_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000,"nombre":"Juan Perez","forma_pago":"Efectivo"}
+> JuanPablo toca vrap_ok_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Ese botón es de una venta anterior (<b>B01</b>). La venta abierta ahora es la de <b>Bell Casco Sport</b>: confirmala con su propio botón."
+     (sin botones)
+  sesion: "VRAP_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000,"nombre":"Juan Perez","forma_pago":"Efectivo"}
+> JuanPablo toca vrap_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ <b>Venta rápida registrada</b>\n\n📦 Bell Casco Sport\n👤 Juan Perez\n💰 $15.000 — Efectivo"
+     [["📦 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":"4","stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ultima_actualizacion":"15-06-2026 12:05:06"}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VENTAS_ACCESORIOS]
+    {"fecha":"15-06-2026 12:05:06","nombre":"Juan Perez","descripcion":"Bell Casco Sport","precio":"15000","forma_pago":"Efectivo","operador":"Juan Pablo"}
+> JuanPablo toca vrap_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚡ <b>Venta rápida</b>\n📦 Bell Casco Sport\n💰 Precio sugerido: $15.000\n\nMandá nombre y forma de pago separados por coma:\n<code>Juan Pérez, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VRAP_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000}
+> JuanPablo dice "Otra, Efectivo"
+  -> 301 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Sport\n👤 Otra\n💰 $15.000 — Efectivo"
+     [["✅ Confirmar|vrap_ok_A01","❌ Cancelar|main_menu"]]
+  sesion: "VRAP_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000,"nombre":"Otra","forma_pago":"Efectivo"}
+> JuanPablo toca vrap_ok_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ Sin stock: <b>Bell Casco Sport</b> (A01) ya figura vendida o sin unidades. No registré ninguna venta."
+     [["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca vrap_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ Sin stock: <b>Bell Casco Sport</b> (A01) ya figura vendida o sin unidades. No registré ninguna venta."
+     [["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo dice "Otra, Efectivo"
+  -> 301 [HTML] "No entendí ese mensaje. Usá el menú 👇"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+> JuanPablo toca vrap_ok_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "ℹ️ Eso ya está hecho: la venta rápida de Bell Casco Sport a Juan Perez terminó a las 12:05:06. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [VENTAS_ACCESORIOS]
+    {"fecha":"15-06-2026 12:05:06","nombre":"Juan Perez","descripcion":"Bell Casco Sport","precio":"15000","forma_pago":"Efectivo","operador":"Juan Pablo"}

@@ -1,0 +1,100 @@
+> JuanPablo toca apr_M1
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ El movimiento <b>M1</b> ya fue aprobado por Rafael. No se tocó nada."
+     [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca apr_M2
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ El movimiento <b>M2</b> ya fue rechazado. No se tocó nada."
+     [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca apr_M3
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ El movimiento <b>M3</b> ya no está pendiente. No se tocó nada."
+     [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca apr_M4
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ No encontré el producto <b>B99</b> en STOCK, así que no aprobé el movimiento <b>M4</b>: sigue pendiente. Revisá el número de serie en la planilla."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca apr_M5
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "❌ No encontré el producto <b>(sin número de serie)</b> en STOCK, así que no aprobé el movimiento <b>M5</b>: sigue pendiente. Revisá el número de serie en la planilla."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca apr_M7
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ El movimiento <b>M7</b> ya fue aprobado por Rafael. No se tocó nada."
+     [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca rej_M7
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ El movimiento <b>M7</b> ya fue aprobado por Rafael. No se tocó nada."
+     [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca apr_NO-HAY
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Movimiento no encontrado."
+     (sin botones)
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"M1","tipo":"entrada","estado":"aprobado","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","nombre_aprobador":"Rafael","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M2","tipo":"entrada","estado":"rechazado","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M3","tipo":"entrada","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M4","tipo":"entrada","estado":"pendiente","id_producto":"B99","numero_serie":"B99","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M5","tipo":"entrada","estado":"pendiente","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M6","tipo":"entrada","estado":" Pendiente ","id_producto":"B01","numero_serie":"b01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M7","tipo":"entrada","estado":" Aprobado ","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","nombre_aprobador":"Rafael","fecha_creacion":"01-10-2026 10:00:00"}
+  [HISTORIAL]
+> JuanPablo toca apr_M6
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>M6</b> aprobado.\nStock actualizado."
+     [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
+  -> 3 [HTML] "✅ Tu movimiento <b>M6</b> fue aprobado por Juan Pablo."
+     (sin botones)
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"4","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:17:51","color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"M1","tipo":"entrada","estado":"aprobado","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","nombre_aprobador":"Rafael","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M2","tipo":"entrada","estado":"rechazado","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M3","tipo":"entrada","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M4","tipo":"entrada","estado":"pendiente","id_producto":"B99","numero_serie":"B99","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M5","tipo":"entrada","estado":"pendiente","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
+    {"id_movimiento":"M6","tipo":"entrada","estado":"aprobado","id_producto":"B01","numero_serie":"b01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:17:51","stock_antes":"2"}
+    {"id_movimiento":"M7","tipo":"entrada","estado":" Aprobado ","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","nombre_aprobador":"Rafael","fecha_creacion":"01-10-2026 10:00:00"}
+  [HISTORIAL]
+    {"id_movimiento":"M6","tipo":"entrada","estado":"aprobado","id_producto":"B01","cantidad":"2","referencia_doc":"Factura 1","telegram_id_operador":"3","nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:17:51"}
+> JuanPablo toca apr_M6
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ El movimiento <b>M6</b> ya fue aprobado por Juan Pablo. No se tocó nada."
+     [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Rafael toca apr_M6
+  .. responde el boton (con id) ""
+  -> 303 [HTML] "⚠️ El movimiento <b>M6</b> ya fue aprobado por Juan Pablo. No se tocó nada."
+     [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"4","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:17:51","color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}

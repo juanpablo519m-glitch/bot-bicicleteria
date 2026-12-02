@@ -1,0 +1,162 @@
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "zzzzzz"
+  -> 301 [HTML] "No encontré \"zzzzzz\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "talon"
+  -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "raleigh"
+  -> 301 [HTML] "📦 <b>8 resultados para \"raleigh\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "trek"
+  -> 301 [HTML] "📦 <b>Trek Loki R27.5</b> — 2 variante(s)\n¿Cuál buscás?"
+     [["R27.5 (local)|prod_B07"],["R27.5 - Verde (galpon)|prod_B08"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "bell"
+  -> 301 [HTML] "📦 <b>Bell Casco Sport</b> — 2 variante(s)\n¿Cuál buscás?"
+     [["A01 (local)|prod_A01"],["T:L - Rojo (galpon)|prod_A02"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "raleigh mojave"
+  -> 301 [HTML] "📦 <b>8 resultados para \"raleigh mojave\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "cuadro"
+  -> 301 [HTML] "📦 <b>Raleigh Cuadro 29</b> R29\nTalle: XL | Color: Gris\n📍 local | Stock: 2 | disponible\n💰 Precio: $300.000 | Mín: $250.000"
+     [["⚡ Venta rápida|vrap_C01","🧾 Con factura|vender_C01"],["📷 Agregar foto|foto_C01"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "pedal"
+  -> 301 [HTML] "No encontré \"pedal\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "mojave casco"
+  -> 301 [HTML] "📦 <b>10 resultados para \"mojave casco\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["Bell Casco Sport — 2 colores (local/galpon)|grp_A01"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "ra"
+  -> 301 [HTML] "📦 <b>10 resultados para \"ra\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["Cateye Luz delantera (local)|prod_A05"],["Cateye Luz trasera (local)|prod_A04"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "stryker"
+  -> 301 [HTML] "No encontré \"stryker\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "fantasma"
+  -> 301 [HTML] "No encontré \"fantasma\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "cero"
+  -> 301 [HTML] "No encontré \"cero\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "vacio"
+  -> 301 [HTML] "No encontré \"vacio\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "mayuscula"
+  -> 301 [HTML] "No encontré \"mayuscula\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "inactivo"
+  -> 301 [HTML] "No encontré \"inactivo\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "zeta"
+  -> 301 [HTML] "📦 <b>Zeta</b>\n📍 local | Stock: 1 | disponible\n💰 Precio: $15.000 | Mín: $10.000"
+     [["⚡ Venta rápida|vrap_","🧾 Con factura|vender_"],["📷 Agregar foto|foto_"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "quinto"
+  -> 301 [HTML] "📦 <b>Quinto</b>\n📍 local | Stock: 1 | disponible\n💰 Precio: $15.000 | Mín: $10.000"
+     [["⚡ Venta rápida|vrap_S15","🧾 Con factura|vender_S15"],["📷 Agregar foto|foto_S15"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}

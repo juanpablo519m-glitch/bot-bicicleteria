@@ -1,0 +1,199 @@
+> JuanPablo toca foto_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Giant Talon</b> (B05):"
+     [["❌ Cancelar|ficha_B05"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B05","marca":"Giant","modelo":"Talon"}
+> JuanPablo dice "no es una foto"
+  -> 301 [HTML] "📷 Necesito una foto. Enviá la imagen del producto (foto o archivo)."
+     [["❌ Cancelar|ficha_B05"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B05","marca":"Giant","modelo":"Talon"}
+> JuanPablo toca ficha_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Giant Talon</b> — Detalle completo\n\n🏷️ Tipo: bicicleta\n🔢 Serie: B05\n📐 Rodado: 29 | Talle: M\n🎨 Color: Azul\n📍 Ubicación: local | Stock: 1 | disponible\n💰 Precio máx: n/n | Mín: n/n\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo dice "hola de nuevo"
+  -> 301 [HTML] "No entendí ese mensaje. Usá el menú 👇"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
+  sesion: "" {}
+> JuanPablo toca foto_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Giant Talon</b> (B05):"
+     [["❌ Cancelar|ficha_B05"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B05","marca":"Giant","modelo":"Talon"}
+> JuanPablo manda {"photo":[{"file_id":"CHICA"},{"file_id":"GRANDE"}]}
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink <archivo> "--bicimqfcty0w\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"producto_B05_1781536496000.jpg\",\"parents\":[\"1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD\"]}\r\n--bicimqfcty0w\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqfcty0w--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqfcty0w"},"timeout":60000,"maxBodyLength":null}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions  {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"GRANDE"}
+  -> 301 [HTML] "✅ Foto guardada para <b>Giant Talon</b>.\n🔗 <a href=\"https://drive.example.invalid/archivo\">Ver en Drive</a>"
+     [["📋 Ver detalle|ficha_B05","🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B10","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"foto_url":"FOTO-B01","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B03","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":19,"color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":15}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:14:56","foto_url":"GRANDE","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B06","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":21,"color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki R27.5","numero_serie":"B07","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":412500,"precio_min":401000}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki R27.5","numero_serie":"B08","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":412500,"precio_min":401000,"color":"Verde"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B09","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B11","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B12","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":19,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 3.0","numero_serie":"B13","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Orbea","numero_serie":"B16","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","foto_url":"FOTO-B16","color":"Azul"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Gris"}
+    {"tipo":"accesorio","marca":"Topeak","modelo":"Funda de cuadro","numero_serie":"F01","ubicacion":"local","stock_actual":4,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ficha_tecnica":"Peso: 300 g\n<b>Material</b>: policarbonato\n\n  Ventilacion: 12 tomas  "}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A02","ubicacion":"galpon","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Shimano","modelo":"Pedal","numero_serie":"A03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Cateye","modelo":"Luz trasera","numero_serie":"A04","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ficha_tecnica":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+    {"tipo":"accesorio","marca":"Cateye","modelo":"Luz delantera","numero_serie":"A05","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ficha_tecnica":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"}
+    {"marca":"Zeta","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Quinto","numero_serie":"S15","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Cero","numero_serie":"Z1","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Vacio","numero_serie":"Z2","ubicacion":"local","stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Mayuscula","numero_serie":"Z3","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Inactivo","numero_serie":"Z4","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+> JuanPablo toca foto_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Raleigh Mojave 2.0</b> (B01):"
+     [["❌ Cancelar|ficha_B01"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0"}
+> JuanPablo manda {"document":{"file_id":"DOC-PNG","mime_type":"image/png"}}
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink <archivo> "--bicimqfcu2nk\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"producto_B01_1781536502000.png\",\"parents\":[\"1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD\"]}\r\n--bicimqfcu2nk\r\nContent-Type: image/png\r\n\r\narchivo\r\n--bicimqfcu2nk--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqfcu2nk"},"timeout":60000,"maxBodyLength":null}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions  {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"DOC-PNG"}
+  -> 301 [HTML] "✅ Foto guardada para <b>Raleigh Mojave 2.0</b>.\n🔗 <a href=\"https://drive.example.invalid/archivo\">Ver en Drive</a>"
+     [["📋 Ver detalle|ficha_B01","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_B02
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Raleigh Mojave 2.0</b> (B02):"
+     [["❌ Cancelar|ficha_B02"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B02","marca":"Raleigh","modelo":"Mojave 2.0"}
+> JuanPablo manda {"document":{"file_id":"DOC-SIN-TIPO"}}
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg {"responseType":"arraybuffer","timeout":60000}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink <archivo> "--bicimqfcu7a8\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"producto_B02_1781536508000.jpg\",\"parents\":[\"1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD\"]}\r\n--bicimqfcu7a8\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqfcu7a8--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqfcu7a8"},"timeout":60000,"maxBodyLength":null}
+  .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions  {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"DOC-SIN-TIPO"}
+  -> 301 [HTML] "✅ Foto guardada para <b>Raleigh Mojave 2.0</b>.\n🔗 <a href=\"https://drive.example.invalid/archivo\">Ver en Drive</a>"
+     [["📋 Ver detalle|ficha_B02","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_B16
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Orbea </b> (B16):"
+     [["❌ Cancelar|ficha_B16"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B16","marca":"Orbea","modelo":""}
+> JuanPablo toca foto_S15
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b> Quinto</b> (S15):"
+     [["❌ Cancelar|ficha_S15"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"S15","marca":"","modelo":"Quinto"}
+> JuanPablo toca foto_NO-HAY
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Producto no encontrado."
+     (sin botones)
+  sesion: "FOTO_WAIT" {"numero_serie":"S15","marca":"","modelo":"Quinto"}
+> JuanPablo toca foto_A04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Cateye Luz trasera</b> (A04):"
+     [["❌ Cancelar|ficha_A04"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"A04","marca":"Cateye","modelo":"Luz trasera"}
+> JuanPablo manda {"photo":[{"file_id":"SIN-RUTA"}]}
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  -> 301 [HTML] "✅ Foto guardada para <b>Cateye Luz trasera</b>."
+     [["📋 Ver detalle|ficha_A04","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_A04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Cateye Luz trasera</b> (A04):"
+     [["❌ Cancelar|ficha_A04"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"A04","marca":"Cateye","modelo":"Luz trasera"}
+> JuanPablo manda {"photo":[{"file_id":"SIN-RESULTADO"}]}
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  -> 301 [HTML] "✅ Foto guardada para <b>Cateye Luz trasera</b>."
+     [["📋 Ver detalle|ficha_A04","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_A04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Cateye Luz trasera</b> (A04):"
+     [["❌ Cancelar|ficha_A04"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"A04","marca":"Cateye","modelo":"Luz trasera"}
+> JuanPablo manda {"photo":[{"file_id":"TG-CAIDO"}]}
+  !! error: [tg] getFile: Telegram caido
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  -> 301 [HTML] "✅ Foto guardada para <b>Cateye Luz trasera</b>."
+     [["📋 Ver detalle|ficha_A04","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_A04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Cateye Luz trasera</b> (A04):"
+     [["❌ Cancelar|ficha_A04"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"A04","marca":"Cateye","modelo":"Luz trasera"}
+> JuanPablo manda {"photo":[{"file_id":"DRIVE-CAIDO"}]}
+  !! error: [drive upload] Drive caido
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"DRIVE-CAIDO"}
+  -> 1 [HTML] "⚠️ <b>La foto no se guardó en Drive</b>\n\nEn el bot quedó igual (se ve en la ficha del producto), pero el respaldo en Drive no se pudo crear.\n\nMotivo: <code>Drive caido</code>\n\nSi dice que el permiso venció, hay que volver a darlo."
+     (sin botones)
+  -> 301 [HTML] "✅ Foto guardada para <b>Cateye Luz trasera</b>."
+     [["📋 Ver detalle|ficha_A04","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca foto_A05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Cateye Luz delantera</b> (A05):"
+     [["❌ Cancelar|ficha_A05"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"A05","marca":"Cateye","modelo":"Luz delantera"}
+> JuanPablo manda {"photo":[{"file_id":"TARDE"}]}
+  -> 301 [HTML] "⏳ Subiendo foto a Drive..."
+     (sin botones)
+  .. getFile {"file_id":"TARDE"}
+  -> 301 [HTML] "✅ Foto guardada para <b>Cateye Luz delantera</b>.\n🔗 <a href=\"https://drive.example.invalid/archivo\">Ver en Drive</a>"
+     [["📋 Ver detalle|ficha_A05","🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B10","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:15:02","foto_url":"DOC-PNG","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:15:08","foto_url":"DOC-SIN-TIPO","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B03","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":19,"color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":15}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:14:56","foto_url":"GRANDE","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B06","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":21,"color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki R27.5","numero_serie":"B07","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":412500,"precio_min":401000}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki R27.5","numero_serie":"B08","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":412500,"precio_min":401000,"color":"Verde"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B09","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B11","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B12","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":19,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 3.0","numero_serie":"B13","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Orbea","numero_serie":"B16","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","foto_url":"FOTO-B16","color":"Azul"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Gris"}
+    {"tipo":"accesorio","marca":"Topeak","modelo":"Funda de cuadro","numero_serie":"F01","ubicacion":"local","stock_actual":4,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ficha_tecnica":"Peso: 300 g\n<b>Material</b>: policarbonato\n\n  Ventilacion: 12 tomas  "}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A02","ubicacion":"galpon","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Shimano","modelo":"Pedal","numero_serie":"A03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Cateye","modelo":"Luz trasera","numero_serie":"A04","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ultima_actualizacion":"15-06-2026 12:15:41","ficha_tecnica":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","foto_url":"DRIVE-CAIDO"}
+    {"tipo":"accesorio","marca":"Cateye","modelo":"Luz delantera","numero_serie":"A05","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ultima_actualizacion":"15-06-2026 12:15:47","ficha_tecnica":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy","foto_url":"TARDE"}
+    {"marca":"Zeta","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Quinto","numero_serie":"S15","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Cero","numero_serie":"Z1","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Vacio","numero_serie":"Z2","ubicacion":"local","stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Mayuscula","numero_serie":"Z3","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Zed","modelo":"Inactivo","numero_serie":"Z4","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}

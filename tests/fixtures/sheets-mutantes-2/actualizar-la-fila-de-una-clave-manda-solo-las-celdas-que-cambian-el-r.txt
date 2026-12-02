@@ -1,0 +1,43 @@
+# resultado true
+  .. GET <PLANILLA>/values/STOCK!D:D?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/STOCK!A3:S3?valueInputOption=USER_ENTERED {"values":[[null,null,null,null,"galpon","7",null,null,null,null,null,null,null,null,null,"",null,null,null]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# alguien ordeno la planilla: B03 paso a la fila 2 y B01 a la 4; el cache todavia tiene los numeros viejos
+# resultado true
+  .. GET <PLANILLA>/values/STOCK!D:D?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/STOCK!A2:S2?valueInputOption=USER_ENTERED {"values":[[null,null,null,null,"galpon",null,null,null,null,null,null,null,null,null,null,null,null,null,null]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# la fila cacheada coincide (filaCache > 1) y la clave tiene espacios
+# resultado true
+  .. GET <PLANILLA>/values/FACTURAS!A:A?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/FACTURAS!A2:M2?valueInputOption=USER_ENTERED {"values":[[null,null,null,null,null,null,null,null,null,null,null,null,"SI"]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# sin clave, con clave vacia o de solo espacios, o con una columna que la hoja no tiene
+  !! error: [upsert] STOCK: sin clave numero_serie, no se escribe nada
+# resultado false
+  !! error: [upsert] STOCK: sin clave numero_serie, no se escribe nada
+# resultado false
+  !! error: [upsert] STOCK: sin clave numero_serie, no se escribe nada
+# resultado false
+  !! error: [upsert] STOCK: sin clave columna_que_no_existe, no se escribe nada
+# resultado false
+  !! error: [upsert] HOJA_QUE_NO_EXISTE: sin clave id, no se escribe nada
+# resultado false
+# el encabezado de la hoja NUNCA se escribe: una clave igual al nombre de la columna no cae en la fila 1 (ni con la fila del cache en 1)
+# resultado true
+  .. GET <PLANILLA>/values/STOCK!D:D?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  !! error: [upsert] STOCK: numero_serie=numero_serie ya no está en la planilla, no se escribe
+# una clave que no esta: no se crea una fila suelta (salvo en SESIONES)
+  !! error: [upsert] STOCK: no hay fila con numero_serie=NO-EXISTE, no se crea una fila suelta
+# resultado false
+# la fila ya no esta en la planilla aunque el cache la tenga
+# resultado true
+  .. GET <PLANILLA>/values/MOVIMIENTOS_PENDIENTES!A:A?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  !! error: [upsert] MOVIMIENTOS_PENDIENTES: id_movimiento=M1 ya no está en la planilla, no se escribe
+# cache.stock = [{"_rowNum":2,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"1","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","ficha_tecnica":"vieja","foto_url":"","color":"Negro","codigo_proveedor":""},{"_rowNum":3,"tipo":"bicicleta","marca":"Giant","modelo":"Mojave 2.0","numero_serie":"B02","ubicacion":"galpon","stock_actual":"7","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","foto_url":"","color":"Negro","codigo_proveedor":"","no_es_columna":"x"},{"_rowNum":2,"tipo":"bicicleta","marca":"Trek","modelo":"Mojave 2.0","numero_serie":"B03","ubicacion":"galpon","stock_actual":"1","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","fecha_ingreso":"","ultima_actualizacion":"","ficha_tecnica":"","foto_url":"","color":"Negro","codigo_proveedor":""}]
+# cache.facturas = [{"_rowNum":2,"id_factura":"F-1","nombre":"Ana","domicilio":"","dni_cuit":"","tipo":"","descripcion_producto":"","precio_venta":"","fecha":"","forma_pago":"","numero_serie":"","mail":"","telefono":"","factura_realizada":"SI"}]
+# cache.movimientos = [{"_rowNum":2,"id_movimiento":"M1","tipo":"","estado":"aprobado","id_producto":"","numero_serie":"","cantidad":"","descripcion_movimiento":"","referencia_doc":"","hash_duplicado":"","telegram_id_operador":"","nombre_operador":"","telegram_id_aprobador":"","nombre_aprobador":"","fecha_creacion":"","fecha_aprobacion":"","motivo_rechazo":"","notas_aprobador":"","stock_antes":""}]
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Mojave 2.0","numero_serie":"B03","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Mojave 2.0","numero_serie":"B02","ubicacion":"galpon","stock_actual":"7","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ficha_tecnica":"vieja","color":"Negro"}
+  [FACTURAS]
+    {"id_factura":" F-1 ","nombre":"Ana","factura_realizada":"SI"}
+  [MOVIMIENTOS_PENDIENTES]

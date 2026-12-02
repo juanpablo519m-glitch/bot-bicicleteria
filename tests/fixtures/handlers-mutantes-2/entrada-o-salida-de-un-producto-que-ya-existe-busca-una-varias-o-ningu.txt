@@ -1,0 +1,256 @@
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  sesion: (ninguna)
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_e
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Buscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD" {"tipo":"entrada"}
+> Empleado dice "zzzzz"
+  -> 302 [HTML] "❌ No encontré \"zzzzz\". Intentá con otro nombre."
+     (sin botones)
+  sesion: "MOV_PROD" {"tipo":"entrada"}
+> Empleado dice "talon"
+  -> 302 [HTML] "Producto: <b>Giant Talon</b>\n¿Cuántas unidades?"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
+> Empleado toca mp_pick_B02
+  .. responde el boton (con id) ""
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
+> Empleado dice "cero"
+  -> 302 [HTML] "Ingresá un número válido:"
+     (sin botones)
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
+> Empleado dice "0"
+  -> 302 [HTML] "Ingresá un número válido:"
+     (sin botones)
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
+> Empleado dice "-3"
+  -> 302 [HTML] "Ingresá un número válido:"
+     (sin botones)
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
+> Empleado dice "4"
+  -> 302 [HTML] "Referencia/documento:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_REF" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon","cantidad":4}
+> Empleado dice "Remito 77"
+  -> 302 [HTML] "📋 <b>Confirmar:</b>\nTipo: entrada\nProducto: B02 - Giant Talon\nCantidad: 4\nRef: Remito 77"
+     [["✅ Confirmar|mov_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_CONF" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon","cantidad":4,"referencia":"Remito 77"}
+> Empleado toca mov_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Movimiento <b>MOV-1781536151000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo movimiento de Empleado:\nentrada 4x B02\nRef: Remito 77"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo movimiento de Empleado:\nentrada 4x B02\nRef: Remito 77"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo movimiento de Empleado:\nentrada 4x B02\nRef: Remito 77"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+> Empleado toca mov_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: el movimiento (entrada de 4 de B02) terminó a las 12:09:11. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"MOV-1781536151000","tipo":"entrada","estado":"pendiente","id_producto":"B02","numero_serie":"B02","cantidad":"4","descripcion_movimiento":"entrada 4u B02","referencia_doc":"Remito 77","hash_duplicado":"B02-entrada-4-Remito 77","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:09:11"}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_s
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Buscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD" {"tipo":"salida"}
+> Empleado dice "casco"
+  -> 302 [HTML] "Producto: <b>Bell Casco Sport</b>\n¿Cuántas unidades?"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_CANT" {"tipo":"salida","id_producto":"A01","numero_serie":"A01","marca":"Bell","modelo":"Casco Sport"}
+> Empleado dice "2"
+  -> 302 [HTML] "Referencia/documento:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_REF" {"tipo":"salida","id_producto":"A01","numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","cantidad":2}
+> Empleado dice "Venta mostrador"
+  -> 302 [HTML] "📋 <b>Confirmar:</b>\nTipo: salida\nProducto: A01 - Bell Casco Sport\nCantidad: 2\nRef: Venta mostrador"
+     [["✅ Confirmar|mov_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_CONF" {"tipo":"salida","id_producto":"A01","numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","cantidad":2,"referencia":"Venta mostrador"}
+> Empleado toca main_menu
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Hola <b>Empleado</b> (operador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_e
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Buscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD" {"tipo":"entrada"}
+> Empleado dice "casco"
+  -> 302 [HTML] "🔍 2 coincidencias. ¿Cuál es?"
+     [["Bell Casco Sport (A01)|mp_pick_A01"],["Bell Casco Pro (A02)|mp_pick_A02"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD_PICK" {"tipo":"entrada"}
+> Empleado toca mp_pick_NO-HAY
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ No encontrado."
+     (sin botones)
+  sesion: "MOV_PROD_PICK" {"tipo":"entrada"}
+> Empleado toca mp_pick_A02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Producto: <b>Bell Casco Pro</b>\n¿Cuántas unidades?"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"A02","numero_serie":"A02","marca":"Bell","modelo":"Casco Pro"}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_e
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Buscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD" {"tipo":"entrada"}
+> Empleado dice "cuadro"
+  -> 302 [HTML] "Producto: <b>Raleigh Cuadro 29</b>\n¿Cuántas unidades?"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"C01","numero_serie":"C01","marca":"Raleigh","modelo":"Cuadro 29"}
+> Empleado toca main_menu
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Hola <b>Empleado</b> (operador) 👋\n¿Qué querés hacer?"
+     [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_e
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Buscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD" {"tipo":"entrada"}
+> Empleado dice "casco"
+  -> 302 [HTML] "🔍 2 coincidencias. ¿Cuál es?"
+     [["Bell Casco Sport (A01)|mp_pick_A01"],["Bell Casco Pro (A02)|mp_pick_A02"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD_PICK" {"tipo":"entrada"}
+> Empleado toca mp_pick_A02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Producto: <b>Bell Casco Pro</b>\n¿Cuántas unidades?"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"A02","numero_serie":"A02","marca":"Bell","modelo":"Casco Pro"}
+> Empleado dice "6"
+  -> 302 [HTML] "Referencia/documento:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_REF" {"tipo":"entrada","id_producto":"A02","numero_serie":"A02","marca":"Bell","modelo":"Casco Pro","cantidad":6}
+> Empleado dice "Remito 78"
+  -> 302 [HTML] "📋 <b>Confirmar:</b>\nTipo: entrada\nProducto: A02 - Bell Casco Pro\nCantidad: 6\nRef: Remito 78"
+     [["✅ Confirmar|mov_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_CONF" {"tipo":"entrada","id_producto":"A02","numero_serie":"A02","marca":"Bell","modelo":"Casco Pro","cantidad":6,"referencia":"Remito 78"}
+> Empleado toca mov_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Movimiento <b>MOV-1781536232000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo movimiento de Empleado:\nentrada 6x A02\nRef: Remito 78"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo movimiento de Empleado:\nentrada 6x A02\nRef: Remito 78"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo movimiento de Empleado:\nentrada 6x A02\nRef: Remito 78"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+> Empleado toca movimiento
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> Empleado toca mov_exist
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> Empleado toca mov_s
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "🔍 Buscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD" {"tipo":"salida"}
+> Empleado dice "raleigh"
+  -> 302 [HTML] "Producto: <b>Raleigh Mojave 2.0</b>\n¿Cuántas unidades?"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_CANT" {"tipo":"salida","id_producto":"B01","numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0"}
+> Empleado toca mp_pick_B01
+  .. responde el boton (con id) ""
+  sesion: "MOV_CANT" {"tipo":"salida","id_producto":"B01","numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0"}
+> Empleado dice "1"
+  -> 302 [HTML] "Referencia/documento:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_REF" {"tipo":"salida","id_producto":"B01","numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0","cantidad":1}
+> Empleado dice "Rotura"
+  -> 302 [HTML] "📋 <b>Confirmar:</b>\nTipo: salida\nProducto: B01 - Raleigh Mojave 2.0\nCantidad: 1\nRef: Rotura"
+     [["✅ Confirmar|mov_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_CONF" {"tipo":"salida","id_producto":"B01","numero_serie":"B01","marca":"Raleigh","modelo":"Mojave 2.0","cantidad":1,"referencia":"Rotura"}
+> Empleado toca mov_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ Movimiento <b>MOV-1781536256000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 301 [HTML] "⚠️ Nuevo movimiento de Empleado:\nsalida 1x B01\nRef: Rotura"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 303 [HTML] "⚠️ Nuevo movimiento de Empleado:\nsalida 1x B01\nRef: Rotura"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo movimiento de Empleado:\nsalida 1x B01\nRef: Rotura"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"MOV-1781536151000","tipo":"entrada","estado":"pendiente","id_producto":"B02","numero_serie":"B02","cantidad":"4","descripcion_movimiento":"entrada 4u B02","referencia_doc":"Remito 77","hash_duplicado":"B02-entrada-4-Remito 77","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:09:11"}
+    {"id_movimiento":"MOV-1781536232000","tipo":"entrada","estado":"pendiente","id_producto":"A02","numero_serie":"A02","cantidad":"6","descripcion_movimiento":"entrada 6u A02","referencia_doc":"Remito 78","hash_duplicado":"A02-entrada-6-Remito 78","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:10:32"}
+    {"id_movimiento":"MOV-1781536256000","tipo":"salida","estado":"pendiente","id_producto":"B01","numero_serie":"B01","cantidad":"1","descripcion_movimiento":"salida 1u B01","referencia_doc":"Rotura","hash_duplicado":"B01-salida-1-Rotura","telegram_id_operador":"302","nombre_operador":"Empleado","fecha_creacion":"15-06-2026 12:10:56"}

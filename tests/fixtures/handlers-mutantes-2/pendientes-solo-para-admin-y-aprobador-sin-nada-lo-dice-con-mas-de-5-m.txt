@@ -1,0 +1,75 @@
+> Empleado toca pendientes
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Sin permiso."
+     (sin botones)
+  sesion: (ninguna)
+> JuanPablo toca pendientes
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ No hay pendientes."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca fact_pend
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ No hay facturas pendientes."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Aprobadora toca pendientes
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M1\nTipo: entrada\nProducto: B01\nCantidad: 1\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M1","❌ Rechazar|rej_M1"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M2\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M2","❌ Rechazar|rej_M2"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M3\nTipo: entrada\nProducto: B01\nCantidad: 3\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M3","❌ Rechazar|rej_M3"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M4\nTipo: entrada\nProducto: B01\nCantidad: 4\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M4","❌ Rechazar|rej_M4"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M5\nTipo: entrada\nProducto: B01\nCantidad: 5\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M5","❌ Rechazar|rej_M5"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F1"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F2"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F3"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F4"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F5"]]
+  -> 304 [HTML] "... y 6 más en la planilla."
+     (sin botones)
+  sesion: (ninguna)
+> Aprobadora toca fact_pend
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F1"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F2"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F3"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F4"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F5"]]
+  -> 304 [HTML] "... y 4 más en la planilla."
+     (sin botones)
+  sesion: (ninguna)
+> Empleado toca fact_pend
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "Sin permiso."
+     (sin botones)
+  sesion: (ninguna)
+> JuanPablo toca pendientes
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F1"]]
+  sesion: (ninguna)
+> JuanPablo toca pendientes
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M1\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M1","❌ Rechazar|rej_M1"]]
+  sesion: (ninguna)
+> JuanPablo toca fact_pend
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ No hay facturas pendientes."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}

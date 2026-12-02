@@ -1,0 +1,118 @@
+> Aprobadora toca pendientes
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M1\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M1","❌ Rechazar|rej_M1"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M2\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M2","❌ Rechazar|rej_M2"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M3\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M3","❌ Rechazar|rej_M3"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M4\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M4","❌ Rechazar|rej_M4"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: M5\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_M5","❌ Rechazar|rej_M5"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F1"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F2"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F3"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F4"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F5"]]
+  sesion: (ninguna)
+> Aprobadora toca fact_pend
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F1"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F2"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F3"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F4"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F5"]]
+  sesion: (ninguna)
+> Aprobadora toca factok_F1
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "✅ Factura <b>F1</b> marcada como realizada."
+     [["🧾 Ver más|fact_pend","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Aprobadora toca fact_pend
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F1"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F2"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F3"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F4"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_F5"]]
+  sesion: (ninguna)
+  [FACTURAS]
+    {"id_factura":"F1","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Mojave","precio_venta":300000,"fecha":"01-10-2026 10:00:00","forma_pago":"Efectivo","numero_serie":"B01"}
+    {"id_factura":"F2","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Mojave","precio_venta":300000,"fecha":"01-10-2026 10:00:00","forma_pago":"Efectivo","numero_serie":"B01"}
+    {"id_factura":"F3","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Mojave","precio_venta":300000,"fecha":"01-10-2026 10:00:00","forma_pago":"Efectivo","numero_serie":"B01"}
+    {"id_factura":"F4","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Mojave","precio_venta":300000,"fecha":"01-10-2026 10:00:00","forma_pago":"Efectivo","numero_serie":"B01"}
+    {"id_factura":"F5","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Mojave","precio_venta":300000,"fecha":"01-10-2026 10:00:00","forma_pago":"Efectivo","numero_serie":"B01"}
+# 7 movimientos y 1 factura / 1 movimiento y 8 facturas: el "y N mas" cuenta solo lo que sobra de cada uno
+> Aprobadora toca pendientes
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: N0\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_N0","❌ Rechazar|rej_N0"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: N1\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_N1","❌ Rechazar|rej_N1"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: N2\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_N2","❌ Rechazar|rej_N2"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: N3\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_N3","❌ Rechazar|rej_N3"]]
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: N4\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_N4","❌ Rechazar|rej_N4"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_G0"]]
+  -> 304 [HTML] "... y 2 más en la planilla."
+     (sin botones)
+  sesion: (ninguna)
+> Aprobadora toca pendientes
+  .. responde el boton (con id) ""
+  -> 304 [HTML] "📋 <b>Movimiento pendiente</b>\n\nID: P0\nTipo: entrada\nProducto: B01\nCantidad: 2\nRef: Factura 1\nOperador: Operador"
+     [["✅ Aprobar|apr_P0","❌ Rechazar|rej_P0"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_H0"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_H1"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_H2"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_H3"]]
+  -> 304 [HTML] "🧾 <b>Factura pendiente</b>\n\nCliente: Ana Perez\nDomicilio: Calle 1\nDNI/CUIT: 20-12345678-9\nTipo: B\nDescripción: Mojave\nPrecio: $300000\nFecha: 01-10-2026"
+     [["✅ Datos OK|factok_H4"]]
+  -> 304 [HTML] "... y 3 más en la planilla."
+     (sin botones)
+  sesion: (ninguna)
+> JuanPablo toca adm_user
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Datos del usuario:\n<code>ID_telegram,nombre,rol</code>\nRoles: operador / aprobador / administrador"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "ADM_USER" {}
+> JuanPablo dice "9003, Nueva Admin, administrador"
+  -> 301 [HTML] "✅ Usuario Nueva Admin (administrador) agregado."
+     [["⚙️ Admin|admin"]]
+  sesion: "" {}
+  [USUARIOS]
+    {"telegram_id":301,"nombre":"Juan Pablo","rol":"administrador","activo":"TRUE"}
+    {"telegram_id":303,"nombre":"Rafael","rol":"administrador","activo":"TRUE"}
+    {"telegram_id":304,"nombre":"Aprobadora","rol":"aprobador","activo":"TRUE"}
+    {"telegram_id":302,"nombre":"Empleado","rol":"operador","activo":"TRUE"}
+    {"nombre":"Fila sin id","rol":"administrador","activo":"TRUE"}
+    {"telegram_id":"9003","nombre":"Nueva Admin","rol":"administrador","activo":"TRUE","fecha_alta":"15-06-2026 12:16:26"}
+> JuanPablo toca adm_reload
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔄 Recargando datos..."
+     (sin botones)
+  -> 301 [HTML] "✅ Datos actualizados.\n📦 Stock: 10 productos"
+     [["⚙️ Panel Admin|admin"]]
+  sesion: "" {}

@@ -1,0 +1,19 @@
+# recien agregada, antes de escribir: fila 5
+  .. GET <PLANILLA>/values/STOCK!A:T?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/STOCK!A3:S3?valueInputOption=USER_ENTERED {"values":[["bicicleta","Raleigh","Mojave 2.0","B04","local","1","1","disponible","100000","300000","250000","29","17","","","","","Negro",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# ya escrita: fila 3
+  .. GET <PLANILLA>/values/HISTORIAL!A:N?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/HISTORIAL!A2:N2?valueInputOption=USER_ENTERED {"values":[["MOV-1","entrada","aprobado","","","","","","","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. GET <PLANILLA>/values/USUARIOS!A:E?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/USUARIOS!A2:E2?valueInputOption=USER_ENTERED {"values":[["7","Nuevo","operador","TRUE","hoy"]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# cache.usuarios = [{"telegram_id":7,"nombre":"Nuevo","rol":"operador","activo":"TRUE","fecha_alta":"hoy","_rowNum":2}]
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B04","ubicacion":"local","stock_actual":"1","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"100000","precio_max":"300000","precio_min":"250000","rodado":"29","talle":"17","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B03","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+  [HISTORIAL]
+    {"id_movimiento":"MOV-1","tipo":"entrada","estado":"aprobado"}
+  [USUARIOS]
+    {"telegram_id":"7","nombre":"Nuevo","rol":"operador","activo":"TRUE","fecha_alta":"hoy"}
+# facturas: [["A",40],["B",12],["C",41]]
+# facturas: [["D",2]]

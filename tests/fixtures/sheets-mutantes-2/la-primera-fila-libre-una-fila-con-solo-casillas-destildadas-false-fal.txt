@@ -1,0 +1,24 @@
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A2:G2?valueInputOption=USER_ENTERED {"values":[["nueva","hoja sin filas","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# hoja sin filas: [["fecha","nombre"],["nueva","hoja sin filas"]]
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A3:G3?valueInputOption=USER_ENTERED {"values":[["nueva","una fila con datos","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# una fila con datos: [["fecha","nombre"],["2026","Ana"],["nueva","una fila con datos"]]
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A3:G3?valueInputOption=USER_ENTERED {"values":[["nueva","hueco vacio en el medio","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# hueco vacio en el medio: [["fecha","nombre"],["2026","Ana"],["nueva","hueco vacio en el medio"],["2027","Beto"]]
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A3:G3?valueInputOption=USER_ENTERED {"values":[["nueva","hueco con casillas destildadas","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# hueco con casillas destildadas: [["fecha","nombre"],["2026","Ana"],["nueva","hueco con casillas destildadas"],["2027","Beto"]]
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A3:G3?valueInputOption=USER_ENTERED {"values":[["nueva","hueco con FALSE en texto","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# hueco con FALSE en texto: [["fecha","nombre"],["2026","Ana"],["nueva","hueco con FALSE en texto"],["2027","Beto"]]
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A5:G5?valueInputOption=USER_ENTERED {"values":[["nueva","hueco con un 0 (es un dato)","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# hueco con un 0 (es un dato): [["fecha","nombre"],["2026","Ana"],[0],["2027","Beto"],["nueva","hueco con un 0 (es un dato)"]]
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A5:G5?valueInputOption=USER_ENTERED {"values":[["nueva","hueco con un texto","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# hueco con un texto: [["fecha","nombre"],["2026","Ana"],["","x"],["2027","Beto"],["nueva","hueco con un texto"]]
+  .. GET <PLANILLA>/values/VENTAS_ACCESORIOS!A:H?valueRenderOption=UNFORMATTED_VALUE {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+  .. PUT <PLANILLA>/values/VENTAS_ACCESORIOS!A4:G4?valueInputOption=USER_ENTERED {"values":[["nueva","casilla tildada (true) no es vacia","","","","",""]]} {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"application/json"},"timeout":20000}
+# casilla tildada (true) no es vacia: [["fecha","nombre"],["2026","Ana"],[true],["nueva","casilla tildada (true) no es vacia"]]

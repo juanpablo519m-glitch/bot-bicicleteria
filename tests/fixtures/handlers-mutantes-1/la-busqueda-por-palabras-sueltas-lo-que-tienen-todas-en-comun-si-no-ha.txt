@@ -1,0 +1,81 @@
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "raleigh b02"
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R29</b> — 4 variante(s)\n¿Cuál buscás?"
+     [["R29 T:17 - Negro — 2 uds (local/galpon)|vgrp_B01"],["R29 T:19 - Rojo (local)|prod_B03"],["R29 T:19 - Negro (local)|prod_B12"],["R26 T:15 (local)|prod_B04"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "mojave 01"
+  -> 301 [HTML] "📦 <b>8 resultados para \"mojave 01\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "talon  mojave"
+  -> 301 [HTML] "📦 <b>9 resultados para \"talon  mojave\"</b>\nElegí un modelo:"
+     [["Giant Talon R29 (local)|prod_B05"],["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "raleigh talon"
+  -> 301 [HTML] "📦 <b>9 resultados para \"raleigh talon\"</b>\nElegí un modelo:"
+     [["Giant Talon R29 (local)|prod_B05"],["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "b0 b1"
+  -> 301 [HTML] "No encontré \"b0 b1\" en el stock."
+     [["🔍 Buscar de nuevo|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "loki mojave"
+  -> 301 [HTML] "📦 <b>10 resultados para \"loki mojave\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["Trek Loki R27.5 — 2 colores (local/galpon)|grp_B07"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "mojave loki"
+  -> 301 [HTML] "📦 <b>10 resultados para \"mojave loki\"</b>\nElegí un modelo:"
+     [["Raleigh Mojave 2.0 R26 — 7 colores (local/galpon)|grp_B10"],["Raleigh Mojave 3.0 R29 (local)|prod_B13"],["Trek Loki R27.5 — 2 colores (local/galpon)|grp_B07"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "talon loki"
+  -> 301 [HTML] "📦 <b>3 resultados para \"talon loki\"</b>\nElegí un modelo:"
+     [["Giant Talon R29 (local)|prod_B05"],["Trek Loki R27.5 — 2 colores (local/galpon)|grp_B07"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo dice "loki talon"
+  -> 301 [HTML] "📦 <b>3 resultados para \"loki talon\"</b>\nElegí un modelo:"
+     [["Giant Talon R29 (local)|prod_B05"],["Trek Loki R27.5 — 2 colores (local/galpon)|grp_B07"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}

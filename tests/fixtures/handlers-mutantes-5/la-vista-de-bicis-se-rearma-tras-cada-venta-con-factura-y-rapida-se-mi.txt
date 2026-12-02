@@ -1,0 +1,55 @@
+> Empleado toca vender_B04
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Giant Atlas R29 TM Azul\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B04","descripcion":"Giant Atlas R29 TM Azul"}
+> Empleado dice "Ana Perez, Calle 1, 12345678, B, 280000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Giant Atlas R29 TM Azul\n👤 Ana Perez\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 $280000 — Efectivo"
+     [["✅ Confirmar|venta_ok_B04","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"B04","descripcion":"Giant Atlas R29 TM Azul","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","precio":"280000","forma_pago":"Efectivo","mail":"","telefono":""}
+> Empleado toca venta_ok_B04
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Giant Atlas R29 TM Azul\n👤 Ana Perez\n💵 $280000 — Efectivo\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+# despues de la venta con factura
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:12:53","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"S","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B06","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":"L","color":"Verde"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+  [VISTA_BICIS]
+    {"🚲  CUBE  —  1 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  CUBE  —  1 unidad(es)":"B05","":"$ 300.000"}
+    {"🚲  CUBE  —  1 unidad(es)":"🚲  TREK  —  1 unidad(es)"}
+    {"🚲  CUBE  —  1 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  CUBE  —  1 unidad(es)":"B06","":"$ 300.000"}
+    {"🚲  CUBE  —  1 unidad(es)":"🔧  CUADROS"}
+    {"🚲  CUBE  —  1 unidad(es)":"🔧  CUADROS  —  0 unidad(es)"}
+    {"🚲  CUBE  —  1 unidad(es)":"Código","":"P.Venta"}
+> Empleado toca vrap_B05
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "⚡ <b>Venta rápida</b>\n📦 Cube Aim R27.5 TS Gris\n💰 Precio sugerido: $300.000\n\nMandá nombre y forma de pago separados por coma:\n<code>Juan Pérez, Efectivo</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VRAP_DATA" {"numero_serie":"B05","descripcion":"Cube Aim R27.5 TS Gris","precio":300000}
+> Empleado dice "Beto, Efectivo"
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Cube Aim R27.5 TS Gris\n👤 Beto\n💰 $300.000 — Efectivo"
+     [["✅ Confirmar|vrap_ok_B05","❌ Cancelar|main_menu"]]
+  sesion: "VRAP_CONF" {"numero_serie":"B05","descripcion":"Cube Aim R27.5 TS Gris","precio":300000,"nombre":"Beto","forma_pago":"Efectivo"}
+> Empleado toca vrap_ok_B05
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta rápida registrada</b>\n\n📦 Cube Aim R27.5 TS Gris\n👤 Beto\n💰 $300.000 — Efectivo"
+     [["📦 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+# despues de la venta rapida
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:12:53","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B05","ubicacion":"galpon","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"S","ultima_actualizacion":"15-06-2026 12:13:02","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B06","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":"L","color":"Verde"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+  [VISTA_BICIS]
+    {"🚲  TREK  —  1 unidad(es)":"Código","":"P.Venta"}
+    {"🚲  TREK  —  1 unidad(es)":"B06","":"$ 300.000"}
+    {"🚲  TREK  —  1 unidad(es)":"🔧  CUADROS"}
+    {"🚲  TREK  —  1 unidad(es)":"🔧  CUADROS  —  0 unidad(es)"}
+    {"🚲  TREK  —  1 unidad(es)":"Código","":"P.Venta"}

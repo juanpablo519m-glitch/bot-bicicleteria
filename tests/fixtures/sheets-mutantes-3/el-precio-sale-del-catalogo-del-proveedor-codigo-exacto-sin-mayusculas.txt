@@ -1,0 +1,38 @@
+# "BIN7.0-29C" -> {"costo":105000,"precio_max":170000,"precio_min":140000,"proveedor":"Dal Santo","detalle":"Bici 7.0 R29 C","codigo_usado":"BIN7.0-29C"}
+# "bin7.0-29c" -> {"costo":105000,"precio_max":170000,"precio_min":140000,"proveedor":"Dal Santo","detalle":"Bici 7.0 R29 C","codigo_usado":"BIN7.0-29C"}
+# "  BIN7.0-29C  " -> {"costo":105000,"precio_max":170000,"precio_min":140000,"proveedor":"Dal Santo","detalle":"Bici 7.0 R29 C","codigo_usado":"BIN7.0-29C"}
+# "BIN7.0-29" -> {"costo":105000,"precio_max":170000,"precio_min":140000,"proveedor":"Dal Santo","detalle":"Bici 7.0 R29 C","codigo_usado":"BIN7.0-29C"}
+# "BIN7.0" -> {"costo":105000,"precio_max":170000,"precio_min":140000,"proveedor":"Dal Santo","detalle":"Bici 7.0 R29 C","codigo_usado":"BIN7.0-29C"}
+# "bin8.0-29" -> {"costo":242001,"precio_max":385000,"precio_min":325000,"proveedor":"Stark","detalle":"Bici 8.0","codigo_usado":"BIN8.0-29"}
+# "BIN8.0" -> {"costo":242001,"precio_max":385000,"precio_min":325000,"proveedor":"Stark","detalle":"Bici 8.0","codigo_usado":"BIN8.0-29"}
+# "BIN8.0-29-H" -> {"costo":254100,"precio_max":405000,"precio_min":345000,"proveedor":"Stark","detalle":"Bici 8.0 H1","codigo_usado":"BIN8.0-29-H1"}
+# "AB-100" -> {"costo":60500,"precio_max":95000,"precio_min":80000,"proveedor":"Aries Comercial SA","detalle":"Cosa AB","codigo_usado":"AB-100"}
+# "AB" -> {"costo":12100,"precio_max":20000,"precio_min":15000,"proveedor":"Aries Comercial","detalle":"AB solo","codigo_usado":"AB"}
+# "AB-1" -> {"costo":60500,"precio_max":95000,"precio_min":80000,"proveedor":"Aries Comercial SA","detalle":"Cosa AB","codigo_usado":"AB-100"}
+# "ab-100-x" -> {"costo":66550,"precio_max":105000,"precio_min":90000,"proveedor":"Aries Comercial SA","detalle":"Cosa AB X","codigo_usado":"AB-100-X"}
+# "CD-200" -> {"costo":60000,"precio_max":95000,"precio_min":80000,"proveedor":"Dal-Santho","detalle":"Cosa CD","codigo_usado":"CD-200"}
+# "EF-300" -> {"costo":84700,"precio_max":135000,"precio_min":115000,"proveedor":"Starq","detalle":"Cosa EF","codigo_usado":"EF-300"}
+# "GH-400" -> {"costo":80000,"precio_max":130000,"precio_min":110000,"proveedor":"Otro Proveedor","detalle":"Cosa GH","codigo_usado":"GH-400"}
+# "IJ-500" -> {"costo":90000,"precio_max":145000,"precio_min":120000,"proveedor":"","detalle":"Sin proveedor","codigo_usado":"IJ-500"}
+# "KL-600" -> null
+# "MN-700" -> null
+# "OP-800" -> null
+# "QR-900" -> {"costo":12962,"precio_max":20000,"precio_min":15000,"proveedor":"Dal Santo","detalle":"QR A","codigo_usado":"QR-900-A"}
+# "QR-900-" -> {"costo":12962,"precio_max":20000,"precio_min":15000,"proveedor":"Dal Santo","detalle":"QR A","codigo_usado":"QR-900-A"}
+# "ST-1" -> {"costo":1050,"precio_max":1680,"precio_min":1418,"proveedor":"DAL SANTO","detalle":"Con guion bajo","codigo_usado":"st_1"}
+# "st_1" -> {"costo":1050,"precio_max":1680,"precio_min":1418,"proveedor":"DAL SANTO","detalle":"Con guion bajo","codigo_usado":"st_1"}
+# "NO-ESTA" -> null
+# "XX" -> {"costo":4840,"precio_max":10000,"precio_min":5000,"proveedor":"Stark","detalle":"h con punto","codigo_usado":"XX-H1.5"}
+# "QR" -> {"costo":12962,"precio_max":20000,"precio_min":15000,"proveedor":"Dal Santo","detalle":"QR A","codigo_usado":"QR-900-A"}
+# "ZZ" -> {"costo":1210,"precio_max":1936,"precio_min":1634,"proveedor":"Stark","detalle":"normal largo","codigo_usado":"ZZ-LARGO1"}
+# "HQ-" -> {"costo":2420,"precio_max":5000,"precio_min":5000,"proveedor":"Stark","detalle":"hq normal","codigo_usado":"HQ-2ZZZZZ"}
+# "YY" -> {"costo":3630,"precio_max":5000,"precio_min":5000,"proveedor":"Stark","detalle":"termina en h","codigo_usado":"YY-AH"}
+# "XX-H" -> {"costo":4840,"precio_max":10000,"precio_min":5000,"proveedor":"Stark","detalle":"h con punto","codigo_usado":"XX-H1.5"}
+# "WW" -> {"costo":6050,"precio_max":10000,"precio_min":10000,"proveedor":"Stark","detalle":"normal ww","codigo_usado":"WW-QQQQQQQQ"}
+# "PP-1" -> {"costo":10000,"precio_max":15000,"precio_min":15000,"proveedor":"Aries Industrial","detalle":"una palabra igual","codigo_usado":"PP-1"}
+# "PP-2" -> {"costo":10000,"precio_max":15000,"precio_min":15000,"proveedor":"Santo","detalle":"otra palabra igual","codigo_usado":"PP-2"}
+# "PP-3" -> {"costo":10500,"precio_max":15000,"precio_min":15000,"proveedor":"Dal Fanto","detalle":"casi","codigo_usado":"PP-3"}
+# "" -> null
+# null -> null
+# undefined -> null
+# catalogo vacio -> null

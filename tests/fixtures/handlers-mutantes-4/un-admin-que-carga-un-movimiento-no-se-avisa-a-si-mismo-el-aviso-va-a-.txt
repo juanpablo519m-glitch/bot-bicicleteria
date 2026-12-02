@@ -1,0 +1,99 @@
+> JuanPablo toca movimiento
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo toca mov_exist
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 Tipo de movimiento:"
+     [["📥 Entrada|mov_e","📤 Salida|mov_s"],["🔄 Transferencia|mov_transf"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_TIPO" {}
+> JuanPablo toca mov_e
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 Buscá el producto por marca, modelo o número de serie:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_PROD" {"tipo":"entrada"}
+> JuanPablo dice "casco sport"
+  -> 301 [HTML] "Producto: <b>Bell Casco Sport</b>\n¿Cuántas unidades?"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"A01","numero_serie":"A01","marca":"Bell","modelo":"Casco Sport"}
+> JuanPablo dice "3"
+  -> 301 [HTML] "Referencia/documento:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_REF" {"tipo":"entrada","id_producto":"A01","numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","cantidad":3}
+> JuanPablo dice "Remito 1"
+  -> 301 [HTML] "📋 <b>Confirmar:</b>\nTipo: entrada\nProducto: A01 - Bell Casco Sport\nCantidad: 3\nRef: Remito 1"
+     [["✅ Confirmar|mov_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_CONF" {"tipo":"entrada","id_producto":"A01","numero_serie":"A01","marca":"Bell","modelo":"Casco Sport","cantidad":3,"referencia":"Remito 1"}
+> JuanPablo toca mov_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Movimiento <b>MOV-1781536080000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 303 [HTML] "⚠️ Nuevo movimiento de Juan Pablo:\nentrada 3x A01\nRef: Remito 1"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo movimiento de Juan Pablo:\nentrada 3x A01\nRef: Remito 1"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+> JuanPablo toca movimiento
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> JuanPablo dice "accesorio, Bell, Luz, 15000, , , , , , 4, Remito 2"
+  -> 301 [HTML] "📦 <b>Confirmar nuevo producto:</b>\nSerie: <b>A03</b> (auto)\nTipo: accesorio | Bell Luz\nPrecio: $15000 | Stock mín: 1\n\n📥 Entrada: 4 unidades\nRef: Remito 2"
+     [["✅ Confirmar|movnew_ok","❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"A03","auto":true,"tipo":"accesorio","marca":"Bell","modelo":"Luz","precio":"15000","precioMin":"15000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"","talle":"","color":"","cantidad":4,"referencia":"Remito 2"}
+> JuanPablo toca movnew_ok
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Producto <b>A03</b> creado y movimiento <b>MOV-1781536092000</b> enviado para aprobación."
+     [["🏠 Menú|main_menu"]]
+  -> 303 [HTML] "⚠️ Nuevo producto + entrada de Juan Pablo:\nProducto: A03 Bell Luz\nCantidad: 4\nRef: Remito 2"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Nuevo producto + entrada de Juan Pablo:\nProducto: A03 Bell Luz\nCantidad: 4\nRef: Remito 2"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+> JuanPablo toca movimiento
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> JuanPablo dice "accesorio, Giant, Talon, 300000, 1, 29, M, Rojo, B02, 2, Remito 3"
+  -> 301 [HTML] "⚠️ <b>Ya existe este producto en stock:</b>\n\nSerie: <code>B02</code>\nGiant Talon — Talle M — Rojo\nStock actual: <b>1</b> uds\n\n¿Qué querés hacer?"
+     [["🔄 Sumar 2 uds al stock de B02|movsum_B02"],["➕ Crear con serie nueva (auto)|movnew_auto"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO_CONF" {"id":"B02","auto":false,"tipo":"accesorio","marca":"Giant","modelo":"Talon","precio":"300000","precioMin":"300000","precioCosto":"0","codigoProv":"","stMin":"1","rodado":"29","talle":"M","color":"Rojo","cantidad":2,"referencia":"Remito 3"}
+> JuanPablo toca movsum_B02
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "✅ Entrada de <b>2</b> uds para <b>B02</b> enviada para aprobación (el stock se suma cuando un admin la apruebe).\nMovimiento <b>MOV-1781536104000</b>."
+     [["🏠 Menú|main_menu"]]
+  -> 303 [HTML] "⚠️ Entrada de stock de Juan Pablo:\nProducto: B02 Giant Talon\nCantidad: 2\nRef: Remito 3"
+     [["✅ Ver pendientes|pendientes"]]
+  -> 304 [HTML] "⚠️ Entrada de stock de Juan Pablo:\nProducto: B02 Giant Talon\nCantidad: 2\nRef: Remito 3"
+     [["✅ Ver pendientes|pendientes"]]
+  sesion: "" {}
+  [MOVIMIENTOS_PENDIENTES]
+    {"id_movimiento":"MOV-1781536080000","tipo":"entrada","estado":"pendiente","id_producto":"A01","numero_serie":"A01","cantidad":"3","descripcion_movimiento":"entrada 3u A01","referencia_doc":"Remito 1","hash_duplicado":"A01-entrada-3-Remito 1","telegram_id_operador":"301","nombre_operador":"Juan Pablo","fecha_creacion":"15-06-2026 12:08:00"}
+    {"id_movimiento":"MOV-1781536092000","tipo":"entrada","estado":"pendiente","id_producto":"A03","numero_serie":"A03","cantidad":"4","descripcion_movimiento":"entrada 4u A03","referencia_doc":"Remito 2","hash_duplicado":"A03-entrada-4-Remito 2","telegram_id_operador":"301","nombre_operador":"Juan Pablo","fecha_creacion":"15-06-2026 12:08:12"}
+    {"id_movimiento":"MOV-1781536104000","tipo":"entrada","estado":"pendiente","id_producto":"B02","numero_serie":"B02","cantidad":"2","descripcion_movimiento":"entrada 2u B02","referencia_doc":"Remito 3","hash_duplicado":"B02-entrada-2-Remito 3","telegram_id_operador":"301","nombre_operador":"Juan Pablo","fecha_creacion":"15-06-2026 12:08:24"}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B00","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
+    {"tipo":"accesorio","marca":"Trek","modelo":"Loki","numero_serie":"B03","stock_actual":1,"stock_minimo":1,"estado_unidad":"reservado","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"L","color":"Verde"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B06 ","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000.75,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":3,"stock_minimo":1,"estado_unidad":"disponible","precio_max":300000.5,"precio_min":12000}
+    {"tipo":"accesorio","modelo":"Fantasma","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Luz","numero_serie":"A03","ubicacion":"local","stock_actual":"0","stock_minimo":"1","estado_unidad":"disponible","precio_costo":"0","precio_max":"15000","precio_min":"15000","fecha_ingreso":"15-06-2026 12:08:12","ultima_actualizacion":"15-06-2026 12:08:12"}

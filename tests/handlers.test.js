@@ -20,7 +20,7 @@ const ventaRapida = (u, serie, datos = 'Cliente, Efectivo') => ir(sim.boton(u.te
 sim.correr([
   ['aprobar dos veces el mismo movimiento (dos admins o doble toque) suma el stock UNA sola vez', async () => {
     const jp = persona('administrador'), rafa = persona('administrador');
-    await sim.planilla({ USUARIOS: [jp, rafa], STOCK: [bici({ stock_actual: 1 })], MOVIMIENTOS_PENDIENTES: [mov({ cantidad: 2 })] });
+    await sim.planilla({ USUARIOS: [jp, rafa], STOCK: [bici({ tipo: 'accesorio', stock_actual: 1 })], MOVIMIENTOS_PENDIENTES: [mov({ cantidad: 2 })] });
     await ir(sim.boton(jp.telegram_id, 'apr_MOV-1'), sim.boton(rafa.telegram_id, 'apr_MOV-1'));
     assert.strictEqual(String(porSerie().B01.stock_actual), '3');
     assert.match(sim.ultimo(rafa.telegram_id).text, /ya fue aprobado/);
@@ -114,7 +114,7 @@ sim.correr([
 
   ['"activo" marcado como casilla (true/false) se respeta: se avisa a los admins y se bloquea al inactivo', async () => {
     const jp = persona('administrador'), rafa = persona('administrador', { activo: true }), ex = persona('operador', { activo: false });
-    await sim.planilla({ USUARIOS: [jp, rafa, ex], STOCK: [bici()] });
+    await sim.planilla({ USUARIOS: [jp, rafa, ex], STOCK: [bici({ tipo: 'accesorio' })] });
     await ir(sim.texto(ex.telegram_id, '/start'));
     assert.match(sim.ultimo(ex.telegram_id).text, /inactiva/);
     const j = jp.telegram_id;

@@ -1,0 +1,169 @@
+> JuanPablo toca prod_B01
+  .. responde el boton (con id) ""
+  -> 301 FOTO "FOTO-B01" epigrafe "Raleigh Mojave 2.0"
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0</b> R29\nTalle: 17 | Color: Negro\n📍 local | Stock: 1 | disponible\n💰 Precio: $300.000 | Mín: $250.000"
+     [["⚡ Venta rápida|vrap_B01","🧾 Con factura|vender_B01"],["📷 Cambiar foto|foto_B01"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_B07
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Trek Loki</b> R27.5\n📍 local | Stock: 1 | disponible\n💰 Precio: $415.000 | Mín: $400.000"
+     [["⚡ Venta rápida|vrap_B07","🧾 Con factura|vender_B07"],["📷 Agregar foto|foto_B07"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_B08
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Trek Loki</b> R27.5\nColor: Verde\n📍 galpon | Stock: 1 | disponible\n💰 Precio: $415.000 | Mín: $400.000"
+     [["⚡ Venta rápida|vrap_B08","🧾 Con factura|vender_B08"],["📷 Agregar foto|foto_B08"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_B16
+  .. responde el boton (con id) ""
+  -> 301 FOTO "FOTO-B16" epigrafe "Orbea"
+  -> 301 [HTML] "📦 <b>Orbea</b> R29\nTalle: S | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: $300.000 | Mín: $250.000"
+     [["⚡ Venta rápida|vrap_B16","🧾 Con factura|vender_B16"],["📷 Cambiar foto|foto_B16"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_C01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Cuadro 29</b> R29\nTalle: XL | Color: Gris\n📍 local | Stock: 2 | disponible\n💰 Precio: $300.000 | Mín: $250.000"
+     [["⚡ Venta rápida|vrap_C01","🧾 Con factura|vender_C01"],["📷 Agregar foto|foto_C01"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Bell Casco Sport</b>\n📍 local | Stock: 5 | disponible\n💰 Precio: $15.000 | Mín: $10.000\n\n📋 Ficha técnica:\nPeso: 300 g\n• <b>Material</b>: policarbonato\nVentilacion: 12 tomas"
+     [["⚡ Venta rápida|vrap_A01","🧾 Con factura|vender_A01"],["📷 Agregar foto|foto_A01"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_A04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Cateye Luz trasera</b>\n📍 local | Stock: 3 | disponible\n💰 Precio: $15.000 | Mín: $10.000\n\n📋 Ficha técnica:\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+     [["⚡ Venta rápida|vrap_A04","🧾 Con factura|vender_A04"],["📷 Agregar foto|foto_A04"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_A05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Cateye Luz delantera</b>\n📍 local | Stock: 3 | disponible\n💰 Precio: $15.000 | Mín: $10.000\n\n📋 Ficha técnica:\nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+     [["⚡ Venta rápida|vrap_A05","🧾 Con factura|vender_A05"],["📷 Agregar foto|foto_A05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca prod_S15
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Quinto</b>\n📍 local | Stock: 1 | disponible\n💰 Precio: $15.000 | Mín: $10.000"
+     [["⚡ Venta rápida|vrap_S15","🧾 Con factura|vender_S15"],["📷 Agregar foto|foto_S15"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_B01
+  .. responde el boton (con id) ""
+  -> 301 FOTO "FOTO-B01" epigrafe "Raleigh Mojave 2.0"
+  -> 301 [HTML] "📋 <b>Raleigh Mojave 2.0</b> — Detalle completo\n\n🏷️ Tipo: bicicleta\n🔢 Serie: B01\n📐 Rodado: 29 | Talle: 17\n🎨 Color: Negro\n📍 Ubicación: local | Stock: 1 | disponible\n💰 Precio máx: $300.000 | Mín: $250.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_B01","🧾 Con factura|vender_B01"],["📷 Cambiar foto|foto_B01"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Giant Talon</b> — Detalle completo\n\n🏷️ Tipo: bicicleta\n🔢 Serie: B05\n📐 Rodado: 29 | Talle: M\n🎨 Color: Azul\n📍 Ubicación: local | Stock: 1 | disponible\n💰 Precio máx: n/n | Mín: n/n\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_B07
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Trek Loki R27.5</b> — Detalle completo\n\n🏷️ Tipo: bicicleta\n🔢 Serie: B07\n📐 Rodado: n/n | Talle: n/n\n🎨 Color: n/n\n📍 Ubicación: n/n | Stock: 1 | disponible\n💰 Precio máx: $415.000 | Mín: $400.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_B07","🧾 Con factura|vender_B07"],["📷 Agregar foto|foto_B07"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_B16
+  .. responde el boton (con id) ""
+  -> 301 FOTO "FOTO-B16" epigrafe "Orbea"
+  -> 301 [HTML] "📋 <b>Orbea</b> — Detalle completo\n\n🏷️ Tipo: bicicleta\n🔢 Serie: B16\n📐 Rodado: 29 | Talle: S\n🎨 Color: Azul\n📍 Ubicación: local | Stock: 1 | disponible\n💰 Precio máx: $300.000 | Mín: $250.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_B16","🧾 Con factura|vender_B16"],["📷 Cambiar foto|foto_B16"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_A01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Bell Casco Sport</b> — Detalle completo\n\n🏷️ Tipo: accesorio\n🔢 Serie: A01\n📐 Rodado: n/n | Talle: n/n\n🎨 Color: n/n\n📍 Ubicación: local | Stock: 5 | disponible\n💰 Precio máx: $15.000 | Mín: $10.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica:\nPeso: 300 g\n• <b>Material</b>: policarbonato\nVentilacion: 12 tomas"
+     [["⚡ Venta rápida|vrap_A01","🧾 Con factura|vender_A01"],["📷 Agregar foto|foto_A01"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_A04
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Cateye Luz trasera</b> — Detalle completo\n\n🏷️ Tipo: accesorio\n🔢 Serie: A04\n📐 Rodado: n/n | Talle: n/n\n🎨 Color: n/n\n📍 Ubicación: local | Stock: 3 | disponible\n💰 Precio máx: $15.000 | Mín: $10.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica:\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+     [["⚡ Venta rápida|vrap_A04","🧾 Con factura|vender_A04"],["📷 Agregar foto|foto_A04"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_A05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Cateye Luz delantera</b> — Detalle completo\n\n🏷️ Tipo: accesorio\n🔢 Serie: A05\n📐 Rodado: n/n | Talle: n/n\n🎨 Color: n/n\n📍 Ubicación: local | Stock: 3 | disponible\n💰 Precio máx: $15.000 | Mín: $10.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica:\nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+     [["⚡ Venta rápida|vrap_A05","🧾 Con factura|vender_A05"],["📷 Agregar foto|foto_A05"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_A03
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Shimano Pedal</b> — Detalle completo\n\n🏷️ Tipo: accesorio\n🔢 Serie: A03\n📐 Rodado: n/n | Talle: n/n\n🎨 Color: n/n\n📍 Ubicación: local | Stock: 0 | vendido\n💰 Precio máx: $15.000 | Mín: $10.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["📷 Agregar foto|foto_A03"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_S15
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b> Quinto</b> — Detalle completo\n\n🏷️ Tipo: accesorio\n🔢 Serie: S15\n📐 Rodado: n/n | Talle: n/n\n🎨 Color: n/n\n📍 Ubicación: local | Stock: 1 | disponible\n💰 Precio máx: $15.000 | Mín: $10.000\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_S15","🧾 Con factura|vender_S15"],["📷 Agregar foto|foto_S15"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca ficha_NO-HAY
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "Producto no encontrado."
+     [["🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca ficha_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Giant Talon</b> — Detalle completo\n\n🏷️ Tipo: bicicleta\n🔢 Serie: B05\n📐 Rodado: 29 | Talle: M\n🎨 Color: Azul\n📍 Ubicación: local | Stock: 1 | disponible\n💰 Precio máx: n/n | Mín: n/n\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca foto_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 Mandame la foto para <b>Giant Talon</b> (B05):"
+     [["❌ Cancelar|ficha_B05"]]
+  sesion: "FOTO_WAIT" {"numero_serie":"B05","marca":"Giant","modelo":"Talon"}
+> JuanPablo toca ficha_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 <b>Giant Talon</b> — Detalle completo\n\n🏷️ Tipo: bicicleta\n🔢 Serie: B05\n📐 Rodado: 29 | Talle: M\n🎨 Color: Azul\n📍 Ubicación: local | Stock: 1 | disponible\n💰 Precio máx: n/n | Mín: n/n\n📦 Cod. proveedor: n/n\n\n📋 Ficha técnica: n/n"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca prod_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca grp_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R26</b> — 6 variante(s)\n¿Cuál buscás?"
+     [["R29 T:17 - Negro — 2 uds (local/galpon)|vgrp_B01"],["R29 T:19 - Rojo (local)|prod_B03"],["R29 T:17 - Rojo (local)|prod_B11"],["R29 T:19 - Negro (local)|prod_B12"],["R26 T:17 - Negro (local)|prod_B10"],["R26 T:15 (local)|prod_B04"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca stock
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "🔍 <b>Consultar Stock</b>\nEscribí el nombre del producto:"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca vgrp_B01
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Raleigh Mojave 2.0 R29 Negro</b> — 2 unidades\nElegí cuál:"
+     [["B01 — local|prod_B01"],["B02 — galpon|prod_B02"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "WAIT_SEARCH" {}
+> JuanPablo toca movimiento
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📋 ¿Es producto nuevo o ya existe en stock?"
+     [["🆕 Producto nuevo|mov_nuevo","📦 Ya existe|mov_exist"],["❌ Cancelar|main_menu"]]
+  sesion: "MOV_INICIO" {}
+> JuanPablo toca mov_nuevo
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Nuevo producto + entrada de stock</b>\nMandame todo en un mensaje:\n\n<code>tipo, marca, modelo, precio, stock_minimo, rodado, talle, color, numero_serie, cantidad, referencia, codigo_proveedor</code>\n\n• <b>precio</b>: dejalo en 0 si ponés código de proveedor (se calcula solo)\n• <b>numero_serie</b>: vacío = auto (B01, A01...)\n• <b>codigo_proveedor</b>: opcional, ej: <code>BIN7.0-29C</code>\n\n<i>Ejemplo con precio auto:</i>\n<code>bicicleta, Raleigh, 7.0, 0, 1, 29, 17, Negro, B005, 1, Compra Dal Santo, BIN7.0-29C</code>\n\n<i>Ejemplo sin código proveedor:</i>\n<code>bicicleta, Giant, Talon 29, 280000, 1, 29, M, Rojo, , 1, Compra ABC</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "MOV_NUEVO" {}
+> JuanPablo toca prod_B05
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
+     [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
+  sesion: "MOV_NUEVO" {}

@@ -1,0 +1,171 @@
+> Empleado toca vender_NO-ESTA
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ Producto no encontrado."
+     (sin botones)
+  sesion: (ninguna)
+> Empleado toca vender_B03
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "❌ Sin stock: <b>Giant Talon</b> (B03) ya figura vendida o sin unidades. No registré ninguna venta."
+     [["🔍 Buscar otro|stock","🏠 Menú|main_menu"]]
+  sesion: (ninguna)
+> Empleado toca vender_B01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Raleigh Mojave 2.0 R29 T17 Negro\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro"}
+> Empleado dice "Ana, Calle 1"
+  -> 302 [HTML] "❌ Faltan datos. Mandame al menos los 6 separados por coma:\nNombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio, Forma de pago"
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro"}
+> Empleado dice "Ana Perez, Calle 1, 12345678, X, 280000, Efectivo"
+  -> 302 [HTML] "❌ El tipo de factura debe ser A, B o C. Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro"}
+> Empleado dice "Ana Perez, Calle 1, 12345678, B, mucho, Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 280000). Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro"}
+> Empleado dice "Ana Perez, Calle 1, 12345678, B, -1, Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 280000). Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro"}
+> Empleado dice "Ana Perez, Calle 1, 12345678, B, 280000, Efectivo, ana@example.invalid, 1155550000"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Raleigh Mojave 2.0 R29 T17 Negro\n👤 Ana Perez\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 $280000 — Efectivo\n📧 ana@example.invalid\n📞 1155550000"
+     [["✅ Confirmar|venta_ok_B01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"B","precio":"280000","forma_pago":"Efectivo","mail":"ana@example.invalid","telefono":"1155550000"}
+> Empleado toca venta_edit
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✏️ <b>Editar datos</b>\n📦 Raleigh Mojave 2.0 R29 T17 Negro\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Datos anteriores:</i>\n<code>Ana Perez, Calle 1, 12345678, B, 280000, Efectivo, ana@example.invalid, 1155550000</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro"}
+> Empleado dice "Ana Perez, Calle 1, 20-12345678-9, b, 280.000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Raleigh Mojave 2.0 R29 T17 Negro\n👤 Ana Perez\n🏠 Calle 1\n🪪 20-12345678-9\n🧾 Factura tipo B\n💵 $280000 — Efectivo"
+     [["✅ Confirmar|venta_ok_B01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","precio":"280000","forma_pago":"Efectivo","mail":"","telefono":""}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+> Empleado toca venta_ok_B01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Raleigh Mojave 2.0 R29 T17 Negro\n👤 Ana Perez\n💵 $280000 — Efectivo\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca venta_ok_B01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: la venta con factura de Raleigh Mojave 2.0 R29 T17 Negro a Ana Perez terminó a las 12:06:58. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"1","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:06:58","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [FACTURAS]
+    {"id_factura":"FAC-1781536018000","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Raleigh Mojave 2.0 R29 T17 Negro","precio_venta":"280000","fecha":"15-06-2026 12:06:58","forma_pago":"Efectivo","numero_serie":"B01"}
+  [VENTAS_BICICLETAS]
+    {"fecha":"15-06-2026 12:06:58","nombre":"Ana Perez","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro","precio":"280000","forma_pago":"Efectivo","operador":"Empleado"}
+> Empleado toca vender_B02
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Giant Talon R29 TM Rojo\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $0), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B02","descripcion":"Giant Talon R29 TM Rojo"}
+> Empleado dice "Perez, Ana, Calle 1, 12.345.678, c, 99,5, Debito, 3 cuotas"
+  -> 302 [HTML] "❌ El tipo de factura debe ser A, B o C. Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"B02","descripcion":"Giant Talon R29 TM Rojo"}
+> Empleado dice "Perez, Ana, Calle 1, 12345678, c, 99,5, Debito"
+  -> 302 [HTML] "❓ <b>No estoy seguro del monto</b>\n\nEscribiste: <code>Perez, Ana, Calle 1, 12345678, c, 99,5, Debito</code>\n\n1️⃣ $99,5 — el 5 son los centavos\n2️⃣ $99 — el 5 es otro dato (cuotas, forma de pago)\n\nTocá el que es. Si no, escribí los datos de nuevo."
+     [["1️⃣ $99,5|monto_junto_mqfcjygg"],["2️⃣ $99 (el 5 es otro dato)|monto_suelto_mqfcjygg"],["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B02","descripcion":"Giant Talon R29 TM Rojo","montoDuda":{"id":"mqfcjygg","texto":"Perez, Ana, Calle 1, 12345678, c, 99,5, Debito"}}
+> Empleado toca monto_junto_mqfcjygg
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Giant Talon R29 TM Rojo\n👤 Perez, Ana\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo C\n💵 $99,5 — Debito"
+     [["✅ Confirmar|venta_ok_B02","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"B02","descripcion":"Giant Talon R29 TM Rojo","nombre":"Perez, Ana","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"C","precio":"99.5","forma_pago":"Debito","mail":"","telefono":""}
+> Empleado toca venta_ok
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Giant Talon R29 TM Rojo\n👤 Perez, Ana\n💵 $99,5 — Debito\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vender_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
+> Empleado dice "Beto, Calle 2, 30111222, A, 15000, Efectivo"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Bell Casco Sport\n👤 Beto\n🏠 Calle 2\n🪪 30111222\n🧾 Factura tipo A\n💵 $15000 — Efectivo"
+     [["✅ Confirmar|venta_ok_A01","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","nombre":"Beto","domicilio":"Calle 2","dni_cuit":"30111222","tipo":"A","precio":"15000","forma_pago":"Efectivo","mail":"","telefono":""}
+> Empleado toca venta_ok_A01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Bell Casco Sport\n👤 Beto\n💵 $15000 — Efectivo\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+> Empleado toca vender_C01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Raleigh Cuadro 29 R29 TXL Gris\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris"}
+> Empleado dice "Cata, Calle 3, 30111222, A, , Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 280000). Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris"}
+> Empleado dice "Cata, Calle 3, 30111222, A, 0, Efectivo"
+  -> 302 [HTML] "❌ El precio no es válido. Usá solo números (ej: 280000). Reintentá."
+     (sin botones)
+  sesion: "VENTA_DATA" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris"}
+> Empleado toca venta_ok_C01
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: la venta con factura de Bell Casco Sport a Beto terminó a las 12:07:25. No lo hago de nuevo."
+     [["🏠 Menú|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris"}
+> Empleado toca vender_B04
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Trek Loki\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $412.500), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B04","descripcion":"Trek Loki"}
+> Empleado dice "Dani, Calle 3, 30111222, A, 5, Efectivo, dani@example.invalid, +54 9 11 5555-0000"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Trek Loki\n👤 Dani\n🏠 Calle 3\n🪪 30111222\n🧾 Factura tipo A\n💵 $5 — Efectivo\n📧 dani@example.invalid\n📞 +54 9 11 5555-0000"
+     [["✅ Confirmar|venta_ok_B04","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"B04","descripcion":"Trek Loki","nombre":"Dani","domicilio":"Calle 3","dni_cuit":"30111222","tipo":"A","precio":"5","forma_pago":"Efectivo","mail":"dani@example.invalid","telefono":"+54 9 11 5555-0000"}
+> Empleado toca venta_edit
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✏️ <b>Editar datos</b>\n📦 Trek Loki\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $412.500), Forma de pago, Mail, Teléfono</code>\n\n<i>Datos anteriores:</i>\n<code>Dani, Calle 3, 30111222, A, 5, Efectivo, dani@example.invalid, +54 9 11 5555-0000</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "VENTA_DATA" {"numero_serie":"B04","descripcion":"Trek Loki"}
+> Empleado dice "Dani, Calle 3, 30111222, A, 5, Efectivo, dani@example.invalid, +54 9 11 5555-0000"
+  -> 302 [HTML] "💰 <b>Confirmar venta:</b>\n\n📦 Trek Loki\n👤 Dani\n🏠 Calle 3\n🪪 30111222\n🧾 Factura tipo A\n💵 $5 — Efectivo\n📧 dani@example.invalid\n📞 +54 9 11 5555-0000"
+     [["✅ Confirmar|venta_ok_B04","✏️ Editar|venta_edit","❌ Cancelar|main_menu"]]
+  sesion: "VENTA_CONF" {"numero_serie":"B04","descripcion":"Trek Loki","nombre":"Dani","domicilio":"Calle 3","dni_cuit":"30111222","tipo":"A","precio":"5","forma_pago":"Efectivo","mail":"dani@example.invalid","telefono":"+54 9 11 5555-0000"}
+> Empleado toca venta_ok_B04
+  .. responde el boton (con id) ""
+  -> 302 [HTML] "✅ <b>Venta registrada</b>\n\n📦 Trek Loki\n👤 Dani\n💵 $5 — Efectivo\n\n📋 Factura pendiente en Google Sheets."
+     [["🏠 Menú|main_menu"]]
+  sesion: "" {}
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"1","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:06:58","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","ultima_actualizacion":"15-06-2026 12:07:16","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"local","stock_actual":"0","stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":412500,"precio_min":250000,"ultima_actualizacion":"15-06-2026 12:07:52"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":"4","stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"ultima_actualizacion":"15-06-2026 12:07:25"}
+    {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
+    {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
+  [FACTURAS]
+    {"id_factura":"FAC-1781536018000","nombre":"Ana Perez","domicilio":"Calle 1","dni_cuit":"20-12345678-9","tipo":"B","descripcion_producto":"Raleigh Mojave 2.0 R29 T17 Negro","precio_venta":"280000","fecha":"15-06-2026 12:06:58","forma_pago":"Efectivo","numero_serie":"B01"}
+    {"id_factura":"FAC-1781536036000","nombre":"Perez, Ana","domicilio":"Calle 1","dni_cuit":"12345678","tipo":"C","descripcion_producto":"Giant Talon R29 TM Rojo","precio_venta":"99,5","fecha":"15-06-2026 12:07:16","forma_pago":"Debito","numero_serie":"B02"}
+    {"id_factura":"FAC-1781536045000","nombre":"Beto","domicilio":"Calle 2","dni_cuit":"30111222","tipo":"A","descripcion_producto":"Bell Casco Sport","precio_venta":"15000","fecha":"15-06-2026 12:07:25","forma_pago":"Efectivo","numero_serie":"A01"}
+    {"id_factura":"FAC-1781536072000","nombre":"Dani","domicilio":"Calle 3","dni_cuit":"30111222","tipo":"A","descripcion_producto":"Trek Loki","precio_venta":"5","fecha":"15-06-2026 12:07:52","forma_pago":"Efectivo","numero_serie":"B04","mail":"dani@example.invalid","telefono":"+54 9 11 5555-0000"}
+  [VENTAS_BICICLETAS]
+    {"fecha":"15-06-2026 12:06:58","nombre":"Ana Perez","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro","precio":"280000","forma_pago":"Efectivo","operador":"Empleado"}
+    {"fecha":"15-06-2026 12:07:16","nombre":"Perez, Ana","descripcion":"Giant Talon R29 TM Rojo","precio":"99,5","forma_pago":"Debito","operador":"Empleado"}
+    {"fecha":"15-06-2026 12:07:52","nombre":"Dani","descripcion":"Trek Loki","precio":"5","forma_pago":"Efectivo","operador":"Empleado"}
+  [VENTAS_ACCESORIOS]
+    {"fecha":"15-06-2026 12:07:25","nombre":"Beto","descripcion":"Bell Casco Sport","precio":"15000","forma_pago":"Efectivo","operador":"Empleado"}

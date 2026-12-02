@@ -1,0 +1,133 @@
+# datos sin choices
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: (ninguna)
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+     (sin botones)
+  sesion: "" {}
+# una opcion sin message
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+     (sin botones)
+  sesion: "" {}
+# sin corchetes
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+     (sin botones)
+  sesion: "" {}
+# solo abre
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+     (sin botones)
+  sesion: "" {}
+# solo cierra
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+     (sin botones)
+  sesion: "" {}
+# el corchete en la posicion 1
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "" {}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
+     [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/archivo"}
+# un JSON roto muy largo
+> JuanPablo toca fact_prov
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
+     [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/archivo"}
+> JuanPablo toca fact_prov_foto
+  .. responde el boton (con id) ""
+  -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_WAIT" {}
+> JuanPablo manda {"photo":[{"file_id":"F"}]}
+  !! error: [ocr] JSON de productos malformado: Expected double-quoted property name in JSON at position 415 (line 1 column 416) | raw: [{"marca": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefgh
+  -> 301 [HTML] "🔍 Analizando con IA..."
+     (sin botones)
+  .. getFile {"file_id":"F"}
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+     (sin botones)
+  sesion: "" {}
+  [COMPRAS]
+  [STOCK]
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Cube","modelo":"Aim","numero_serie":"B05","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":27.5,"talle":"S","color":"Gris"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B06","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":26,"talle":"L","color":"Verde"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}

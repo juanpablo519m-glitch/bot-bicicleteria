@@ -1,0 +1,4 @@
+# sin nada: []
+# solo el encabezado: []
+# un renglon: [{"_rowNum":2,"a":"x","b":"y"}]
+# mezclado: [{"_rowNum":2,"a":"x","b":"","c":""},{"_rowNum":3,"a":"","b":"","c":""},{"_rowNum":4,"a":"0","b":"false","c":""},{"_rowNum":5,"a":"","b":"","c":"5"},{"_rowNum":6,"a":"","b":"","c":""}]

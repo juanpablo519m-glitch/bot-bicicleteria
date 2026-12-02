@@ -1,0 +1,12 @@
+# falta client_id
+# resultado https://drive.example.invalid/archivo
+# falta client_secret
+  !! error: [drive upload] falta el permiso de Google (GOOGLE_OAUTH_CLIENT_ID / _SECRET / _REFRESH en las variables del servicio)
+# resultado null
+  -> 1 [HTML] "⚠️ <b>La foto no se guardó en Drive</b>\n\nEn el bot quedó igual (se ve en la ficha del producto), pero el respaldo en Drive no se pudo crear.\n\nMotivo: <code>falta el permiso de Google (GOOGLE_OAUTH_CLIENT_ID / _SECRET / _REFRESH en las variables del servicio)</code>\n\nSi dice que el permiso venció, hay que volver a darlo."
+     (sin botones)
+# falta refresh_token
+  !! error: [drive upload] falta el permiso de Google (GOOGLE_OAUTH_CLIENT_ID / _SECRET / _REFRESH en las variables del servicio)
+# resultado null
+  -> 1 [HTML] "⚠️ <b>La foto no se guardó en Drive</b>\n\nEn el bot quedó igual (se ve en la ficha del producto), pero el respaldo en Drive no se pudo crear.\n\nMotivo: <code>falta el permiso de Google (GOOGLE_OAUTH_CLIENT_ID / _SECRET / _REFRESH en las variables del servicio)</code>\n\nSi dice que el permiso venció, hay que volver a darlo."
+     (sin botones)
