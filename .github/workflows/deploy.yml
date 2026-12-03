@@ -39,7 +39,9 @@ jobs:
             echo "server.js en el repo: $BYTES_REPO bytes"
 
             docker build --no-cache -t bicicleteria_bot-bicicleteria:latest .
-            docker service update --force --image bicicleteria_bot-bicicleteria:latest bicicleteria_bot-bicicleteria
+            # (03/12/2026) GIT_SHA = el commit desplegado: lo pone Easypanel cuando despliega EL, y este camino no lo tocaba, asi que
+            # easypanel.js (que lo compara con GitHub) decia "anda una version vieja" despues de cada push que SI habia desplegado.
+            docker service update --force --env-add GIT_SHA=$(git rev-parse HEAD) --image bicicleteria_bot-bicicleteria:latest bicicleteria_bot-bicicleteria
 
             # Esperar a que el servicio levante la tarea nueva
             sleep 25
