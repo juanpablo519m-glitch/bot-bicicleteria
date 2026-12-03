@@ -1,4 +1,7 @@
 'use strict';
+// PRIMERO (03/12/2026): cada intento de conexión espera su tiempo entero (lib/red-espera.js; Telegram a 360-470 ms del servidor y Node
+// cortaba a los 250 ms). Acá y no en el CMD del Dockerfile: Easypanel arranca con su propio comando ("/bin/bash -l -c 'node server.js'").
+require('./lib/red-espera');
 const express = require('express');
 const axios   = require('axios');
 const { PORT, BOT_TOKEN, SHEET_ID, ADMIN_ID } = require('./lib/config');
