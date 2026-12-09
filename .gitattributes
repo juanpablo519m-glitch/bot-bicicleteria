@@ -1,0 +1,3 @@
+# Fin de linea LF en todas las PCs (09/12/2026). Con core.autocrlf=true una copia nueva salia en CRLF
+# y 8 suites fallaban en la notebook (Stryker PARCIAL). Asi cada copia sale igual que en GitHub.
+* text=auto eol=lf
