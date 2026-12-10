@@ -61,12 +61,13 @@ sim.correr([
     assert.doesNotMatch(j.texto(), /undefined/);
   }],
 
-  ['un boton de Telegram sin nombre ni dato (raro, pero llega) y una sesion con el JSON roto no rompen al bot: se anota y sigue', async () => {
+  ['un boton de Telegram sin nombre ni dato (raro, pero llega) y una sesion con el JSON roto no rompen al bot: se anota, se le dice y NO se pisa (desde el 09/12/2026: antes seguia el flujo con los datos vacios y la pisaba)', async () => {
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], SESIONES: [{ telegram_id: jp.telegram_id, estado: 'MOV_REF', datos: '{esto no es json', ts: '' }] });
     const dicho = await conConsola(async () => { await j.dice('hola'); });
     assert.ok(dicho.error.some(l => /\[sesion\] datos corruptos para \d+: .* \| \{esto no es json/.test(l)), dicho.error.join(' | '));
-    assert.match(j.texto(), /Confirmar:<\/b>\nTipo: undefined/, 'sigue el flujo con los datos vacios (no se inventa nada)');
+    assert.match(j.texto(), /No pude leer tu operación en curso en la planilla/, 'se le dice que su sesion no se pudo leer (el detalle: tests/sesion-ilegible-conducta.test.js)');
+    assert.deepStrictEqual(sim.filas('SESIONES').map(f => [f.estado, f.datos]), [['MOV_REF', '{esto no es json']], 'la fila no se pisa');
     await processUpdate({ update_id: 5, callback_query: { id: 'cb-raro', from: { id: jp.telegram_id }, message: { message_id: 1, chat: { id: jp.telegram_id } } } });
     await sim.esperarRed();
     assert.ok(sim.llamadas.some(l => /answerCallbackQuery$/.test(l.url) && l.body.callback_query_id === 'cb-raro'), 'igual se contesta el boton');

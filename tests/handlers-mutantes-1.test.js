@@ -92,18 +92,22 @@ dorados('handlers-mutantes-1', [
     await g.como(emp(), 'Empleado').manda({ photo: [{ file_id: 'F' }] });
   }],
 
-  ['las sesiones: una fila repetida elige la que tiene estado; la que esta rota se avisa y sigue; sin sesion tampoco hay aviso', async (g) => {
+  ['las sesiones: una fila repetida elige la que tiene estado; la que esta rota se avisa y NO se atiende ni se pisa (desde el 09/12/2026; antes seguia); sin sesion tampoco hay aviso', async (g) => {
     const e = emp();
-    await base(g, [jp(), e], {
+    const rota = persona('operador', { telegram_id: 303, nombre: 'Rota' });
+    await base(g, [jp(), e, rota], {
       SESIONES: [
         sesion(e, '', { viejo: true }), sesion(e, 'MOV_TRANSF_PROD', {}), sesion(e, '', { ultimo: true }),
-        sesion(jp(), '', {}), { telegram_id: 301, estado: '', datos: '{{esto no es json ' + 'y sigue '.repeat(30), ts: '' },
+        sesion(jp(), '', {}), { telegram_id: 303, estado: '', datos: '{{esto no es json ' + 'y sigue '.repeat(30), ts: '' },
       ],
     });
     await g.como(e, 'Empleado').dice('talon');      // usa la fila con estado: busca para transferir
     await g.como(e, 'Empleado').dice('talon');      // la fila ya se limpio: ahora es busqueda libre
-    await g.como(jp(), 'JuanPablo').dice('talon');  // la sesion rota se avisa (con lo que lleva, cortado a 120) y sigue
-    await g.como({ telegram_id: 301 }, 'JuanPablo').toca('main_menu');
+    await g.como(jp(), 'JuanPablo').dice('talon');  // (la fila rota de otro usuario no lo frena: a el se le avisa UNA vez, como admin)
+    await g.como(jp(), 'JuanPablo').toca('main_menu');
+    // la sesion rota se avisa (con lo que lleva, cortado a 120) y, desde el 09/12/2026, NO se atiende ni se pisa (lib/sesiones.js, lib/operacion-puerta.js): se le dice que avise a un admin
+    await g.como(rota, 'Rota').dice('talon');
+    await g.como(rota, 'Rota').toca('main_menu');
     g.hojas('SESIONES');
   }],
 

@@ -1,4 +1,7 @@
 > Empleado dice "talon"
+  !! error: [sesion] 303: su fila de SESIONES no se puede leer (no es un JSON válido): se les avisa a los admins
+  -> 301 [HTML] "⚠️ <b>Sesión ilegible</b>: la fila de SESIONES de <b>Rota</b> (telegram_id 303) tiene datos que no se leen (no es un JSON válido). No la piso ni la borro, y hasta que se arregle no atiendo a esa persona. Si tenía una venta o un movimiento a medias, NO la puedo retomar ni retener su producto: mirá VENTAS_BICICLETAS, VENTAS_ACCESORIOS y MOVIMIENTOS_PENDIENTES antes de borrarla. Para arreglarla: en la hoja SESIONES, dejá vacías las celdas «estado» y «datos» de esa fila; la vuelvo a leer sola cuando esa persona escriba de nuevo, sin reiniciar. Este aviso sale una sola vez por fila mientras el bot siga prendido (si se reinicia con la fila todavía rota, avisa de nuevo)."
+     (sin botones)
   -> 302 [HTML] "Producto: <b>Giant Talon</b>\nUbicación actual: local\n\n¿A dónde lo transferís?"
      [["🏪 Local|transf_local","🏭 Galpón|transf_galpon"],["❌ Cancelar|main_menu"]]
   sesion: "" {"viejo":true}
@@ -7,19 +10,28 @@
      [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
   sesion: "" {"viejo":true}
 > JuanPablo dice "talon"
-  !! error: [sesion] datos corruptos para 301: Expected property name or '}' in JSON at position 1 (line 1 column 2) | {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigu
   -> 301 [HTML] "📦 <b>Giant Talon</b> R29\nTalle: M | Color: Azul\n📍 local | Stock: 1 | disponible\n💰 Precio: - | Mín: -"
      [["⚡ Venta rápida|vrap_B05","🧾 Con factura|vender_B05"],["📷 Agregar foto|foto_B05"],["🔍 Nueva búsqueda|stock","🏠 Menú|main_menu"]]
   sesion: "" {}
 > JuanPablo toca main_menu
-  !! error: [sesion] datos corruptos para 301: Expected property name or '}' in JSON at position 1 (line 1 column 2) | {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigu
   .. responde el boton (con id) ""
   -> 301 [HTML] "Hola <b>Juan Pablo</b> (administrador) 👋\n¿Qué querés hacer?"
      [["📦 Consultar Stock|stock"],["💰 Registrar Venta|venta_rapida"],["🔄 Transferir Producto|transf2"],["⚙️ Panel Admin|admin"]]
   sesion: "" {}
+> Rota dice "talon"
+  !! error: [sesion] datos corruptos para 303: Expected property name or '}' in JSON at position 1 (line 1 column 2) | {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigu
+  -> 303 [HTML] "⚠️ No pude leer tu operación en curso en la planilla (los datos de tu sesión quedaron ilegibles) y no la piso: podría ser una venta o un movimiento a medias. Avisale a un admin para que la revise; hasta entonces no puedo atenderte."
+     []
+  sesion: "" {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue 
+> Rota toca main_menu
+  !! error: [sesion] datos corruptos para 303: Expected property name or '}' in JSON at position 1 (line 1 column 2) | {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigu
+  .. responde el boton (con id) ""
+  -> 303 [HTML] "⚠️ No pude leer tu operación en curso en la planilla (los datos de tu sesión quedaron ilegibles) y no la piso: podría ser una venta o un movimiento a medias. Avisale a un admin para que la revise; hasta entonces no puedo atenderte."
+     []
+  sesion: "" {{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue 
   [SESIONES]
     {"telegram_id":302,"datos":"{\"viejo\":true}"}
     {"telegram_id":302,"datos":"{}","ts":"15-06-2026 12:02:47"}
     {"telegram_id":302,"datos":"{\"ultimo\":true}"}
     {"telegram_id":301,"datos":"{}","ts":"15-06-2026 12:02:53"}
-    {"telegram_id":301,"datos":"{{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue "}
+    {"telegram_id":303,"datos":"{{esto no es json y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue y sigue "}
