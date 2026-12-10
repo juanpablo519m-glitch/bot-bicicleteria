@@ -121,6 +121,7 @@ sim.correr([
     await sim.planilla({ STOCK: [bici({ numero_serie: 'B01', stock_actual: 1, stock_minimo: 2 }), bici({ numero_serie: 'B02', stock_actual: 5, stock_minimo: 1 }),
       bici({ numero_serie: 'B03', stock_actual: '', stock_minimo: '' }), bici({ numero_serie: '', marca: 'Sin serie', stock_actual: 0, stock_minimo: 3 })] });
     state.cacheReady = false;
+    cache.stock.splice(0);   // (el cache "no estaba listo": vacio; si la ruta no ESPERA la carga, contesta con la lista vacia y no con la de la planilla)
     const r = await pedir('GET', '/stock-report');
     assert.strictEqual(r.status, 200);
     assert.deepStrictEqual(r.json.lowStock.map(p => p.numero_serie), ['B01', 'B03']);

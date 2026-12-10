@@ -36,7 +36,7 @@ sim.correr([
     const original = axios.put;
     await conAxios({ put: async (u, b, o) => { if (enHoja(u, 'STOCK')) await espera(200); return original(u, b, o); } }, async () => {
       const aprobando = A.toca('apr_MOV-41');
-      await espera(40);
+      await sim.esperarRed();   // (hasta que la aprobacion ya espera a Google, sin contar milisegundos)
       await B.toca('rej_MOV-41');           // espera la fila del producto (ronda 3): cuando le toca, ya esta aprobado y no le pide el motivo
       await aprobando;
     });
@@ -77,7 +77,7 @@ sim.correr([
     let primera = true;
     await conConsola(() => conAxios({ put: async (u, b, o) => { if (enHoja(u, 'STOCK') && primera) { primera = false; await espera(200); throw rechazo(); } return original(u, b, o); } }, async () => {
       const aprobando = A.toca('apr_MOV-43');
-      await espera(40);
+      await sim.esperarRed();   // (idem: la aprobacion ya espera a Google)
       await O.toca('vrap_A01');
       await O.dice('Ana, Efectivo');
       await O.toca('vrap_ok_A01');          // espera: la aprobacion todavia esta escribiendo
@@ -177,9 +177,9 @@ sim.correr([
     const original = axios.put;
     await conAxios({ put: async (u, b, o) => { if (enHoja(u, 'STOCK')) await espera(150); return original(u, b, o); } }, async () => {
       const aprobando = processUpdate(sim.boton(adm.telegram_id, 'apr_MOV-46'));
-      await espera(40);
+      await sim.esperarRed();   // (idem: la aprobacion ya espera a Google)
       const venta1 = processUpdate(sim.boton(u1.telegram_id, 'vr_ok'));
-      await espera(40);
+      await sim.esperarRed();   // (idem: la primera venta ya espera su turno)
       const venta2 = processUpdate(sim.boton(u2.telegram_id, 'vr_ok'));
       await Promise.all([aprobando, venta1, venta2]);
     });
@@ -268,7 +268,7 @@ sim.correr([
     const original = axios.put;
     let saco = false;
     await conAxios({ put: async (u, b, p) => { if (!saco && enHoja(u, 'STOCK')) { saco = true; await espera(80); cache.movimientos.splice(cache.movimientos.findIndex(m => m.id_movimiento === 'MOV-45'), 1); } return original(u, b, p); } }, async () => {
-      await Promise.all([processUpdate(sim.boton(a.telegram_id, 'apr_MOV-44')), (async () => { await espera(25); await processUpdate(sim.texto(a.telegram_id, 'tarde')); })()]);
+      await Promise.all([processUpdate(sim.boton(a.telegram_id, 'apr_MOV-44')), (async () => { await sim.esperarQue(() => saco, "la aprobacion llego a escribir STOCK"); await processUpdate(sim.texto(a.telegram_id, 'tarde')); })()]);
       await sim.esperarRed();
     });
     assert.ok(saco);

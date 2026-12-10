@@ -1,9 +1,11 @@
 'use strict';
 // Simulador para los tests: una planilla de Google y un Telegram FALSOS, en memoria.
 // Ningun test sale a internet: se reemplazan axios.get/post/put y se bloquea http/https.
-// Todos los pedidos tardan lo mismo (DEMORA ms), asi dos pedidos simultaneos se pisan igual
-// que en la realidad y las pruebas de carreras dan siempre el mismo resultado.
+// Todos los pedidos tardan lo mismo (la demora de siempre: se contestan en el orden en que se hicieron, sin dormir), asi dos pedidos
+// simultaneos se pisan igual que en la realidad y las pruebas de carreras dan siempre el mismo resultado. Un test que sube
+// `demora.lectura` o `.escritura` a proposito (para que algo siga en vuelo) conserva su reloj real: ver `responder`.
 const crypto = require('crypto');
+const { performance } = require('perf_hooks');   // (reloj propio: varias pruebas congelan o adelantan Date.now)
 
 // 1) Entorno de mentira, ANTES de cargar lib/config.js (la clave RSA se genera aca y se tira).
 const { privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -31,7 +33,8 @@ const llamadas = [];       // todo lo que se le pidio a la "red": { metodo, url,
 const telegram = { enviados: [], webhook: null, secreto: null, transcripcion: '', ocr: '[]' };
 const fallarLectura = new Set();   // hojas cuya proxima lectura falla (para simular a Google caido)
 const columnasMax = {};            // hoja -> cuantas columnas tiene la pestana (sin nada: todas). Escribir mas alla falla como en Google ("exceeds grid limits")
-let enVuelo = 0;
+let enVuelo = 0;           // pedidos hechos y todavia sin contestar
+let enVueloLento = 0;      // (de esos, los que esperan un reloj real: ver `responder`)
 
 const colNum = l => l.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;   // A -> 0
 function rango(a1) {
@@ -76,12 +79,22 @@ function borrar(a1) {
     for (let c = r.c0; c <= r.c1; c++) if (filas[f - 1]) filas[f - 1][c] = '';
 }
 
+// Un pedido "normal" (la demora de siempre, o menos) se contesta en el proximo turno del ciclo de eventos (setImmediate), sin
+// esperar reloj: los pedidos salen y se contestan en el mismo orden en que se hicieron (como con dos relojes de igual demora), asi que
+// las carreras dan el mismo resultado, pero sin dormir 5 ms (en Windows ~15 ms) por cada uno. Un pedido MAS LENTO que lo normal
+// (un test que sube `demora.lectura` o `.escritura` a proposito para que algo siga "en vuelo" mientras hace otra cosa) conserva su
+// reloj real: es justo lo que esa prueba mide.
+const aprontar = global.setImmediate;
 function responder(fn, ms = DEMORA) {
   enVuelo++;
-  return new Promise((ok, mal) => realSetTimeout(() => {
+  const lento = ms > DEMORA;
+  if (lento) enVueloLento++;
+  const contestar = (ok, mal) => () => {
     enVuelo--;
+    if (lento) enVueloLento--;
     try { ok({ data: fn() }); } catch (e) { mal(e); }
-  }, ms));
+  };
+  return new Promise((ok, mal) => (lento ? realSetTimeout(contestar(ok, mal), ms) : aprontar(contestar(ok, mal))));
 }
 const modoDe = url => (url.match(/valueInputOption=([A-Z_]+)/) || [])[1];
 const rangoDe = url => url.split('/values/')[1].split('?')[0];
@@ -138,16 +151,33 @@ global.setTimeout = (fn, ms, ...args) => (ms >= 1000 ? diferidos.push(() => fn(.
 async function correrDiferidos() { while (diferidos.length) await diferidos.shift()(); await esperarRed(); }
 
 // Espera a que no quede ningun pedido "en la red" (las escrituras del bot van en segundo plano).
+// Termina cuando pasan varios turnos seguidos del ciclo de eventos sin ningun pedido en vuelo (un pedido que se contesta suele
+// disparar otro en el mismo turno: por eso no alcanza con ver cero una sola vez). Si lo unico que queda es un pedido lento (reloj real),
+// espera con el reloj de a 2 ms en vez de girar sin parar. Si despues de 30 s siguen saliendo pedidos, es un bucle: falla.
+const TURNOS_QUIETOS = 5;
 async function esperarRed() {
-  for (let i = 0; i < 2000; i++) {
-    await new Promise(r => realSetTimeout(r, 2));
-    if (enVuelo === 0) {
-      await new Promise(r => realSetTimeout(r, 4 * DEMORA));
-      if (enVuelo === 0) return;
-    }
+  const ini = performance.now();
+  for (let quietos = 0; quietos < TURNOS_QUIETOS;) {
+    if (performance.now() - ini > 30000) throw new Error('quedaron pedidos colgados en el simulador');
+    await new Promise(r => (enVuelo > 0 && enVuelo === enVueloLento ? realSetTimeout(r, 2) : aprontar(r)));
+    quietos = enVuelo === 0 ? quietos + 1 : 0;
   }
-  throw new Error('quedaron pedidos colgados en el simulador');
 }
+
+// Espera A QUE SE CUMPLA algo (el estado que la prueba quiere ver), en vez de un tiempo fijo que depende de lo cargada que este la PC:
+// con la PC ocupada un reloj se atrasa y la prueba miraba antes de que pasara (o despues de que pasara de mas). `que` dice, para el
+// error, que se esperaba. El tope es solo para no colgarse si NUNCA pasa (una prueba que espera de verdad algo que no llega falla con
+// este mensaje; no es un tope de velocidad).
+async function esperarQue(condicion, que, topeMs = 15000) {
+  const ini = performance.now();
+  for (let vuelta = 0; !condicion(); vuelta++) {
+    if (performance.now() - ini > topeMs) throw new Error(`no paso en ${topeMs} ms: ${que}`);
+    await new Promise(r => (vuelta % 20 ? aprontar(r) : realSetTimeout(r, 2)));
+  }
+}
+
+/** Cuantas veces el bot leyo esa hoja de la planilla (cada lectura queda en `llamadas`, aunque haya fallado). */
+const lecturasDe = hoja => llamadas.filter(l => l.metodo === 'get' && decodeURIComponent(l.url).includes(`/values/${hoja}!`)).length;
 
 const { HEADERS, POR_POSICION, cache, state, refreshCache } = require('../lib/sheets');
 /** Las columnas que el bot lee por su posicion (stock_antes en T): [campo, indice] de esa hoja. */
@@ -217,6 +247,6 @@ function correr(pruebas) {
 }
 
 module.exports = {
-  hojas, llamadas, telegram, fallarLectura, columnasMax, demora, planilla, filas, esperarRed, correrDiferidos,
+  hojas, llamadas, telegram, fallarLectura, columnasMax, demora, planilla, filas, esperarRed, esperarQue, lecturasDe, correrDiferidos,
   texto, boton, mensaje, mensajesA, ultimo, botonesDe, correr,
 };

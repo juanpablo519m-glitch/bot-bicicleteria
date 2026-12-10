@@ -139,6 +139,8 @@ sim.correr([
     ponerEnStock('stock_actual', 4);
     enLaPlanilla(u1, op => ({ ...op, id: 'OP-nueva0000000', stock: undefined, que: 'otra cosa', latido: Date.now() }));
     let fin = false; r.vigilancia.then(() => { fin = true; });
+    // (se espera a que la vigilancia SUELTE la vieja -el estado que se comprueba-, no un tiempo fijo; y despues, 120 ms mas con el reloj de verdad: sigue vigilando)
+    await sim.esperarQue(() => ventaRetenida('A01') === undefined, 'la vigilancia suelta el producto de la vieja');
     await new Promise(res => require('timers').setTimeout(res, 120));
     assert.deepStrictEqual([ventaRetenida('A01'), fin], [undefined, false], 'la vieja se solto; la nueva (del otro, viva) se sigue vigilando');
     enLaPlanilla(u1, null);
@@ -179,7 +181,15 @@ sim.correr([
     const r = await arrancaCon(30);
     assert.deepStrictEqual(r.ajenas, [String(u1.telegram_id)], 'precondicion: ajena viva');
     await U2.toca('vrap_ok_A01');
+    // (la vigilancia, que corre sola, vuelve a leer SESIONES cada 30 ms: el cache puede mostrar un instante la fila de antes de la nota; se espera a que muestre la nota)
+    await sim.esperarQue(() => (datosDe(u1).op || {}).stockHecho, 'precondicion: la venta de Beto leyo la marca de Ana y le anoto que ya bajo');
     assert.ok(datosDe(u1).op.stockHecho, 'precondicion: la venta de Beto leyo la marca de Ana y le anoto que ya bajo');
+    // (la vigilancia SIGUE viva entre vueltas mientras el latido vale: al menos dos lecturas de SESIONES despues del toque y la promesa sin terminar; antes lo daba el tiempo que tardaba el toque)
+    const antesDeLeer = sim.lecturasDe('SESIONES');
+    await sim.esperarQue(() => sim.lecturasDe('SESIONES') >= antesDeLeer + 2, 'la vigilancia vuelve a leer SESIONES mientras el latido vale', 5000);
+    let termino = false; r.vigilancia.then(() => { termino = true; });
+    await sim.esperarRed();
+    assert.strictEqual(termino, false, 'la vigilancia no termina mientras el proceso ajeno late');
     enLaPlanilla(u1, op => ({ ...op, latido: Date.now() - 61000 }));   // (el latido vence: el proceso se murio)
     await r.vigilancia; await sim.esperarRed();
     // (ronda 14, sonda H2 del revisor r13: lo que le anoto la venta de Beto lo reconocio por la HORA -sin la columna id_operacion-: no es prueba, queda A VERIFICAR)

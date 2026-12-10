@@ -197,8 +197,11 @@ sim.correr([
     assert.match(U2.texto(), /no se vende/);
     await revisaYDecide(A, 'A01', 'b');
     assert.match(A.texto(), /^✅ Anotado: bajé <b>A01<\/b> de 5 a 4 .*\nYa se puede vender y trasladar <b>A01<\/b>\./, 'ronda 10: Revisar resuelve siempre (ronda 12: lo decide el admin; al retomarla no baja otra vez)');
-    sim.fallarLectura.add('SESIONES');   // (una vuelta de la vigilancia no puede leer: sigue esperando)
-    await esperar(80);
+    // (una vuelta de la vigilancia no puede leer: sigue esperando. Se espera a esa vuelta que falla Y a una que lee bien despues -las dos lecturas de SESIONES-, no 80 ms)
+    const antes = sim.lecturasDe('SESIONES');
+    sim.fallarLectura.add('SESIONES');
+    await sim.esperarQue(() => sim.lecturasDe('SESIONES') >= antes + 2 && !sim.fallarLectura.has('SESIONES'), 'la vigilancia leyo SESIONES dos veces (una fallo)');
+    await sim.esperarRed();
     assert.strictEqual(ventas().length, 0);
     enLaPlanilla(u1, op => ({ ...op, dueno: '' }));   // el otro proceso se apago y la solto
     await r.vigilancia; await sim.esperarRed();
