@@ -65,22 +65,22 @@ dorados('sheets-mutantes-1', [
     await g.planilla({});
     g.avanzarMs(4_000_000);                  // vence cualquier permiso que haya quedado guardado
     await g.registrando(async () => {
-      g.nota(`link ${await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/a.jpg', 'producto_B01_1.jpg', 'image/jpeg')}`);
+      g.nota(`link ${await S.uploadToDrive(Buffer.from('archivo'), 'producto_B01_1.jpg', 'image/jpeg')}`);
       g.nota('otra subida: el permiso de la cuenta sale del cache');
-      g.nota(`link ${await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/b.pdf', 'factura_15-06-2026.pdf', 'application/pdf')}`);
+      g.nota(`link ${await S.uploadToDrive(Buffer.from('archivo'), 'factura_15-06-2026.pdf', 'application/pdf')}`);
       g.nota('sin tipo declarado: jpeg');
-      await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/c.jpg', 'producto_B02.jpg');
+      await S.uploadToDrive(Buffer.from('archivo'), 'producto_B02.jpg');
       g.nota('a los 3.439.999 ms el permiso sigue; a los 3.440.000 se renueva');
       g.avanzarMs(3439999);
-      await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/d.jpg', 'producto_B03.jpg', 'image/jpeg');
+      await S.uploadToDrive(Buffer.from('archivo'), 'producto_B03.jpg', 'image/jpeg');
       g.avanzarMs(1);
-      await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/e.jpg', 'producto_B04.jpg', 'image/jpeg');
+      await S.uploadToDrive(Buffer.from('archivo'), 'producto_B04.jpg', 'image/jpeg');
     });
     // Drive contesta sin link: el link se arma con el id; y si no se pudo dar el permiso publico, igual devuelve el link y lo anota
     const post = axios.post;
     await g.consola(async () => {
       await conAxios({ post: async (u, b, o) => (u.includes('/upload/drive') ? { data: { id: 'ID-SIN-LINK' } } : /permissions$/.test(u) ? Promise.reject(new Error('sin permiso para compartir')) : post(u, b, o)) }, async () => {
-        g.nota(`link ${await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/f.jpg', 'producto_B05.jpg', 'image/jpeg')}`);
+        g.nota(`link ${await S.uploadToDrive(Buffer.from('archivo'), 'producto_B05.jpg', 'image/jpeg')}`);
       });
     });
   }],
@@ -93,7 +93,7 @@ dorados('sheets-mutantes-1', [
         await g.planilla({ USUARIOS: [admin] });
         Object.assign(config.GOOGLE_OAUTH, original, { [faltante]: '' });
         g.nota(`falta ${faltante}`);
-        await g.consola(async () => { g.nota(`resultado ${await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/a.jpg', `producto_${faltante}.jpg`, 'image/jpeg')}`); });
+        await g.consola(async () => { g.nota(`resultado ${await S.uploadToDrive(Buffer.from('archivo'), `producto_${faltante}.jpg`, 'image/jpeg')}`); });
         g.avanzarMs(2 * 24 * 3600 * 1000);      // otro dia: el aviso se repite
         g.volcar();
       }
@@ -104,11 +104,9 @@ dorados('sheets-mutantes-1', [
     await g.planilla({});
     const tz = process.env.TZ;
     process.env.TZ = 'UTC';                  // el contenedor esta en UTC: el dia de Argentina cambia a las 03:00 UTC, no a medianoche
-    const get = axios.get;
     try {
       g.avanzarHasta(Date.UTC(2026, 7, 10, 15, 0, 0));   // 12:00 del 10/08/2026 en Argentina
-      const falla = (e) => ({ get: async (u, o) => (u.includes('api.telegram.org/file') ? Promise.reject(e) : get(u, o)) });
-      const subir = async (nombre, e) => { await g.consola(() => conAxios(falla(e), async () => { await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/fotos/a.jpg', nombre, 'image/jpeg'); })); await sim.esperarRed(); g.volcar(); };
+      const subir = async (nombre, e) => { await g.consola(async () => { await S.uploadToDrive(Promise.reject(e), nombre, 'image/jpeg'); }); await sim.esperarRed(); g.volcar(); };   // (la bajada de Telegram que falla le llega como promesa rechazada)
       const conCuerpo = (cuerpo, message = 'Request failed') => Object.assign(new Error(message), { response: { data: cuerpo } });
       g.nota('1) foto, el motivo es el de Google');
       await subir('producto_B01.jpg', conCuerpo({ error: { message: 'cuota agotada' } }));

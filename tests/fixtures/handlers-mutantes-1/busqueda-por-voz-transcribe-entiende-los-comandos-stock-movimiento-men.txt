@@ -1,5 +1,5 @@
 > JuanPablo manda {"voice":{"file_id":"v1"}}
-  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg {"responseType":"arraybuffer"}
+  .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg {"responseType":"arraybuffer","timeout":60000}
   .. POST https://api.groq.com/openai/v1/audio/transcriptions <formulario> "<LIMITE>\r\nContent-Disposition: form-data; name=\"file\"; filename=\"voice.ogg\"\r\nContent-Type: audio/ogg\r\n\r\narchivo\r\n<LIMITE>\r\nContent-Disposition: form-data; name=\"model\"\r\n\r\nwhisper-large-v3-turbo\r\n<LIMITE>\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\nes\r\n<LIMITE>--\r\n" {"headers":{"Authorization":"Bearer groq-de-prueba","content-type":"multipart/form-data; boundary=<LIMITE>"},"timeout":30000}
   -> 301 [HTML] "🎤 Transcribiendo..."
      (sin botones)

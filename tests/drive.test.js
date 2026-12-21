@@ -8,7 +8,7 @@ const { uploadToDrive } = require('../lib/sheets');
 
 const FOTOS = '1xfsZN_ihAFTkLVcaQlMWM5m0jwN-M7OD';     // "Fotos Bicis"
 const FACTURAS = '1U-o_gMKtbxYDkWM_LWeZUTc2LdpxJuIP';  // "Bicicleteria-Bot"
-const TG = 'https://api.telegram.org/file/botX/fotos/archivo.jpg';
+const TG = Buffer.from('archivo');   // (los bytes que ya bajó quien llama: uploadToDrive no baja nada)
 
 // los datos del archivo viajan en la primera parte del multipart; de ahí sale a qué carpeta fue
 const subida = () => sim.llamadas.filter((l) => String(l.url).includes('upload/drive')).pop();

@@ -75,7 +75,7 @@ sim.correr([
     await j.manda({ photo: [{ file_id: 'chica' }, { file_id: 'grande' }] });
     assert.match(todo(j), /🔍 Analizando con IA/);
     assert.match(j.texto(), /📦 <b>Detecté 2 producto\(s\):<\/b>\n\n1\. <b>Raleigh Scout 2\.0<\/b> \(bicicleta\) R26\n   2u × \$150000\n\n2\. <b>Bell Casco<\/b> \(accesorio\)\n   3u × \$15000\n\n¿Dónde ingresan estos productos\?\n\n💾 <a href="https:\/\/drive\.example\.invalid\/archivo">Factura guardada en Drive<\/a>/);
-    assert.ok(sim.llamadas.some(l => /groq/.test(l.url) && /grande|scout|file\/bot/.test(JSON.stringify(l.body))), 'la IA recibio la foto grande');
+    assert.ok(sim.llamadas.some(l => /groq/.test(l.url) && /qwen\/qwen3\.8-27b/.test(l.body.model) && l.body.messages[0].content[0].image_url.url.startsWith('data:image/jpeg;base64,')), 'la IA recibio la foto grande');
     assert.match(String(sim.llamadas.find(l => /upload\/drive/.test(l.url)).body), /factura_\d{2}-\d{2}-\d{4}_\d{6}\.jpg/);
     assert.deepStrictEqual(j.botones(), ['fprov_local', 'fprov_galpon', 'main_menu']);
     await j.toca('fprov_galpon');
@@ -90,7 +90,7 @@ sim.correr([
     assert.strictEqual(sim.filas('STOCK').length, 1);
   }],
 
-  ['FACTURA POR PDF: toma el tipo y la extension del archivo; una ruta sin extension se trata como pdf; si Drive falla, sigue y la factura no lleva link', async () => {
+  ['FACTURA POR DOCUMENTO (imagen): toma el tipo del archivo (el de Telegram, si sus bytes no dicen otro) y la extension de la ruta; si Drive falla, sigue y la factura no lleva link', async () => {
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], COMPRAS: [] });
     sim.telegram.ocr = OCR(PRODUCTOS.slice(0, 1));
@@ -98,20 +98,20 @@ sim.correr([
     const conRuta = (ruta) => ({ post: async (url, body, ...r) => (/getFile$/.test(url) ? { data: { ok: true, result: { file_path: ruta } } } : (/upload\/drive/.test(url) ? Promise.reject(new Error('Drive caido')) : post(url, body, ...r))) });
     await j.toca('fact_prov', 'fact_prov_foto');
     sim.llamadas.length = 0;
-    await conConsola(() => conAxios(conRuta('docs/factura.'), () => j.manda({ document: { file_id: 'DOC', mime_type: 'application/pdf' } })));
+    await conConsola(() => conAxios(conRuta('docs/factura.'), () => j.manda({ document: { file_id: 'DOC', mime_type: 'image/png' } })));
     assert.doesNotMatch(j.texto(), /Factura guardada en Drive/);
     assert.match(j.texto(), /Detecté 1 producto/);
     assert.ok(sim.llamadas.some(l => /groq/.test(l.url)));
     await j.toca('fprov_local', 'fprov_ok');
     assert.strictEqual(compras()[0].foto_drive, '');
     assert.doesNotMatch(j.texto(), /Ver factura en Drive/);
-    // un documento sin tipo declarado: pdf; una ruta con extension: la suya
+    // un documento sin tipo declarado: el tipo sale de la extension (o de los bytes), no se da por pdf
     await j.toca('fact_prov', 'fact_prov_foto');
     sim.llamadas.length = 0;
     await conAxios({ post: async (url, body, ...r) => (/getFile$/.test(url) ? { data: { ok: true, result: { file_path: 'docs/escaneo.png' } } } : post(url, body, ...r)) }, () => j.manda({ document: { file_id: 'DOC2' } }));
     const subida = String(sim.llamadas.find(l => /upload\/drive/.test(l.url)).body);
     assert.match(subida, /factura_[\d_-]+\.png/);
-    assert.match(subida, /Content-Type: application\/pdf/);
+    assert.match(subida, /Content-Type: image\/png/);
   }],
 
   ['FACTURA POR FOTO que falla: Telegram sin archivo, la IA caida, nada legible o un JSON roto lo dicen y cierran el pedido (sin tocar nada)', async () => {

@@ -194,7 +194,7 @@ sim.correr([
     const subidas = [];
     const sheets = require('../lib/sheets');
     const guardado = sheets.uploadToDrive;
-    sheets.uploadToDrive = async (url, nombre, mime) => { subidas.push([url.replace(/bot[^/]+/, 'bot<TOKEN>'), nombre, mime]); return null; };
+    sheets.uploadToDrive = async (archivo, nombre, mime) => { subidas.push([Buffer.from(await archivo).toString(), nombre, mime]); return null; };
     sim.telegram.ocr = '[]';
     try {
       await j.toca('fact_prov', 'fact_prov_foto');

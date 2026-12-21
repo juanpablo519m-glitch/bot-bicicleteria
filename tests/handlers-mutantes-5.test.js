@@ -33,7 +33,7 @@ const CAB_IA = '📦 <b>Detecté 1 producto(s):</b>\n\n';
 
 const conDrive = async (g, fn, { cae = false } = {}) => {
   const real = S.uploadToDrive;
-  S.uploadToDrive = async (url, nombre, mime) => { g.nota(`DRIVE ${url.replace(/bot[^/]+\//, 'bot<TOKEN>/')} | ${nombre} | ${mime}`); if (cae) throw new Error('Drive caido'); return 'https://drive.example.invalid/f'; };
+  S.uploadToDrive = async (archivo, nombre, mime) => { const bytes = await archivo; g.nota(`DRIVE ${bytes.length} bytes | ${nombre} | ${mime}`); if (cae) throw new Error('Drive caido'); return 'https://drive.example.invalid/f'; };
   try { await fn(); } finally { S.uploadToDrive = real; }
 };
 const conRuta = (ruta) => { const post = axios.post; return { post: async (url, body, ...r) => (/getFile$/.test(url) ? { data: { ok: true, result: { file_path: ruta } } } : post(url, body, ...r)) }; };

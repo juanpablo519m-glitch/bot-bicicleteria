@@ -4,7 +4,7 @@
      [["❌ Cancelar|ficha_B04"]]
   sesion: "FOTO_WAIT" {"numero_serie":"B04","marca":"Giant","modelo":"Atlas"}
 > JuanPablo manda {"photo":[{"file_id":"CHICA"},{"file_id":"GRANDE"}]}
-# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | producto_B04_1781535773000.jpg | image/jpeg
+# DRIVE 7 bytes | producto_B04_1781535773000.jpg | image/jpeg
   -> 301 [HTML] "⏳ Subiendo foto a Drive..."
      (sin botones)
   .. getFile {"file_id":"GRANDE"}
@@ -17,7 +17,7 @@
      [["❌ Cancelar|ficha_B05"]]
   sesion: "FOTO_WAIT" {"numero_serie":"B05","marca":"Cube","modelo":"Aim"}
 > JuanPablo manda {"document":{"file_id":"DOC-PNG","mime_type":"image/png"}}
-# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | producto_B05_1781535779000.png | image/png
+# DRIVE 7 bytes | producto_B05_1781535779000.png | image/png
   -> 301 [HTML] "⏳ Subiendo foto a Drive..."
      (sin botones)
   .. getFile {"file_id":"DOC-PNG"}
@@ -30,7 +30,7 @@
      [["❌ Cancelar|ficha_B06"]]
   sesion: "FOTO_WAIT" {"numero_serie":"B06","marca":"Trek","modelo":"Loki"}
 > JuanPablo manda {"document":{"file_id":"DOC-SIN-TIPO"}}
-# DRIVE https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg | producto_B06_1781535785000.jpg | image/jpeg
+# DRIVE 7 bytes | producto_B06_1781535785000.jpg | image/jpeg
   -> 301 [HTML] "⏳ Subiendo foto a Drive..."
      (sin botones)
   .. getFile {"file_id":"DOC-SIN-TIPO"}

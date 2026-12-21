@@ -211,11 +211,11 @@ dorados('handlers-mutantes-3', [
     await j.toca('fprov_galpon');
     await j.toca('fprov_ok');
     g.hojas('COMPRAS', 'STOCK');
-    // PDF: toma el tipo y la extension del archivo; Drive caido: sigue sin link
+    // documento (imagen): toma el tipo y la extension del archivo; Drive caido: sigue sin link
     await j.toca('fact_prov', 'fact_prov_foto');
     const post = axios.post;
     const conRuta = (ruta, drive = true) => ({ post: async (url, body, ...r) => (/getFile$/.test(url) ? { data: { ok: true, result: { file_path: ruta } } } : (!drive && url.includes('/upload/drive') ? Promise.reject(new Error('Drive caido')) : post(url, body, ...r))) });
-    await g.consola(() => conAxios(conRuta('docs/factura.', false), () => j.manda({ document: { file_id: 'DOC', mime_type: 'application/pdf' } })));
+    await g.consola(() => conAxios(conRuta('docs/factura.', false), () => j.manda({ document: { file_id: 'DOC', mime_type: 'image/png' } })));
     await j.toca('fprov_local');
     await j.toca('fprov_ok');
     await j.toca('fact_prov', 'fact_prov_foto');

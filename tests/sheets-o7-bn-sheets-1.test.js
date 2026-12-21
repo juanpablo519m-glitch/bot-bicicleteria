@@ -145,16 +145,12 @@ sim.correr([
 
   ['la subida a Drive que falla avisa con el texto de la FOTO o de la FACTURA segun el nombre del archivo (el tipo no puede ser otro)', async () => {
     await sim.planilla({});
-    const get = axios.get;
-    const ok = (u, o) => (String(u).includes('api.telegram.org/file') ? Promise.reject(new Error('sin archivo')) : get(u, o));
-    axios.get = ok;
-    try {
-      await anotandoErrores(async () => {
-        assert.strictEqual(await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/f/a.jpg', 'producto_X1.jpg', 'image/jpeg'), null);
-        assert.strictEqual(await S.uploadToDrive('https://api.telegram.org/file/botTOKEN-DE-PRUEBA/f/b.pdf', 'factura_1.pdf', 'application/pdf'), null);
-        await sim.esperarRed();
-      });
-    } finally { axios.get = get; }
+    const sinArchivo = () => Promise.reject(new Error('sin archivo'));   // (la bajada de Telegram que falla le llega como promesa rechazada)
+    await anotandoErrores(async () => {
+      assert.strictEqual(await S.uploadToDrive(sinArchivo(), 'producto_X1.jpg', 'image/jpeg'), null);
+      assert.strictEqual(await S.uploadToDrive(sinArchivo(), 'factura_1.pdf', 'application/pdf'), null);
+      await sim.esperarRed();
+    });
     const textos = sim.telegram.enviados.map((m) => String(m.text || ''));
     assert.ok(textos.some((t) => t.includes('La foto no se guardó en Drive')), 'falta el aviso de la foto');
     assert.ok(textos.some((t) => t.includes('La factura no se guardó en Drive')), 'falta el aviso de la factura');

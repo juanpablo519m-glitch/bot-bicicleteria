@@ -13,7 +13,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
-  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
 # una opcion sin message
@@ -31,7 +31,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
-  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
 # sin corchetes
@@ -49,7 +49,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
-  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
 # solo abre
@@ -67,7 +67,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
-  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
 # solo cierra
@@ -85,7 +85,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
-  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
 # el corchete en la posicion 1
@@ -122,7 +122,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
-  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida."
+  -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
   [COMPRAS]

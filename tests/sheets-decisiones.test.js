@@ -387,7 +387,7 @@ sim.correr([
   ['uploadToDrive: sin tipo de archivo sube como imagen; si la foto sube pero no se puede dar el link publico, igual devuelve el link (y lo anota); sin link de Google arma uno', async () => {
     await sim.planilla({});
     sim.llamadas.length = 0;
-    const url = await uploadToDrive('https://api.telegram.org/file/botX/f.jpg', 'producto_B1.jpg');
+    const url = await uploadToDrive(Buffer.from('archivo'), 'producto_B1.jpg');
     assert.ok(String(sim.llamadas.find(l => /upload\/drive/.test(l.url)).body).includes('Content-Type: image/jpeg'));
     assert.strictEqual(url, 'https://drive.example.invalid/archivo');
     const post = axios.post;
@@ -395,7 +395,7 @@ sim.correr([
       if (/\/permissions$/.test(u)) throw falla('sin permiso para compartir');
       if (/upload\/drive/.test(u)) return { data: { id: 'ID9' } };                    // Google no mando webViewLink
       return post(u, ...r);
-    } }, async () => { assert.strictEqual(await uploadToDrive('https://api.telegram.org/file/botX/f.jpg', 'producto_B2.jpg', 'image/png'), 'https://drive.google.com/file/d/ID9/view'); }));
+    } }, async () => { assert.strictEqual(await uploadToDrive(Buffer.from('archivo'), 'producto_B2.jpg', 'image/png'), 'https://drive.google.com/file/d/ID9/view'); }));
     assert.ok(dicho.error.some(l => /subió pero no pude darle link público: sin permiso para compartir/.test(l)));
   }],
 
@@ -403,17 +403,17 @@ sim.correr([
     await sim.planilla({});
     const pedidos = () => sim.llamadas.filter(l => l.url.startsWith('https://oauth2.googleapis.com/token')).length;
     sim.llamadas.length = 0;
-    await uploadToDrive('https://api.telegram.org/file/botX/f.jpg', 'producto_B3.jpg', 'image/jpeg');
-    await uploadToDrive('https://api.telegram.org/file/botX/f.jpg', 'producto_B4.jpg', 'image/jpeg');
+    await uploadToDrive(Buffer.from('archivo'), 'producto_B3.jpg', 'image/jpeg');
+    await uploadToDrive(Buffer.from('archivo'), 'producto_B4.jpg', 'image/jpeg');
     assert.strictEqual(pedidos(), 0, 'el permiso de Drive ya estaba pedido: se reusa');
     const real = Date.now;
     Date.now = () => real() + 2 * 3600 * 1000;
-    try { await uploadToDrive('https://api.telegram.org/file/botX/f.jpg', 'producto_B5.jpg', 'image/jpeg'); } finally { Date.now = real; }
+    try { await uploadToDrive(Buffer.from('archivo'), 'producto_B5.jpg', 'image/jpeg'); } finally { Date.now = real; }
     assert.strictEqual(pedidos(), 1, 'vencido: lo pide de nuevo');
     const base = axios.post;
     for (const [err, motivo] of [[falla('x', { data: { error: { message: 'cuota de Drive agotada' } } }), 'cuota de Drive agotada'],
       [falla('y', { data: { error_description: 'Token has been expired or revoked' } }), 'Token has been expired or revoked'], [falla('sin red'), 'sin red']]) {
-      const dicho = await conConsola(() => conAxios({ post: async (u, ...r) => { if (/upload\/drive/.test(u)) throw err; return base(u, ...r); } }, () => uploadToDrive('https://api.telegram.org/file/botX/f.jpg', 'factura_x.jpg', 'image/jpeg')));
+      const dicho = await conConsola(() => conAxios({ post: async (u, ...r) => { if (/upload\/drive/.test(u)) throw err; return base(u, ...r); } }, () => uploadToDrive(Buffer.from('archivo'), 'factura_x.jpg', 'image/jpeg')));
       assert.ok(dicho.error.some(l => l === '[drive upload] ' + motivo), dicho.error.join(' | '));
     }
   }],
@@ -429,7 +429,7 @@ sim.correr([
     };
     const base = axios.post;
     const subir = (nombre, iso) => enElDia(iso, () => conAxios({ post: async (u, ...r) => { if (/upload\/drive/.test(u)) throw falla('motivo <x> & y'); return base(u, ...r); } },
-      () => uploadToDrive('https://api.telegram.org/file/botX/f.jpg', nombre, 'image/jpeg')));
+      () => uploadToDrive(Buffer.from('archivo'), nombre, 'image/jpeg')));
     // si el envio del aviso tira un error ANTES de salir (no por la red), se anota y la subida igual devuelve null
     const telegram = require('../lib/telegram'), tgSend = telegram.tgSend;
     telegram.tgSend = () => { throw new Error('tgSend roto'); };
