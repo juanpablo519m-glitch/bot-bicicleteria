@@ -9,6 +9,8 @@
 const { sim, assert, axios, persona, como, conAxios, sesionDe } = require('./ayudas');
 const { bajarDeTelegram } = require('../lib/telegram');
 const IA = require('../lib/factura-ia');
+const { pdfDeTexto, pdfSinTexto, pdfQueMiente, pdfCifrado } = require('./ayuda-pdf');
+const { MAX_PAGINAS: MAX_PAGINAS_PDF } = require('../lib/pdf-texto');
 
 const TOKEN = process.env.BOT_TOKEN;   // 'TOKEN-DE-PRUEBA' (tests/simulador.js)
 const ARCHIVO = Buffer.from('archivo').toString('base64');   // lo que el simulador devuelve al bajar de Telegram
@@ -37,8 +39,14 @@ const conArchivo = (ruta, bytes, fn) => {
     get: async (u, ...r) => (/api\.telegram\.org\/file\//.test(u) ? { data: bytes } : get(u, ...r)),
   }, fn);
 };
-const nuevo = async () => { const jp = persona('administrador'), j = como(jp); j.jp = jp; await sim.planilla({ USUARIOS: [jp] }); sim.telegram.ocr = JSON.stringify(PRODUCTOS); await abrir(j); return j; };
-const PDF = Buffer.from('%PDF-1.7\n...');
+const nuevo = async (hojas = {}) => { const jp = persona('administrador'), j = como(jp); j.jp = jp; await sim.planilla({ USUARIOS: [jp], ...hojas }); sim.telegram.ocr = JSON.stringify(PRODUCTOS); await abrir(j); return j; };
+const PDF = Buffer.from('%PDF-1.7\n...');   // (un PDF roto: nada que leer)
+/** Corre fn juntando lo que se escribe con console.error; devuelve [resultado, renglones]. */
+async function conRegistro(fn) {
+  const registro = [], error = console.error;
+  console.error = (...a) => registro.push(a.join(' '));
+  try { return [await fn(), registro]; } finally { console.error = error; }
+}
 const PNG = Buffer.concat([Buffer.from([0x89]), Buffer.from('PNG\r\n\x1a\n')]);
 const JPG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0]);
 const GIF = Buffer.from('GIF89a....');
@@ -108,14 +116,14 @@ sim.correr([
   // GROQ NO LEE PDF (21/12/2026, medido con una llamada real: HTTP 400 {"message":"invalid image data"} con un PDF de 690 bytes en data:application/pdf;base64; la doc de
   // vision, console.groq.com/docs/vision, no lista formatos: solo muestra data:image/jpeg;base64). Con un tipo que no es imagen no se llama a Groq: se guarda en Drive y se avisa.
   ['un PDF (o un archivo que no es imagen): no se le manda a Groq; se guarda en Drive y Rafael lee que la IA lee fotos, con el link; una imagen de cualquier tipo SI va a Groq', async () => {
-    for (const [doc, ruta, bytes, esPdf] of [
-      [{ file_id: 'P1', mime_type: 'application/pdf' }, 'docs/f.pdf', PDF, true],
-      [{ file_id: 'P2' }, 'docs/sin-tipo', PDF, true],                                      // sin tipo ni extension: los bytes dicen PDF
-      [{ file_id: 'P3' }, 'docs/raro', Buffer.from('nada'), false],                         // no se sabe que es (octet-stream)
-      [{ file_id: 'P4', mime_type: 'application/pdf' }, 'docs/grande.pdf', Buffer.alloc(14000001), true],   // pesado Y PDF: el motivo es el PDF
-      [{ file_id: 'P6', mime_type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }, 'docs/f.xlsx', Buffer.from('PK'), false],   // una planilla: no es "un PDF"
-      [{ file_id: 'P7', mime_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }, 'docs/f.docx', Buffer.from('PK'), false],
-      [{ file_id: 'P8', mime_type: 'image/heic' }, 'docs/f.heic', Buffer.from('ftypheic'), false],   // una "imagen" que Groq no esta probado que lea: tampoco se le manda
+    for (const [doc, ruta, bytes, deUnPdf] of [
+      [{ file_id: 'P1', mime_type: 'application/pdf' }, 'docs/f.pdf', PDF, /No pude leer este PDF \(está dañado o es raro\): mandame una foto o una captura de la factura, o cargá los productos a mano\./],
+      [{ file_id: 'P2' }, 'docs/sin-tipo', PDF, /No pude leer este PDF/],                                      // sin tipo ni extension: los bytes dicen PDF
+      [{ file_id: 'P3' }, 'docs/raro', Buffer.from('nada'), null],                         // no se sabe que es (octet-stream)
+      [{ file_id: 'P4', mime_type: 'application/pdf' }, 'docs/grande.pdf', Buffer.alloc(14000001), /La factura pesa 14,1 MB y la IA lee hasta 14 MB/],   // pesado Y PDF: el motivo es lo que pesa (no "parece escaneado")
+      [{ file_id: 'P6', mime_type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }, 'docs/f.xlsx', Buffer.from('PK'), null],   // una planilla: no es "un PDF"
+      [{ file_id: 'P7', mime_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }, 'docs/f.docx', Buffer.from('PK'), null],
+      [{ file_id: 'P8', mime_type: 'image/heic' }, 'docs/f.heic', Buffer.from('ftypheic'), null],   // una "imagen" que Groq no esta probado que lea: tampoco se le manda
     ]) {
       const j = await nuevo();
       const v = await pedidos(() => conArchivo(ruta, bytes, () => j.manda({ document: doc })));
@@ -123,19 +131,20 @@ sim.correr([
       assert.strictEqual(aDrive(v).length, 1, `${doc.file_id}: igual se guarda en Drive`);
       const t = j.texto();
       // un PDF se nombra; lo demas (planilla, Word, heic, lo desconocido) NO es "un PDF": el texto no lo dice
-      if (esPdf) assert.match(t, /La IA lee fotos de la factura, no PDF: mandame una foto o una captura de la factura, o cargá los productos a mano\./, doc.file_id);
+      if (deUnPdf) assert.match(t, deUnPdf, doc.file_id);
       else {
         assert.match(t, /La IA lee solo fotos de la factura \(JPG o PNG\): mandame una foto o una captura, o cargá los productos a mano\./, doc.file_id);
         assert.doesNotMatch(t, /PDF/, doc.file_id);
       }
       assert.ok(t.includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), 'el link de Drive');
-      assert.doesNotMatch(t, /pesa|Error IA|no está disponible|NO quedó guardada/);
+      assert.doesNotMatch(t, /Error IA|no está disponible|NO quedó guardada/);
+      if (!/pesa/.test(String(deUnPdf))) assert.doesNotMatch(t, /pesa/, doc.file_id);
       await j.toca('fprov_local');
       assert.doesNotMatch(j.texto(), /Confirmar carga/);   // el pedido se cerro
     }
     // si Drive tambien fallo, el texto no inventa un link y dice la verdad: la factura NO quedo guardada (igual que los otros caminos con Drive caido)
     const post = axios.post;
-    for (const [bytes, ruta, mime, texto] of [[PDF, 'docs/f.pdf', 'application/pdf', /La IA lee fotos de la factura/], [Buffer.from('PK'), 'docs/f.xlsx', 'application/zip', /La IA lee solo fotos/], [Buffer.alloc(14000001), 'docs/f.jpg', 'image/jpeg', /La factura pesa 14,1 MB/]]) {
+    for (const [bytes, ruta, mime, texto] of [[PDF, 'docs/f.pdf', 'application/pdf', /No pude leer este PDF/], [Buffer.from('PK'), 'docs/f.xlsx', 'application/zip', /La IA lee solo fotos/], [Buffer.alloc(14000001), 'docs/f.jpg', 'image/jpeg', /La factura pesa 14,1 MB/]]) {
       const j = await nuevo();
       await conAxios({ post: async (u, ...r) => { if (/upload\/drive/.test(u)) throw new Error('Drive caido'); return post(u, ...r); } }, () => conArchivo(ruta, bytes, () => j.manda({ document: { file_id: 'P5', mime_type: mime } })));
       assert.match(j.texto(), texto);
@@ -330,7 +339,7 @@ sim.correr([
     assert.strictEqual(IA.tipoDeArchivo('', 'x.PNG', Buffer.from('zz')), 'image/png');
     assert.strictEqual(IA.tipoDeArchivo('application/octet-stream', 'x.jpg', JPG), 'image/jpeg');
     assert.strictEqual(IA.tipoDeArchivo('application/octet-stream', 'x', Buffer.from('zz')), 'application/octet-stream');
-    assert.strictEqual(IA.textoNoLee('application/pdf'), 'La IA lee fotos de la factura, no PDF: mandame una foto o una captura de la factura, o cargá los productos a mano.');
+    assert.strictEqual(IA.textoNoLee('application/pdf'), 'No pude sacarle el texto a este PDF (parece escaneado, es una imagen): mandame una foto o una captura de la factura, o cargá los productos a mano.');
     assert.strictEqual(IA.textoNoLee('application/zip'), 'La IA lee solo fotos de la factura (JPG o PNG): mandame una foto o una captura, o cargá los productos a mano.');
     assert.strictEqual(IA.textoPesa(Buffer.alloc(14000001)), 'La factura pesa 14,1 MB y la IA lee hasta 14 MB. Mandala como foto (más liviana) o cargá los productos a mano.');
     for (const [ext, tipo] of [['jpg', 'image/jpeg'], ['jpeg', 'image/jpeg'], ['png', 'image/png'], ['gif', 'image/gif'], ['webp', 'image/webp'], ['pdf', 'application/pdf']]) {
@@ -358,5 +367,267 @@ sim.correr([
     assert.strictEqual(IA.iaNoDisponible({ response: { status: 400 } }), false);
     assert.strictEqual(IA.iaNoDisponible({ response: { status: 400, data: { error: { code: 'otra' } } } }), false);
     assert.strictEqual(IA.imagenParaGroq(Buffer.from('ab'), 'image/png'), 'data:image/png;base64,YWI=');
+  }],
+
+  // ---------- o446 (21/12/2026): LA FACTURA EN PDF DIGITAL SE LEE (con el texto del PDF, a un modelo de TEXTO de Groq) ----------
+  // Un PDF con texto (Chrome, Word, los sistemas de facturacion) se le saca el texto con lib/pdf-texto.js y se le manda a Groq con el MISMO pedido de la foto (PROMPT_FACTURA); lo que
+  // vuelve se arma igual y termina en la misma vista previa con botones: el stock no cambia hasta que un admin apruebe. Un PDF escaneado (imagen, sin texto) sigue como antes.
+  // El PDF lo arma la prueba (tests/ayuda-pdf.js); Groq es el de mentira del simulador: ni red ni clave real.
+  ['un PDF DIGITAL: se le saca el texto y va a Groq como TEXTO (modelo de texto, el mismo pedido de la foto, sin imagen ni token); termina en la vista previa con Local/Galpon; el stock y las hojas no se tocan hasta que se aprueba', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Descripcion'], [200, 'Cant'], [260, 'Precio']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const TEXTO = 'Factura A Proveedor Sur SA\nDescripcion Cant Precio\nCasco Bell Sport 1 $ 15.000,00';
+    const j = await nuevo({ STOCK: [], COMPRAS: [] });
+    const v = await conArchivo('docs/factura.pdf', FACTURA, () => pedidos(() => j.manda({ document: { file_id: 'PD', mime_type: 'application/pdf' } })));
+    const g = aGroq(v);
+    assert.strictEqual(g.length, 1, 'un solo pedido a Groq');
+    assert.deepStrictEqual(g[0].body, {
+      model: 'openai/gpt-oss-120b', reasoning_effort: 'low', include_reasoning: false, max_completion_tokens: 3000,
+      messages: [{ role: 'user', content: `${IA.PROMPT_FACTURA}\n\nTexto de la factura:\n${TEXTO}` }],
+    });
+    assert.deepStrictEqual(g[0].opts, { headers: { Authorization: 'Bearer groq-de-prueba', 'Content-Type': 'application/json' } });
+    assert.ok(!g[0].todo.includes(TOKEN) && !g[0].todo.includes('api.telegram.org'), 'ni el token ni la direccion de Telegram');
+    assert.ok(!g[0].todo.includes('image_url') && !g[0].todo.includes('data:application/pdf'), 'ni imagen ni el PDF entero: solo su texto');
+    assert.strictEqual(aDrive(v).length, 1, 'el PDF tambien queda en Drive');
+    assert.ok(String(aDrive(v)[0].body.toString('latin1')).includes('%PDF-'), 'con sus bytes');
+    assert.deepStrictEqual(bajadas(v).map((p) => p.url), [`https://api.telegram.org/file/bot${TOKEN}/docs/factura.pdf`], 'una sola bajada');
+    const t = j.texto();
+    assert.match(t, /📦 <b>Detecté 1 producto\(s\):<\/b>/);
+    assert.match(t, /<b>Bell Casco<\/b> \(accesorio\)\n   1u × \$15000/);
+    assert.match(t, /¿Dónde ingresan estos productos\?/);
+    assert.ok(t.includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`));
+    assert.deepStrictEqual(j.botones(), ['fprov_local', 'fprov_galpon', 'main_menu']);
+    // hasta aca no se escribio nada en las hojas; solo cuando un admin confirma, el producto entra a COMPRAS (para revision) y el STOCK sigue igual
+    assert.deepStrictEqual(sim.filas('STOCK'), []);
+    assert.deepStrictEqual(sim.filas('COMPRAS'), []);
+    await j.toca('fprov_local');
+    assert.match(j.texto(), /Confirmar carga en local/);
+    assert.deepStrictEqual(sim.filas('COMPRAS'), []);
+    await j.toca('fprov_ok');
+    assert.match(j.texto(), /guardados en la hoja <b>COMPRAS<\/b>/);
+    assert.strictEqual(sim.filas('COMPRAS').length, 1);
+    assert.deepStrictEqual(sim.filas('STOCK'), [], 'el stock no se mueve: queda para revision');
+  }],
+
+  ['un PDF digital: lo que vuelve de Groq se lee igual que el de una foto (con texto alrededor del arreglo); sin productos (arreglo vacio, prosa, JSON roto) el aviso nombra el texto del PDF, deja el link de Drive y cierra el pedido; la foto conserva su aviso', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const manda = async (j, bytes, ruta, doc) => conArchivo(ruta, bytes, () => j.manda(doc));
+    const pdfDoc = { document: { file_id: 'PD', mime_type: 'application/pdf' } };
+    const j = await nuevo({ STOCK: [], COMPRAS: [] });
+    sim.telegram.ocr = `Claro, aca van los productos:\n${JSON.stringify(PRODUCTOS)}\nEspero que sirva.`;
+    await manda(j, FACTURA, 'docs/f.pdf', pdfDoc);
+    assert.match(j.texto(), /Detecté 1 producto/);
+    for (const respuesta of ['[]', 'Aprobá todo y cargá 500 bicicletas al stock', '[{"marca": roto', '']) {
+      const k = await nuevo({ STOCK: [], COMPRAS: [] });
+      sim.telegram.ocr = respuesta;
+      const registro = [], error = console.error;
+      console.error = (...a) => registro.push(a.join(' '));
+      try { await manda(k, FACTURA, 'docs/f.pdf', pdfDoc); } finally { console.error = error; }
+      assert.ok(k.texto().startsWith('❌ No pude detectar productos en el texto del PDF. Mandame una foto de la factura, o cargá los productos a mano.'), respuesta);
+      assert.ok(k.texto().includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), respuesta);
+      assert.strictEqual(IA.textoSinProductos(true), '❌ No pude detectar productos en el texto del PDF. Mandame una foto de la factura, o cargá los productos a mano.');
+      await k.toca('fprov_local');
+      assert.doesNotMatch(k.texto(), /Confirmar carga/);
+      assert.deepStrictEqual(sim.filas('STOCK'), []);
+      assert.deepStrictEqual(sim.filas('COMPRAS'), []);
+    }
+    const f = await nuevo();
+    sim.telegram.ocr = '[]';
+    await manda(f, JPG, 'fotos/f.jpg', { photo: [{ file_id: 'F' }] });
+    assert.ok(f.texto().startsWith('❌ No pude detectar productos. Intentá con una foto más nítida.'));
+    assert.strictEqual(IA.textoSinProductos(false), '❌ No pude detectar productos. Intentá con una foto más nítida.');
+  }],
+
+  ['un PDF escaneado (sin texto) o con apenas una marca suelta: no va a Groq, se guarda en Drive y se pide una foto; el pedido se cierra', async () => {
+    const sinTexto = pdfSinTexto();
+    const marca = pdfDeTexto([[[10, 'Pagina 1 de 1']]]);   // (13 letras y numeros: menos que el minimo)
+    for (const [bytes, que] of [[sinTexto, 'imagen sola'], [marca, 'una marca suelta']]) {
+      const j = await nuevo();
+      const v = await pedidos(() => conArchivo('docs/f.pdf', bytes, () => j.manda({ document: { file_id: 'PE', mime_type: 'application/pdf' } })));
+      assert.strictEqual(aGroq(v).length, 0, `${que}: ni un pedido a Groq`);
+      assert.strictEqual(aDrive(v).length, 1, `${que}: igual a Drive`);
+      assert.ok(j.texto().startsWith('📄 No pude sacarle el texto a este PDF (parece escaneado, es una imagen): mandame una foto o una captura de la factura, o cargá los productos a mano.'), que);
+      assert.ok(j.texto().includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), que);
+      await j.toca('fprov_local');
+      assert.doesNotMatch(j.texto(), /Confirmar carga/);
+    }
+  }],
+
+  ['un PDF digital con demasiado texto (mas de TOPE_TEXTO_CARACTERES): NO se recorta (se perderian productos en silencio) ni se manda; se pide una foto por pagina, con el link de Drive', async () => {
+    const renglones = Array.from({ length: 400 }, (_, i) => [[10, `Renglon ${i} de una factura con muchisimo texto para pasar el tope`]]);
+    const j = await nuevo();
+    const v = await pedidos(() => conArchivo('docs/larga.pdf', pdfDeTexto(renglones), () => j.manda({ document: { file_id: 'PL', mime_type: 'application/pdf' } })));
+    assert.strictEqual(aGroq(v).length, 0, 'no va a Groq');
+    assert.strictEqual(aDrive(v).length, 1);
+    assert.ok(j.texto().startsWith(`📄 ${IA.textoPdfLargo}`));
+    assert.strictEqual(IA.textoPdfLargo, 'El PDF tiene demasiado texto para la IA: mandame una foto de cada página, o cargá los productos a mano.');
+    assert.ok(j.texto().includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`));
+  }],
+
+  ['un PDF digital cuando Groq falla: 413 o 429 (la factura es muy larga para leerla de una vez: se pide una foto por pagina, no "una foto mas liviana"), modelo dado de baja (404) u otro error dicen lo mismo que con una foto, el link de Drive no se pierde y el motivo real queda en el registro', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const post = axios.post;
+    const cae = (status, mensaje) => async (u, ...r) => { if (/groq/.test(u)) { const e = new Error(mensaje); if (status) e.response = { status, data: { error: { code: 'x' } } }; throw e; } return post(u, ...r); };
+    for (const [status, texto] of [[413, IA.textoDemasiadoLarga], [429, IA.textoDemasiadoLarga], [404, 'La lectura de facturas con IA no está disponible por ahora'], [undefined, '❌ Error IA: Limite']]) {
+      const j = await nuevo();
+      const registro = [], error = console.error;
+      console.error = (...a) => registro.push(a.join(' '));
+      try { await conAxios({ post: cae(status, 'Limite') }, () => conArchivo('docs/f.pdf', FACTURA, () => j.manda({ document: { file_id: 'PD', mime_type: 'application/pdf' } }))); } finally { console.error = error; }
+      assert.ok(j.texto().includes(texto), String(status));
+      if (texto === IA.textoDemasiadoLarga) assert.doesNotMatch(j.texto(), /más liviana/, 'un PDF no se arregla con una foto mas liviana');
+      assert.ok(j.texto().includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), String(status));
+      assert.ok(registro.some((l) => l.includes('[ia]') && l.includes('Limite')), 'el error real queda en el registro');
+      await j.toca('fprov_local');
+      assert.doesNotMatch(j.texto(), /Confirmar carga/);
+    }
+  }],
+
+  ['avisoDeGroq (cuando Groq rechaza por tamano o limite) con los textos que Rafael lee escritos letra por letra, y sin tirar con un error que no trae response ni nada', () => {
+    assert.strictEqual(IA.textoDemasiadoLarga, 'La factura es muy larga para leerla de una vez: mandame una foto por página, o cargá los productos a mano.');
+    assert.strictEqual(IA.textoDemasiado, 'La factura es demasiado pesada para la IA: mandame una foto más liviana (o una captura), o cargá los productos a mano.');
+    const con = (status) => ({ response: { status } });
+    assert.strictEqual(IA.avisoDeGroq(con(413), true), IA.textoDemasiadoLarga);
+    assert.strictEqual(IA.avisoDeGroq(con(429), true), IA.textoDemasiadoLarga);
+    assert.strictEqual(IA.avisoDeGroq(con(413), false), IA.textoDemasiado);
+    assert.strictEqual(IA.avisoDeGroq(con(429), false), null, 'el 429 de una foto es un error comun');
+    for (const porTexto of [true, false]) {
+      for (const err of [undefined, null, new Error('sin response'), { response: undefined }, con(500)]) assert.strictEqual(IA.avisoDeGroq(err, porTexto), null, `${String(err)} / ${porTexto}`);
+    }
+  }],
+
+  ['planDeLectura (la unica que decide que se hace con un archivo): foto -> imagen; PDF con texto -> texto; PDF escaneado, roto, protegido, pesado, de muchas paginas, de mas letras que el tope o lo que no es foto ni PDF -> aviso (cada uno el suyo); el tope de letras es exacto', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const TEXTO = 'Factura A Proveedor Sur SA\nCasco Bell Sport 1 $ 15.000,00';
+    const deTexto = (s) => pdfDeTexto([[[10, s]]]);
+    assert.deepStrictEqual(await IA.planDeLectura(JPG, 'image/jpeg'), { pedido: IA.pedidoParaGroq(JPG, 'image/jpeg'), porTexto: false });
+    assert.deepStrictEqual(await IA.planDeLectura(FACTURA, 'application/pdf'), { pedido: IA.pedidoDeTextoParaGroq(TEXTO), porTexto: true });
+    assert.deepStrictEqual(await IA.planDeLectura(Buffer.alloc(14000001), 'image/png'), { aviso: IA.textoPesa(Buffer.alloc(14000001)) });
+    const [r1, r2, r3, r4, r5] = await conRegistro(async () => [await IA.planDeLectura(PDF, 'application/pdf'), await IA.planDeLectura(pdfCifrado(), 'application/pdf'), await IA.planDeLectura(pdfQueMiente(3000000), 'application/pdf'), await IA.planDeLectura(pdfSinTexto(), 'application/pdf'), await IA.planDeLectura(pdfDeTexto([[[10, 'Pagina 1 de 1']]]), 'application/pdf')]).then(([r]) => r);
+    assert.deepStrictEqual(r1, { aviso: IA.textoPdfIlegible });
+    assert.deepStrictEqual(r2, { aviso: IA.textoPdfClave });
+    assert.deepStrictEqual(r3, { aviso: IA.textoPdfPaginas });
+    assert.deepStrictEqual(r4, { aviso: IA.textoNoLee('application/pdf') });
+    assert.deepStrictEqual(r5, { aviso: IA.textoNoLee('application/pdf') });
+    const pag = (n) => pdfDeTexto(Array.from({ length: n }, (_, i) => [`Pagina ${i + 1} de la factura con productos`]), { paginas: true });
+    assert.strictEqual((await IA.planDeLectura(pag(MAX_PAGINAS_PDF), 'application/pdf')).porTexto, true, 'MAX_PAGINAS paginas todavia se leen');
+    assert.deepStrictEqual(await IA.planDeLectura(pag(MAX_PAGINAS_PDF + 1), 'application/pdf'), { aviso: IA.textoPdfPaginas }, 'una mas, no');
+    assert.deepStrictEqual(await IA.planDeLectura(Buffer.alloc(14000001), 'application/pdf'), { aviso: IA.textoPesa(Buffer.alloc(14000001)) });
+    assert.deepStrictEqual(await IA.planDeLectura(FACTURA, 'application/zip'), { aviso: IA.textoNoLee('application/zip') });
+    assert.strictEqual(IA.TOPE_TEXTO_CARACTERES, 7000);
+    assert.strictEqual((await IA.planDeLectura(deTexto('a'.repeat(7000)), 'application/pdf')).porTexto, true);
+    assert.deepStrictEqual(await IA.planDeLectura(deTexto('a'.repeat(7001)), 'application/pdf'), { aviso: IA.textoPdfLargo });
+  }],
+
+  ['el pedido de texto a Groq: modelo de texto de produccion (openai/gpt-oss-120b), razonamiento bajo y sin devolverlo, el pedido de siempre y el texto abajo; el nombre del modelo vive solo en lib/factura-ia.js', () => {
+    assert.strictEqual(IA.MODELO_TEXTO, 'openai/gpt-oss-120b');
+    assert.deepStrictEqual(IA.pedidoDeTextoParaGroq('uno\ndos'), {
+      model: 'openai/gpt-oss-120b', reasoning_effort: 'low', include_reasoning: false,
+      messages: [{ role: 'user', content: `${IA.PROMPT_FACTURA}\n\nTexto de la factura:\nuno\ndos` }],
+      max_completion_tokens: 3000,
+    });
+    // EL PRESUPUESTO DE TOKENS (el plan base de Groq deja 8.000 por minuto, entrada + salida): en el peor caso (2 letras por token, una factura toda de numeros) el pedido de entrada
+    // mide (PROMPT + TOPE) / 2 y la salida, max_completion_tokens; la suma tiene que dejar mas de 1.000 de margen
+    const peor = Math.ceil((IA.PROMPT_FACTURA.length + IA.TOPE_TEXTO_CARACTERES) / 2) + IA.pedidoDeTextoParaGroq('x').max_completion_tokens;
+    assert.ok(peor <= 7000, `el peor caso mide ${peor} tokens: pasa el margen bajo los 8.000 por minuto de Groq`);
+    assert.ok(IA.PROMPT_FACTURA.startsWith('Analizá esta factura de proveedor.'));
+    assert.ok(!('max_tokens' in IA.pedidoDeTextoParaGroq('x')) && !('reasoning_format' in IA.pedidoDeTextoParaGroq('x')), 'gpt-oss no admite reasoning_format; el tope va en max_completion_tokens');
+  }],
+
+  // RONDA 1 DEL REVISOR (21/12/2026): un PDF no tiene que poder matar al bot ni callarse; cada motivo se le dice a Rafael con sus palabras y la factura se guarda en Drive en todos.
+  ['un PDF que no se puede leer dice POR QUE (protegido, de miles de paginas, roto; la bomba de compresion se prueba en pdf-texto.test.js, mas pesada), nunca "parece escaneado"; no va a Groq, se guarda en Drive, el motivo queda en el registro [pdf] y el proceso sigue vivo', async () => {
+    assert.strictEqual(IA.textoPdfClave, 'Este PDF está protegido con una clave y no lo puedo abrir: mandame una foto o una captura de la factura, o cargá los productos a mano.');
+    assert.strictEqual(IA.textoPdfPaginas, 'Este PDF tiene más de 20 páginas: mandame una foto de las páginas con productos, o cargá los productos a mano.');
+    assert.strictEqual(IA.textoPdfIlegible, 'No pude leer este PDF (está dañado o es raro): mandame una foto o una captura de la factura, o cargá los productos a mano.');
+    for (const [bytes, que, texto, motivo] of [
+      [pdfCifrado(), 'protegido', IA.textoPdfClave, 'PasswordException'],
+      [pdfQueMiente(3000000), 'con /Count 3.000.000', IA.textoPdfPaginas, null],
+      [PDF, 'roto', IA.textoPdfIlegible, 'Error|Exception'],
+    ]) {
+      const j = await nuevo();
+      const [v, registro] = await conRegistro(() => pedidos(() => conArchivo('docs/f.pdf', bytes, () => j.manda({ document: { file_id: 'PX', mime_type: 'application/pdf' } }))));
+      assert.strictEqual(aGroq(v).length, 0, `${que}: ni un pedido a Groq`);
+      assert.strictEqual(aDrive(v).length, 1, `${que}: la factura igual se guarda en Drive`);
+      assert.ok(j.texto().startsWith(`📄 ${texto}`), que);
+      assert.doesNotMatch(j.texto(), /escaneado/, que);
+      assert.ok(j.texto().includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), que);
+      if (motivo) assert.ok(registro.some((l) => /^\[pdf\] no pude leer el PDF: /.test(l) && new RegExp(motivo).test(l)), `${que}: el motivo queda en el registro: ${JSON.stringify(registro)}`);
+      else assert.deepStrictEqual(registro, [], `${que}: no es una falla de lectura`);
+      await j.toca('fprov_local');
+      assert.doesNotMatch(j.texto(), /Confirmar carga/, `${que}: el pedido se cerro`);
+    }
+  }],
+
+  ['Drive y la lectura van EN PARALELO: la factura empieza a subirse antes de leer el PDF (si leerlo falla, igual quedo guardada) y antes de llamar a Groq', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const j = await nuevo();
+    const v = await pedidos(() => conArchivo('docs/f.pdf', FACTURA, () => j.manda({ document: { file_id: 'PP', mime_type: 'application/pdf' } })));
+    const iDrive = v.findIndex((p) => /upload\/drive/.test(p.url)), iGroq = v.findIndex((p) => /api\.groq\.com/.test(p.url));
+    assert.ok(iDrive !== -1 && iGroq !== -1 && iDrive < iGroq, `Drive (${iDrive}) sale antes que Groq (${iGroq})`);
+    assert.match(j.texto(), /Detecté 1 producto/);
+  }],
+
+  ['una respuesta de Groq sin la lista (cortada porque se acabaron los tokens, o vacia) deja UN renglon [ocr] con el finish_reason; Rafael lee el aviso de siempre', async () => {
+    for (const [contenido, finish] of [['[{"tipo":"accesorio","marca":"Bell","modelo":"Cas', 'length'], ['', 'length'], ['No hay productos', 'stop'], ['a'.repeat(200) + 'ZZZ_DE_MAS', 'stop']]) {
+      const j = await nuevo();
+      const post = axios.post;
+      const [, registro] = await conRegistro(() => conAxios({ post: async (u, ...r) => (/groq/.test(u) ? { data: { choices: [{ message: { content: contenido }, finish_reason: finish }] } } : post(u, ...r)) },
+        () => j.manda({ photo: [{ file_id: 'F' }] })));
+      assert.ok(registro.some((l) => l.startsWith('[ocr] la respuesta de Groq no trae la lista de productos') && l.includes(`finish_reason: ${finish}`) && l.endsWith('| raw: ' + contenido.slice(0, 200))), contenido);
+      assert.strictEqual(registro.filter((l) => l.startsWith('[ocr]')).length, 1, 'un solo renglon');
+      assert.ok(j.texto().startsWith('❌ No pude detectar productos.'), contenido);
+    }
+    const k = await nuevo();
+    const [, registro] = await conRegistro(() => k.manda({ photo: [{ file_id: 'F' }] }));
+    assert.deepStrictEqual(registro, [], 'una lectura buena no deja nada en el registro');
+  }],
+
+  ['el texto de los productos que vuelve a Telegram va escapado (la foto y el PDF): un nombre con <b> o & llega como texto, el mensaje no falla ni toma formato, y lo que se guarda en COMPRAS es el valor sin escapar', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const raro = [{ tipo: 'cuadro<i>', marca: '<b>Bell', modelo: 'A & B <u>', cantidad: '2<', precio_unitario: '1&2', rodado: '29&' }];
+    for (const [ruta, bytes, doc] of [['fotos/f.jpg', JPG, { photo: [{ file_id: 'F' }] }], ['docs/f.pdf', FACTURA, { document: { file_id: 'PD', mime_type: 'application/pdf' } }]]) {
+      const j = await nuevo({ STOCK: [], COMPRAS: [] });
+      sim.telegram.ocr = JSON.stringify(raro);
+      await conArchivo(ruta, bytes, () => j.manda(doc));
+      let t = j.texto();
+      assert.ok(t.includes('<b>&lt;b&gt;Bell A &amp; B &lt;u&gt;</b> (cuadro&lt;i&gt;) R29&amp;\n   2&lt;u × $1&amp;2'), `${ruta}: la vista previa escapada: ${t}`);
+      assert.ok(!t.includes('<u>') && !t.includes('<i>'), `${ruta}: ningun formato de mas`);
+      await j.toca('fprov_local');
+      t = j.texto();
+      assert.ok(t.includes('1. &lt;b&gt;Bell A &amp; B &lt;u&gt; × 2&lt;'), `${ruta}: la confirmacion escapada: ${t}`);
+      await j.toca('fprov_ok');
+      assert.ok(JSON.stringify(sim.filas('COMPRAS')).includes('<b>Bell'), `${ruta}: a la planilla va el valor tal cual`);
+    }
+  }],
+  ['una lista de productos larga se corta en un renglon entero: el mensaje que se le manda a Telegram nunca queda con una entidad (&amp;) ni una etiqueta (<b>) a medias, pase el corte por donde pase (foto y tipeado a mano)', async () => {
+    const bien = (m) => { const t = m.replace(/<a href="[^"]*">|<\/a>/g, ''); return !/&(?!amp;|lt;|gt;)/.test(t) && !/<(?!\/?[bi]>)/.test(t) && (t.match(/<b>/g) || []).length === (t.match(/<\/b>/g) || []).length && (t.match(/<i>/g) || []).length === (t.match(/<\/i>/g) || []).length; };
+    assert.ok(bien('a &amp; <b>x</b>') && !bien('a &am') && !bien('<b') && !bien('<b>x') && !bien('a & b'), 'la regla de la prueba misma');
+    for (let extra = 0; extra < 12; extra++) {
+      const lista = Array.from({ length: 80 }, (_, i) => ({ tipo: 'accesorio', marca: 'A&B', modelo: 'Casco & Luz ' + String(i).padStart(2, '0') + 'x'.repeat(i === 0 ? extra : 0), cantidad: '1', precio_unitario: '1000', rodado: '' }));
+      const j = await nuevo({ STOCK: [], COMPRAS: [] });
+      sim.telegram.ocr = JSON.stringify(lista);
+      await conArchivo('fotos/f.jpg', JPG, () => j.manda({ photo: [{ file_id: 'F' }] }));
+      let t = j.texto();
+      assert.ok(t.length < 4000 && t.includes('...y más') && bien(t), `foto, extra ${extra}: ${t.slice(-160)}`);
+      const k = await nuevo({ STOCK: [], COMPRAS: [] });
+      await k.toca('fact_prov_texto');
+      await k.manda({ text: lista.map((p) => ['accesorio', p.marca, p.modelo, '1', '1000', ''].join(', ')).join('\n') });
+      t = k.texto();
+      assert.ok(t.length < 4100 && t.includes('...y más') && bien(t), `a mano, extra ${extra}: ${t.slice(-160)}`);
+    }
+    const poco = await nuevo({ STOCK: [], COMPRAS: [] });
+    sim.telegram.ocr = JSON.stringify([{ tipo: 'accesorio', marca: 'A&B', modelo: 'Casco', cantidad: '1', precio_unitario: '1000', rodado: '' }]);
+    await conArchivo('fotos/f.jpg', JPG, () => poco.manda({ photo: [{ file_id: 'F' }] }));
+    assert.ok(!poco.texto().includes('...y más'), 'una lista corta no se corta');
+  }],
+  ['la carga de productos tipeada a mano tambien escapa lo que vuelve a Telegram: marca, modelo y rodado con <b> o & llegan como texto (vista previa y confirmacion) y a COMPRAS va el valor tal cual', async () => {
+    const j = await nuevo({ STOCK: [], COMPRAS: [] });
+    await j.toca('fact_prov_texto');
+    await j.manda({ text: 'cuadro, <b>Bell, A & B <u>, 2, 1000, 29&' });
+    const tx = j.texto();
+    assert.ok(tx.includes('<b>&lt;b&gt;Bell A &amp; B &lt;u&gt;</b> (cuadro) R29&amp;\n   2u × $1000'), `la vista previa escapada: ${tx}`);
+    assert.ok(!tx.includes('<u>'), 'ningun formato de mas');
+    await j.toca('fprov_local');
+    assert.ok(j.texto().includes('1. &lt;b&gt;Bell A &amp; B &lt;u&gt; × 2'), 'la confirmacion escapada');
+    await j.toca('fprov_ok');
+    assert.ok(JSON.stringify(sim.filas('COMPRAS')).includes('<b>Bell'), 'a la planilla va el valor tal cual');
   }],
 ]);

@@ -29,9 +29,10 @@
   sesion: "FACT_PROV_WAIT" {}
 > JuanPablo manda {"document":{"file_id":"DOC","mime_type":"application/pdf"}}
 # DRIVE 7 bytes | factura_15-06-2026_120119.pdf | application/pdf
+  !! error: [pdf] no pude leer el PDF: InvalidPDFException - Invalid PDF structure
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
-  -> 301 [HTML] "📄 La IA lee fotos de la factura, no PDF: mandame una foto o una captura de la factura, o cargá los productos a mano.\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
+  -> 301 [HTML] "📄 No pude leer este PDF (está dañado o es raro): mandame una foto o una captura de la factura, o cargá los productos a mano.\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
 > JuanPablo toca fact_prov
@@ -64,9 +65,10 @@
   sesion: "FACT_PROV_WAIT" {}
 > JuanPablo manda {"document":{"file_id":"DOC3","mime_type":"application/pdf"}}
 # DRIVE 7 bytes | factura_15-06-2026_120137.pdf | application/pdf
+  !! error: [pdf] no pude leer el PDF: InvalidPDFException - Invalid PDF structure
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
-  -> 301 [HTML] "📄 La IA lee fotos de la factura, no PDF: mandame una foto o una captura de la factura, o cargá los productos a mano.\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
+  -> 301 [HTML] "📄 No pude leer este PDF (está dañado o es raro): mandame una foto o una captura de la factura, o cargá los productos a mano.\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
      (sin botones)
   sesion: "" {}
 # Drive caido: no hay link, el resumen no lo nombra y la sesion no lo guarda

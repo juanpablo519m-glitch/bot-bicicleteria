@@ -10,6 +10,7 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_WAIT" {}
 > JuanPablo manda {"photo":[{"file_id":"F"}]}
+  !! error: [ocr] la respuesta de Groq no trae la lista de productos (finish_reason: undefined) | raw: undefined
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
@@ -28,6 +29,7 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_WAIT" {}
 > JuanPablo manda {"photo":[{"file_id":"F"}]}
+  !! error: [ocr] la respuesta de Groq no trae la lista de productos (finish_reason: undefined) | raw: undefined
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
@@ -46,6 +48,7 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_WAIT" {}
 > JuanPablo manda {"photo":[{"file_id":"F"}]}
+  !! error: [ocr] la respuesta de Groq no trae la lista de productos (finish_reason: undefined) | raw: no hay nada
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
@@ -64,6 +67,7 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_WAIT" {}
 > JuanPablo manda {"photo":[{"file_id":"F"}]}
+  !! error: [ocr] la respuesta de Groq no trae la lista de productos (finish_reason: undefined) | raw: abre [ y nunca cierra
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
@@ -82,6 +86,7 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_WAIT" {}
 > JuanPablo manda {"photo":[{"file_id":"F"}]}
+  !! error: [ocr] la respuesta de Groq no trae la lista de productos (finish_reason: undefined) | raw: cierra ] sin abrir
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}

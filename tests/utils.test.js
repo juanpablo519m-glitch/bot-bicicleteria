@@ -1,7 +1,7 @@
 'use strict';
 // Pruebas de lib/utils.js (puras, sin red). Correr desde bot-node:  node tests/utils.test.js
 const assert = require('assert');
-const { now, mismaHora, tipoNormal, isEmpty, estaActivo, norm, levenshtein, fuzzy, normalizarCampos, nombreYRodado, nombreProducto } = require('../lib/utils');
+const { listaDeProductos, esc, now, mismaHora, tipoNormal, isEmpty, estaActivo, norm, levenshtein, fuzzy, normalizarCampos, nombreYRodado, nombreProducto } = require('../lib/utils');
 
 let ok = 0;
 const t = (n, fn) => { fn(); ok++; console.log('  ok  ' + n); };
@@ -123,6 +123,24 @@ t('nombreYRodado / nombreProducto: el rodado sale UNA sola vez ("Loki R27.5" con
   assert.strictEqual(nombreProducto({ marca: 'Bell', modelo: 'Casco' }), 'Bell Casco');
   assert.strictEqual(nombreProducto({ modelo: 'Quinto' }), 'Quinto');
   assert.strictEqual(nombreProducto({}), '');
+});
+
+t('esc (la unica funcion de escape del bot, para el HTML de Telegram): & < > escapados, el & primero (sin escapar dos veces), todo lo demas igual, y lo que no es texto pasa por String', () => {
+  assert.strictEqual(esc('<b>Casco</b> & Cia'), '&lt;b&gt;Casco&lt;/b&gt; &amp; Cia');
+  assert.strictEqual(esc('a&lt;b'), 'a&amp;lt;b');
+  assert.strictEqual(esc('Cámara 26" ñ \'x\''), 'Cámara 26" ñ \'x\'');
+  assert.deepStrictEqual([esc(15000), esc(undefined), esc(null)], ['15000', 'undefined', 'null']);
+});
+
+t('listaDeProductos: un renglon entero por producto (escapado, con el rodado solo si hay); si no entran todos se cortan ENTRE renglones y se avisa "...y mas", justo en el borde incluido', () => {
+  const p = (modelo, rodado) => ({ marca: 'A&B', modelo, tipo: 'cuadro', cantidad: 2, precio_unitario: '10', rodado });
+  const uno = '1. <b>A&amp;B x</b> (cuadro) R29\n   2u × $10\n\n';
+  const dos = '2. <b>A&amp;B y</b> (cuadro)\n   2u × $10\n\n';
+  assert.strictEqual(listaDeProductos('E\n', [p('x', '29'), p('y', '')], 1000), 'E\n' + uno + dos);
+  assert.strictEqual(listaDeProductos('E\n', [], 5), 'E\n');
+  assert.strictEqual(listaDeProductos('E\n', [p('x', '29'), p('y', '')], 2 + uno.length + dos.length), 'E\n' + uno + dos, 'justo en el borde entra');
+  assert.strictEqual(listaDeProductos('E\n', [p('x', '29'), p('y', '')], 1 + uno.length + dos.length), 'E\n' + uno + '\n<i>...y más</i>\n\n', 'una letra menos: el segundo renglon entero queda afuera, no a medias');
+  assert.strictEqual(listaDeProductos('E\n', [p('x', '29')], 3), 'E\n\n<i>...y más</i>\n\n');
 });
 
 console.log(`\n${ok} tests OK`);
