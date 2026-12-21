@@ -16,6 +16,7 @@ const TOKEN = process.env.BOT_TOKEN;   // 'TOKEN-DE-PRUEBA' (tests/simulador.js)
 const ARCHIVO = Buffer.from('archivo').toString('base64');   // lo que el simulador devuelve al bajar de Telegram
 const PRODUCTOS = [{ tipo: 'accesorio', marca: 'Bell', modelo: 'Casco', cantidad: 1, precio_unitario: '15000', rodado: '' }];
 const DRIVE = 'https://drive.example.invalid/archivo';
+const SIN_TIPO = 'application/octet-stream';
 
 /** Corre fn anotando CADA pedido que el bot hace con axios (direccion, cuerpo y opciones enteros, cabeceras incluidas). */
 async function pedidos(fn) {
@@ -72,7 +73,7 @@ sim.correr([
     const j = await nuevo();
     const g = aGroq(await pedidos(() => j.manda({ photo: [{ file_id: 'F' }] })));
     assert.deepStrictEqual(g[0].body, {
-      model: 'qwen/qwen3.8-27b', reasoning_effort: 'none', reasoning_format: 'hidden', max_tokens: 1000,
+      model: 'qwen/qwen3.8-27b', reasoning_effort: 'none', reasoning_format: 'hidden', max_tokens: 4000,
       messages: [{ role: 'user', content: [{ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${ARCHIVO}` } }, { type: 'text', text: IA.PROMPT_FACTURA }] }],
     });
     assert.match(IA.PROMPT_FACTURA, /^Analizá esta factura de proveedor\. Extraé TODOS los productos/);
@@ -97,8 +98,8 @@ sim.correr([
       await j.toca('fprov_local');
       assert.doesNotMatch(j.texto(), /Confirmar carga/);   // el pedido se cerro
     }
-    // otros errores (400 de otra cosa, sin respuesta, 429...) siguen diciendo el motivo
-    for (const [status, code] of [[400, 'invalid_request'], [429, undefined], [undefined, undefined]]) {
+    // otros errores (400 de otra cosa, sin respuesta...) siguen diciendo el motivo (el 429 tiene su aviso: esperar un minuto)
+    for (const [status, code] of [[400, 'invalid_request'], [undefined, undefined]]) {
       const j = await nuevo();
       const falla = async (u, ...r) => { if (/groq/.test(u)) { const e = new Error('Groq caido'); if (status) e.response = { status, data: { error: { code } } }; throw e; } return post(u, ...r); };
       await conAxios({ post: falla }, () => j.manda({ photo: [{ file_id: 'F' }] }));
@@ -259,7 +260,9 @@ sim.correr([
     assert.doesNotMatch(d.texto(), /Factura guardada en Drive/);
     const k = await nuevo();
     await conAxios({ post: cae(429) }, () => k.manda({ photo: [{ file_id: 'F' }] }));
-    assert.match(k.texto(), /Error IA: Request failed with status code 429/);
+    assert.ok(k.texto().startsWith(`📄 ${IA.textoEspera}`), 'una foto con 429 (el tope por minuto): esperar un minuto y mandarla de nuevo, no "Error IA"');
+    assert.doesNotMatch(k.texto(), /Error IA|status code 429/);
+    assert.match(k.texto(), /La factura NO quedó guardada en Drive|Factura guardada en Drive/, 'el aviso lleva lo de Drive');
     assert.strictEqual(IA.esDemasiado({ response: { status: 413 } }), true);
     assert.strictEqual(IA.esDemasiado({ response: { status: 400 } }), false);
     assert.strictEqual(IA.esDemasiado(null), false);
@@ -463,11 +466,11 @@ sim.correr([
     assert.ok(j.texto().includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`));
   }],
 
-  ['un PDF digital cuando Groq falla: 413 o 429 (la factura es muy larga para leerla de una vez: se pide una foto por pagina, no "una foto mas liviana"), modelo dado de baja (404) u otro error dicen lo mismo que con una foto, el link de Drive no se pierde y el motivo real queda en el registro', async () => {
+  ['un PDF digital cuando Groq falla: 413 (la factura es muy larga para leerla de una vez: se pide una foto por pagina, no "una foto mas liviana") o 429 (esperar un minuto), modelo dado de baja (404) u otro error dicen lo mismo que con una foto, el link de Drive no se pierde y el motivo real queda en el registro', async () => {
     const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
     const post = axios.post;
     const cae = (status, mensaje) => async (u, ...r) => { if (/groq/.test(u)) { const e = new Error(mensaje); if (status) e.response = { status, data: { error: { code: 'x' } } }; throw e; } return post(u, ...r); };
-    for (const [status, texto] of [[413, IA.textoDemasiadoLarga], [429, IA.textoDemasiadoLarga], [404, 'La lectura de facturas con IA no está disponible por ahora'], [undefined, '❌ Error IA: Limite']]) {
+    for (const [status, texto] of [[413, IA.textoDemasiadoLarga], [429, IA.textoEspera], [404, 'La lectura de facturas con IA no está disponible por ahora'], [undefined, '❌ Error IA: Limite']]) {
       const j = await nuevo();
       const registro = [], error = console.error;
       console.error = (...a) => registro.push(a.join(' '));
@@ -486,9 +489,10 @@ sim.correr([
     assert.strictEqual(IA.textoDemasiado, 'La factura es demasiado pesada para la IA: mandame una foto más liviana (o una captura), o cargá los productos a mano.');
     const con = (status) => ({ response: { status } });
     assert.strictEqual(IA.avisoDeGroq(con(413), true), IA.textoDemasiadoLarga);
-    assert.strictEqual(IA.avisoDeGroq(con(429), true), IA.textoDemasiadoLarga);
+    assert.strictEqual(IA.textoEspera, 'La IA está con muchos pedidos a la vez: esperá un minuto y mandala de nuevo, o cargá los productos a mano.');
+    assert.strictEqual(IA.avisoDeGroq(con(429), true), IA.textoEspera, 'el 429 es el tope por minuto: la misma version para el texto de un PDF');
     assert.strictEqual(IA.avisoDeGroq(con(413), false), IA.textoDemasiado);
-    assert.strictEqual(IA.avisoDeGroq(con(429), false), null, 'el 429 de una foto es un error comun');
+    assert.strictEqual(IA.avisoDeGroq(con(429), false), IA.textoEspera, 'y para una foto');
     for (const porTexto of [true, false]) {
       for (const err of [undefined, null, new Error('sin response'), { response: undefined }, con(500)]) assert.strictEqual(IA.avisoDeGroq(err, porTexto), null, `${String(err)} / ${porTexto}`);
     }
@@ -565,8 +569,8 @@ sim.correr([
     assert.match(j.texto(), /Detecté 1 producto/);
   }],
 
-  ['una respuesta de Groq sin la lista (cortada porque se acabaron los tokens, o vacia) deja UN renglon [ocr] con el finish_reason; Rafael lee el aviso de siempre', async () => {
-    for (const [contenido, finish] of [['[{"tipo":"accesorio","marca":"Bell","modelo":"Cas', 'length'], ['', 'length'], ['No hay productos', 'stop'], ['a'.repeat(200) + 'ZZZ_DE_MAS', 'stop']]) {
+  ['una respuesta de Groq sin la lista (vacia, o sin corchetes) deja UN renglon [ocr] con el finish_reason; Rafael lee el aviso de siempre', async () => {
+    for (const [contenido, finish] of [['', 'stop'], ['No hay productos', 'stop'], ['a'.repeat(200) + 'ZZZ_DE_MAS', 'stop']]) {
       const j = await nuevo();
       const post = axios.post;
       const [, registro] = await conRegistro(() => conAxios({ post: async (u, ...r) => (/groq/.test(u) ? { data: { choices: [{ message: { content: contenido }, finish_reason: finish }] } } : post(u, ...r)) },
@@ -578,6 +582,106 @@ sim.correr([
     const k = await nuevo();
     const [, registro] = await conRegistro(() => k.manda({ photo: [{ file_id: 'F' }] }));
     assert.deepStrictEqual(registro, [], 'una lectura buena no deja nada en el registro');
+  }],
+
+  // EL TOPE DE SALIDA DE LA FOTO (o447, 21/12/2026): con 1000 tokens una factura de unos 25 productos se cortaba y Rafael leia "foto mas nitida". Groq (console.groq.com/docs/models,
+  // 21/12/2026): qwen/qwen3.8-27b da hasta 16.384 de salida; la cuenta gratis, 8.000 tokens POR MINUTO (entrada y salida juntas, console.groq.com/docs/rate-limits) y cada imagen cuenta 2.048
+  // de entrada (console.groq.com/docs/vision). 4.000 de salida son ~100 productos (~40 tokens cada uno) y la suma queda bajo los 8.000.
+  ['el tope de salida de la foto alcanza para una factura larga y, sumado a la entrada, no pasa los 8.000 tokens por minuto de la cuenta', () => {
+    assert.strictEqual(IA.MAX_SALIDA_VISION, 4000);
+    assert.strictEqual(IA.IMAGEN_TOKENS, 2048);
+    assert.strictEqual(IA.pedidoParaGroq(Buffer.from('ab'), 'image/png').max_tokens, IA.MAX_SALIDA_VISION);
+    assert.ok(IA.MAX_SALIDA_VISION <= 16384, 'no pasa lo que el modelo permite de salida');
+    const entrada = IA.IMAGEN_TOKENS + Math.ceil(IA.PROMPT_FACTURA.length / 2);   // (peor caso: 2 letras por token)
+    assert.ok(entrada + IA.MAX_SALIDA_VISION <= 7000, `entrada ${entrada} + salida ${IA.MAX_SALIDA_VISION} tiene que dejar margen bajo los 8.000`);
+    assert.ok(IA.MAX_SALIDA_VISION / 40 >= 100, 'unos 100 productos a ~40 tokens cada uno');
+  }],
+
+  ['una respuesta cortada por largo (finish_reason length), de la foto o del texto de un PDF: Rafael lee que la factura es muy larga y que mande una foto por pagina (nunca "foto mas nitida"), nunca una lista a medias; la factura queda en Drive y el pedido se cierra', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const parcial = '[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"1","precio_unitario":"100","rodado":""}]';   // (hasta una lista que cierra bien, si se corto, no se confia)
+    const post = axios.post;   // (el de verdad, antes de que conAxios lo cambie)
+    const cortada = (contenido) => (u, ...r) => (/groq/.test(u) ? { data: { choices: [{ message: { content: contenido }, finish_reason: 'length' }] } } : post(u, ...r));
+    for (const [ruta, bytes, doc] of [['fotos/f.jpg', JPG, { photo: [{ file_id: 'F' }] }], ['docs/f.pdf', FACTURA, { document: { file_id: 'PD', mime_type: 'application/pdf' } }]]) {
+      for (const contenido of ['[{"tipo":"accesorio","marca":"Bell","modelo":"Cas', '', parcial]) {
+        const j = await nuevo({ STOCK: [], COMPRAS: [] });
+        const [, registro] = await conRegistro(() => conAxios({ post: async (u, ...r) => cortada(contenido)(u, ...r) }, () => conArchivo(ruta, bytes, () => j.manda(doc))));
+        const t = j.texto(), que = `${ruta} / ${contenido.slice(0, 20)}`;
+        assert.ok(t.startsWith(`📄 ${IA.textoDemasiadoLarga}`), `${que}: ${t}`);
+        assert.match(t, /mandame una foto por página/, que);
+        assert.doesNotMatch(t, /nítida|Detecté|Confirmar/, que);
+        assert.ok(t.includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), `${que}: la factura quedo en Drive`);
+        assert.deepStrictEqual(registro.filter((l) => l.startsWith('[ocr]')), ['[ocr] la respuesta de Groq se cortó por largo (finish_reason: length) | raw: ' + contenido.slice(0, 200)], que);
+        assert.strictEqual(sesionDe(j.jp).estado, '', `${que}: el pedido se cerro`);
+        await j.toca('fprov_local');
+        assert.doesNotMatch(j.texto(), /Confirmar carga/, que);
+        assert.deepStrictEqual(sim.filas('COMPRAS'), [], que);
+      }
+    }
+    const k = await nuevo();
+    const [, reg] = await conRegistro(() => conAxios({ post: async (u, ...r) => cortada('x'.repeat(300))(u, ...r) }, () => k.manda({ photo: [{ file_id: 'F' }] })));
+    assert.ok(reg.some((l) => l.endsWith('| raw: ' + 'x'.repeat(200))), 'el registro muestra hasta 200 letras');
+    assert.ok(!reg.some((l) => l.includes('x'.repeat(201))), 'y no mas');
+    // si Drive tambien cayo, el aviso dice la verdad: la factura NO quedo guardada
+    const d = await nuevo();
+    await conAxios({ post: async (u, ...r) => (/upload\/drive/.test(u) ? Promise.reject(new Error('Drive caido')) : cortada(parcial)(u, ...r)) }, () => d.manda({ photo: [{ file_id: 'F' }] }));
+    assert.ok(d.texto().startsWith(`📄 ${IA.textoDemasiadoLarga}`));
+    assert.doesNotMatch(d.texto(), /Factura guardada en Drive/);
+    assert.match(d.texto(), /La factura NO quedó guardada en Drive: guardala vos o mandala de nuevo cuando se arregle\./);
+  }],
+
+  // LA EXTENSION DEL NOMBRE EN DRIVE (o447): un file_path sin punto ("documents/file_12") dejaba la ruta entera como extension (factura_...documents/file_12).
+  ['extensionDeArchivo: la de la ruta si es una de verdad; si no, la del tipo que se sabe; si no, ninguna (nunca una rota)', () => {
+    const e = IA.extensionDeArchivo;
+    assert.strictEqual(e('photos/file_1.jpg', 'image/jpeg'), 'jpg');
+    assert.strictEqual(e('documents/file_2.PDF', 'application/pdf'), 'pdf', 'en minusculas');
+    assert.strictEqual(e('documents/file_3.xlsx', SIN_TIPO), 'xlsx', 'la de la ruta, aunque el tipo no se sepa');
+    assert.strictEqual(e('documents/file_3.XLSX', SIN_TIPO), 'xlsx', 'la de la ruta, en minusculas');
+    assert.strictEqual(e('documents/file_4.png', 'application/pdf'), 'pdf', 'el tipo que se sabe (lo dicen los bytes) manda sobre la ruta');
+    assert.strictEqual(e('photos/file_4.jpg', 'image/png'), 'png');
+    assert.strictEqual(e('photos/file_4.jpeg', 'image/jpeg'), 'jpg', 'una sola forma');
+    assert.strictEqual(e('documents/file_4.xlsx', 'application/zip'), 'xlsx', 'un tipo que no es de los de la casa: la ruta');
+    assert.strictEqual(e('documents/file_12', 'application/pdf'), 'pdf', 'sin punto: la del tipo');
+    assert.strictEqual(e('photos/file_5', 'image/jpeg'), 'jpg');
+    assert.strictEqual(e('photos/file_6', 'image/png'), 'png');
+    assert.strictEqual(e('photos/file_7', 'image/gif'), 'gif');
+    assert.strictEqual(e('photos/file_8', 'image/webp'), 'webp');
+    assert.strictEqual(e('docs.v2/file_9', 'application/pdf'), 'pdf', 'un punto en la carpeta no es extension');
+    assert.strictEqual(e('docs.v2/file_9', SIN_TIPO), '', 'ni tipo ni extension: ninguna');
+    assert.strictEqual(e('documents/file_10.', 'application/pdf'), 'pdf', 'punto al final: sin extension');
+    assert.strictEqual(e('documents/file_11.tarlargo', SIN_TIPO), '', 'mas de cinco letras no es una extension');
+    assert.strictEqual(e('documents/file_11.abcde', SIN_TIPO), 'abcde', 'cinco letras si');
+    assert.strictEqual(e('documents/file_13.a', SIN_TIPO), 'a', 'una letra si');
+    assert.strictEqual(e('documents/file_11.a b', SIN_TIPO), '', 'con espacio no');
+    assert.strictEqual(e('documents/file_11.tar.gz', SIN_TIPO), 'gz', 'la ultima');
+    assert.strictEqual(e(undefined, 'image/jpeg'), 'jpg');
+    assert.strictEqual(e(undefined, undefined), '');
+  }],
+
+  ['el nombre del archivo en Drive nunca lleva una extension rota: sin punto en el file_path toma la del tipo que se sabe (foto: jpg; documento: el que dicen los bytes o Telegram) o ninguna', async () => {
+    const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
+    const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+    const nombre = async (ruta, bytes, doc) => {
+      const j = await nuevo();
+      const v = await pedidos(() => conArchivo(ruta, bytes, () => j.manda(doc)));
+      const m = /"name":"(factura_[^"]*)"/.exec(aDrive(v)[0].todo);
+      assert.ok(m, 'subio a Drive: ' + ruta);
+      return m[1];
+    };
+    for (const [ruta, bytes, doc, ext] of [
+      ['photos/file_5', JPG, { photo: [{ file_id: 'F' }] }, '.jpg'],
+      ['photos/file_5.jpg', JPG, { photo: [{ file_id: 'F' }] }, '.jpg'],
+      ['documents/file_12', FACTURA, { document: { file_id: 'D', mime_type: 'application/pdf' } }, '.pdf'],
+      ['documents/file_12.pdf', FACTURA, { document: { file_id: 'D', mime_type: 'application/pdf' } }, '.pdf'],
+      ['documents/file_16.png', FACTURA, { document: { file_id: 'D', mime_type: 'image/png' } }, '.pdf'],   // (los bytes dicen PDF: no se sube como .png)
+      ['documents/file_13', PNG, { document: { file_id: 'D', mime_type: 'application/octet-stream' } }, '.png'],
+      ['docs.v2/file_14', Buffer.from('zz'), { document: { file_id: 'D', mime_type: 'application/octet-stream' } }, ''],
+      ['documents/file_15.una-extension-muy-rara', Buffer.from('zz'), { document: { file_id: 'D' } }, ''],
+    ]) {
+      const n = await nombre(ruta, bytes, doc);
+      assert.match(n, /^factura_\d{2}-\d{2}-\d{4}_\d{6}(\.[a-z0-9]+)?$/, ruta + ': ' + n);
+      assert.ok(n.endsWith(ext) && (ext || !n.includes('.')), `${ruta}: termina en "${ext}": ${n}`);
+    }
   }],
 
   ['el texto de los productos que vuelve a Telegram va escapado (la foto y el PDF): un nombre con <b> o & llega como texto, el mensaje no falla ni toma formato, y lo que se guarda en COMPRAS es el valor sin escapar', async () => {

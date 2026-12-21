@@ -13,7 +13,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"grande"}
-  .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":4000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
   -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
      [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
@@ -49,7 +49,7 @@
 # DRIVE 7 bytes | factura_15-06-2026_120128.png | image/png
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
-  .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/png;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":4000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/png;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
   -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
      [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/f"}
@@ -87,7 +87,7 @@
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
   .. getFile {"file_id":"F"}
-  .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":1000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
+  .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":4000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
   -> 301 [HTML] "📦 <b>Detecté 1 producto(s):</b>\n\n1. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n¿Dónde ingresan estos productos?"
      [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":null}
