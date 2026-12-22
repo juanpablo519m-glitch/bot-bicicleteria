@@ -8,7 +8,7 @@
 //  - el rodado sale UNA sola vez en el nombre si el modelo ya lo dice ("Loki R27.5", "R 29") y la columna rodado tambien;
 //  - la carga manual de productos (factura de proveedor) entiende la coma decimal del precio sin confundirla con el rodado.
 // REGLA DE LA CASA: el stock solo cambia cuando un admin APRUEBA. Correr desde bot-node:  node tests/correr.js handlers-importes
-const { sim, assert, persona, bici, acc, datosDe, como, sesionDe, todo, botonMonto } = require('./ayudas');
+const { sim, assert, persona, bici, acc, datosDe, como, sesionDe, todo, botonMonto, elDe } = require('./ayudas');
 
 const ADM = () => persona('administrador');
 const sinStockCambiado = (serie, n) => assert.strictEqual(Number(sim.filas('STOCK').find((f) => f.numero_serie === serie).stock_actual), n, 'el stock no se toco');
@@ -38,20 +38,20 @@ sim.correr([
     const adm = ADM(), a = como(adm);
     await alta(adm);
     await a.toca('vender_A01');
-    await a.dice('Ana Perez, Calle 1, 12345678, B, 99, 5, Efectivo');
+    await a.dice('Ana Perez, Calle 1, 12345678, B, 1099, 5, Efectivo');
     await a.toca(botonMonto(a, 'junto'));
     let d = datosDe(adm);
     assert.strictEqual(sesionDe(adm).estado, 'VENTA_CONF', a.texto());
-    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail, d.nombre, d.numero_serie], ['99.5', 'Efectivo', '', 'Ana Perez', 'A01']);
+    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail, d.nombre, d.numero_serie], ['1099.5', 'Efectivo', '', 'Ana Perez', 'A01']);
     assert.ok(!('montoDuda' in d), 'la duda no queda en la venta');
-    assert.match(a.texto(), /💵 \$99,5 — Efectivo/);
+    assert.match(a.texto(), /💵 \$1099,5 — Efectivo/);
     await a.toca('vender_A01');
-    await a.dice('Ana Perez, Calle 1, 12345678, B, 99, 5, Efectivo');
+    await a.dice('Ana Perez, Calle 1, 12345678, B, 1099, 5, Efectivo');
     await a.toca(botonMonto(a, 'suelto'));
     d = datosDe(adm);
     assert.strictEqual(sesionDe(adm).estado, 'VENTA_CONF', a.texto());
-    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail], ['99', '5, Efectivo', '']);   // lo que no es un mail ni un telefono, a la forma de pago (como la venta rapida)
-    assert.match(a.texto(), /💵 \$99 — 5, Efectivo/);
+    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail], ['1099', '5, Efectivo', '']);   // lo que no es un mail ni un telefono, a la forma de pago (como la venta rapida)
+    assert.match(a.texto(), /💵 \$1099 — 5, Efectivo/);
     assert.doesNotMatch(a.texto(), /📧/);
     assert.ok(!('montoDuda' in d));
     sinStockCambiado('A01', 5);
@@ -62,7 +62,7 @@ sim.correr([
     await alta(adm);
     for (const [linea, forma, mail, tel] of [
       ['Ana Perez, Calle 1, 12345678, B, 280000, Visa, ana@example.invalid, 1155550000', 'Visa', 'ana@example.invalid', '1155550000'],
-      ['Ana Perez, Calle 1, 12345678, B, 280000, Visa, 1155550000', 'Visa', '1155550000', ''],
+      ['Ana Perez, Calle 1, 12345678, B, 280000, Visa, 1155550000', 'Visa', '', '1155550000'],
       ['Ana Perez, Calle 1, 12345678, B, 280000, Visa, 3 cuotas, 1155550000', 'Visa, 3 cuotas', '', '1155550000'],
       ['Ana Perez, Calle 1, 12345678, B, 280000, Visa, sin interes', 'Visa, sin interes', '', ''],
     ]) {
@@ -74,15 +74,26 @@ sim.correr([
     }
   }],
 
+  ['VENTA CON FACTURA: dos importes de siete cifras: se pregunta cual es el precio, el segundo no se guarda callado como telefono', async () => {
+    const adm = ADM(), a = como(adm);
+    await alta(adm);
+    for (const linea of ['3000000, 2800000, Efectivo', '3000000, Efectivo, 2800000']) {
+      await a.toca('vender_A01');
+      await a.dice(`Ana Perez, Calle 1, 12345678, B, ${linea}`);
+      assert.match(a.texto(), /¿Cuál es el precio\?/, linea);
+      assert.notStrictEqual(sesionDe(adm).estado, 'VENTA_CONF', linea);
+    }
+  }],
+
   ['VENTA CON FACTURA: si en vez de elegir escribe los datos de nuevo, se toman esos (la pregunta vieja no estorba ni queda guardada)', async () => {
     const adm = ADM(), a = como(adm);
     await alta(adm);
     await a.toca('vender_A01');
-    await a.dice('Ana Perez, Calle 1, 12345678, B, 99, 5, Efectivo');
-    await a.dice('Ana Perez, Calle 1, 12345678, B, 99, Efectivo');
+    await a.dice('Ana Perez, Calle 1, 12345678, B, 1099, 5, Efectivo');
+    await a.dice('Ana Perez, Calle 1, 12345678, B, 1099, Efectivo');
     const d = datosDe(adm);
     assert.strictEqual(sesionDe(adm).estado, 'VENTA_CONF');
-    assert.deepStrictEqual([d.precio, d.forma_pago], ['99', 'Efectivo']);
+    assert.deepStrictEqual([d.precio, d.forma_pago], ['1099', 'Efectivo']);
     assert.ok(!('montoDuda' in d));
   }],
 
@@ -100,7 +111,7 @@ sim.correr([
     assert.strictEqual(a.texto(), YA_NO_ESTA);
     assert.strictEqual(sesionDe(adm).estado, 'VENTA_DATA');
     // 3) con una pregunta abierta, el boton de OTRA pregunta (otro identificador)
-    await a.dice('Ana Perez, Calle 1, 12345678, B, 99, 5, Efectivo');
+    await a.dice('Ana Perez, Calle 1, 12345678, B, 1099, 5, Efectivo');
     const id = datosDe(adm).montoDuda.id;
     const viejo = botonMonto(a, 'junto');   // (el boton de ESTA pregunta, antes de que un aviso lo tape)
     await a.toca(`monto_junto_${id}x`);
@@ -115,7 +126,7 @@ sim.correr([
     await a.toca(viejo);
     assert.strictEqual(a.texto(), YA_NO_ESTA);
     assert.strictEqual(sesionDe(adm).estado, 'VENTA_CONF');
-    assert.strictEqual(datosDe(adm).precio, '99.5');
+    assert.strictEqual(datosDe(adm).precio, '1099.5');
     assert.deepStrictEqual(sim.filas('FACTURAS').concat(sim.filas('VENTAS_ACCESORIOS')), []);
     // 5) en otro flujo con estado propio (datos de factura), tampoco hace nada raro
     await a.toca('factura');
@@ -159,7 +170,9 @@ sim.correr([
     assert.match(a.texto(), /No estoy seguro del monto/);
     assert.match(a.texto(), /\$280000,12 — el 12 son los centavos/);
     assert.strictEqual(sesionDe(adm).estado, 'VENTA_DATA');
-    await a.toca(botonMonto(a, 'suelto'));    // 280000 con forma de pago "12": ahora si se sabe que es eso
+    await a.toca(botonMonto(a, 'suelto'));    // el 12 es otro dato: no es una forma de pago conocida, asi que pregunta con que pago
+    assert.match(a.texto(), /No conozco «12» como forma de pago/);
+    await a.toca(elDe(a, /Dejarla como la escribí/));
     assert.deepStrictEqual([sesionDe(adm).estado, datosDe(adm).precio, datosDe(adm).forma_pago], ['VENTA_CONF', '280000', '12']);
     await a.toca('vender_A01');
     await a.dice('Ana Perez, Calle 1, 12345678, B, 280000, 12');
@@ -171,6 +184,7 @@ sim.correr([
     assert.match(a.texto(), /No estoy seguro del monto/);
     assert.match(a.texto(), /\$5000,12 — el 12 son los centavos/);
     await a.toca(botonMonto(a, 'suelto'));
+    await a.toca(elDe(a, /Dejarla como la escribí/));
     assert.deepStrictEqual([sesionDe(adm).estado, datosDe(adm).precio, datosDe(adm).forma_pago], ['VR_CONF', '5000', '12']);
     assert.deepStrictEqual(sim.filas('FACTURAS').concat(sim.filas('VENTAS_ACCESORIOS')), []);
   }],
@@ -183,9 +197,9 @@ sim.correr([
     assert.strictEqual(sesionDe(adm).estado, 'FACT_CONF', a.texto());
     assert.strictEqual(datosDe(adm).precio, '280000.12');
     await a.toca('vender_A01');
-    await a.dice('Ana Perez, Calle 1, 12345678, B, 280000, 12, ana@example.invalid');
+    await a.dice('Ana Perez, Calle 1, 12345678, B, 280000, 12 cuotas, ana@example.invalid');
     assert.strictEqual(sesionDe(adm).estado, 'VENTA_CONF', a.texto());
-    assert.deepStrictEqual([datosDe(adm).precio, datosDe(adm).forma_pago, datosDe(adm).mail], ['280000', '12', 'ana@example.invalid']);
+    assert.deepStrictEqual([datosDe(adm).precio, datosDe(adm).forma_pago, datosDe(adm).mail], ['280000', '12 cuotas', 'ana@example.invalid']);
     await a.toca('vender_A01');
     await a.dice('Ana Perez, Calle 1, 12345678, B, 99.5, Efectivo');
     assert.deepStrictEqual([sesionDe(adm).estado, datosDe(adm).precio, datosDe(adm).forma_pago], ['VENTA_CONF', '99.5', 'Efectivo']);

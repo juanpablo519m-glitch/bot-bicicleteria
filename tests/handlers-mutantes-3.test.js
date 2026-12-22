@@ -128,9 +128,9 @@ dorados('handlers-mutantes-3', [
     await e.dice('Cata, Calle 3, 30111222, A, 0, Efectivo');
     await e.toca('venta_ok_C01');
     await e.toca('vender_B04');
-    await e.dice('Dani, Calle 3, 30111222, A, 5, Efectivo, dani@example.invalid, +54 9 11 5555-0000');
+    await e.dice('Dani, Calle 3, 30111222, A, 15000, Efectivo, dani@example.invalid, +54 9 11 5555-0000');
     await e.toca('venta_edit');
-    await e.dice('Dani, Calle 3, 30111222, A, 5, Efectivo, dani@example.invalid, +54 9 11 5555-0000');
+    await e.dice('Dani, Calle 3, 30111222, A, 15000, Efectivo, dani@example.invalid, +54 9 11 5555-0000');
     await e.toca('venta_ok_B04');
     g.hojas('STOCK', 'FACTURAS', 'VENTAS_BICICLETAS', 'VENTAS_ACCESORIOS');
   }],
@@ -148,7 +148,7 @@ dorados('handlers-mutantes-3', [
     await e.dice(CLIENTE);
     enLaPlanilla('B02');
     await e.toca('venta_ok_B02');
-    // una sesion sin serie: el boton la trae; con un numero con mayusculas distintas igual la encuentra
+    // una sesion sin serie (el bot nunca la deja asi): la serie del boton no alcanza, no se vende nada
     await g.planilla({ USUARIOS: [jp(), emp()], STOCK: STOCK(), FACTURAS: [], VENTAS_BICICLETAS: [], SESIONES: [sesion(emp(), 'VENTA_CONF', { descripcion: 'Bici', nombre: 'Ana', domicilio: 'Calle', dni_cuit: '1', tipo: 'B', precio: '1000', forma_pago: 'Efectivo' })] });
     await g.como(emp(), 'Empleado').toca('venta_ok_b04');
     g.hojas('STOCK', 'FACTURAS');
@@ -194,6 +194,7 @@ dorados('handlers-mutantes-3', [
     await j.dice('302, Otro, operador');
     await j.toca('adm_user');
     await j.dice('9001, Rafa, aprobador');
+    await j.toca('useralta_ok');
     await j.toca('adm_user');
     await j.dice('9002, Nora, operador, de mas');
     g.hojas('USUARIOS');
@@ -225,7 +226,7 @@ dorados('handlers-mutantes-3', [
     g.hojas('COMPRAS');
   }],
 
-  ['CARGA POR FACTURA que falla: sin archivo, la IA caida o sin nada, nada legible, JSON roto o una lista enorme; el pedido se cierra y no se toca nada', async (g) => {
+  ['CARGA POR FACTURA que falla: sin archivo, la IA caida o sin nada, nada legible, JSON roto o una lista enorme; la carga sigue esperando la foto y no se toca nada', async (g) => {
     await base(g);
     const j = g.como(jp(), 'JuanPablo');
     const post = axios.post;
@@ -246,12 +247,14 @@ dorados('handlers-mutantes-3', [
     g.hojas('COMPRAS');
   }],
 
-  ['CARGA MANUAL por factura: un producto por linea; el tipo que no esta en la lista es bicicleta; renglones con menos de 3 datos se ignoran; los botones fuera de turno no hacen nada', async (g) => {
+  ['CARGA MANUAL por factura: un producto por linea; el tipo que no esta en la lista es bicicleta; el que no cierra se pregunta; los botones fuera de turno no hacen nada', async (g) => {
     await base(g);
     const j = g.como(jp(), 'JuanPablo');
     await j.toca('fact_prov', 'fact_prov_texto');
     await j.dice('uno, dos\ntres');
-    await j.dice(['bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26', 'accesorio, Bell, Casco Nutcase, 3, 15000,', 'Giant, Talon, 1, 200000, 29', 'Trek, Marlin, descripcion larga, 1, 250000, 27.5', 'solo, dos', 'Venzo, Loki, , ', '', 'otro, Caja, Chica, x, , ', 'CUADRO, Raleigh, Cuadro 29, 2, 90,5, 29'].join('\n'));
+    await j.dice(['bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26', 'accesorio, Bell, Casco Nutcase, 3, 15000,', 'Giant, Talon, 1, 200000, 29', 'bicicleta, Trek, Marlin, descripcion larga, 1, 250000, 27.5', 'solo, dos', 'Venzo, Loki, , ', '', 'otro, Caja, Chica, x, , ', 'CUADRO, Raleigh, Cuadro 29, 2, 90,5, 29'].join('\n'));
+    await j.dice(['bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26', 'accesorio, Bell, Casco Nutcase, 3, 15000,', 'Giant, Talon, 1, 200000, 29', 'bicicleta, Trek, Marlin, descripcion larga, 1, 250000, 27.5', 'Venzo, Loki, , ', '', 'otro, Caja, Chica, x, , ', 'CUADRO, Raleigh, Cuadro 29, 2, 90,5, 29'].join('\n'));
+    await j.toca('fprov_igual');
     await j.toca('fprov_local');
     await j.toca('fprov_ok');
     g.hojas('COMPRAS');

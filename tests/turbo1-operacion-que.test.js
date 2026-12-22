@@ -4,7 +4,7 @@
 // repite sin preguntar). 04/12/2026, "turbo1": llevar la pieza a 95 % o mas de Stryker; cada caso mira el texto y la clave EXACTOS. Sin red; datos de mentira.
 // Correr desde bot-node:  node tests/correr.js turbo1-operacion-que
 //
-// VIVO EQUIVALENTE (1): el valor por defecto del parametro `cb = ''` (renglon 9). Si se lo cambia por otro texto, `cb.startsWith('movsum_')` sigue dando
+// VIVO EQUIVALENTE (1): el valor por defecto del parametro `cb = ''` (renglon 9). Si se lo cambia por otro texto, la expresion de "movsum_" sigue dando
 // falso para cualquier texto que no empiece con "movsum_", asi que NADA de lo que sale cambia (nadie la llama sin el boton salvo estos casos).
 const assert = require('assert');
 const { queEs } = require('../lib/operacion-que');
@@ -51,6 +51,10 @@ t('sumar a un producto que ya existe (el boton "Sumar" lleva la serie): se dice 
   assert.deepStrictEqual(queEs('MOV_NUEVO_CONF', { cantidad: 4, referencia: 'Fact 12', marca: 'Raleigh', modelo: 'RS 1' }, 'movsum_SER-7'),
     { que: 'la entrada de 4 de SER-7', clave: 'mov|ser-7|entrada|4|fact 12' });
   assert.strictEqual(queEs('MOV_NUEVO_CONF', { cantidad: 4, marca: 'Raleigh' }, 'movsum_Ab c').clave, 'mov|ab c|entrada|4|', 'la serie se pasa a minuscula; sin referencia: vacia');
+  assert.deepStrictEqual(queEs('MOV_NUEVO_CONF', { cantidad: 4, referencia: 'Fact 12' }, 'movsum_SER-7~ab12cd'),
+    { que: 'la entrada de 4 de SER-7', clave: 'mov|ser-7|entrada|4|fact 12' }, 'la marca de la carga que trae el boton no es parte de la serie');
+  assert.strictEqual(queEs('MOV_NUEVO_CONF', { cantidad: 4 }, 'movsum_A~ab12cd~ff00ff').que, 'la entrada de 4 de A~ab12cd', 'solo se saca la del final');
+  assert.strictEqual(queEs('MOV_NUEVO_CONF', { cantidad: 4 }, 'movsum_A~ab12').que, 'la entrada de 4 de A~ab12', 'una marca tiene 6 letras: esto es de la serie');
 });
 
 t('un producto nuevo (con otro boton o sin boton): se dice la marca, el modelo y la entrada; la clave lleva los siete datos', () => {
@@ -86,7 +90,9 @@ t('un traslado, de los dos caminos (el movimiento y el traslado directo): mismo 
 
 t('lo que no se compara (el rechazo, el alta de un usuario, la foto y lo desconocido): la clave va vacia y el texto lo dice igual', () => {
   assert.deepStrictEqual(queEs('WAIT_REJ', { movId: 'MOV-12' }), { que: 'el rechazo del movimiento MOV-12', clave: '' });
+  assert.deepStrictEqual(queEs('WAIT_REJ_CONF', { movId: 'MOV-12' }), { que: 'el rechazo del movimiento MOV-12', clave: '' });
   assert.deepStrictEqual(queEs('ADM_USER', {}), { que: 'el alta de un usuario', clave: '' });
+  assert.deepStrictEqual(queEs('ADM_USER_CONF', { alta: { nombre: 'Ana' } }), { que: 'el alta de Ana', clave: '' });
   assert.deepStrictEqual(queEs('FOTO_WAIT', { numero_serie: 'FT-3' }), { que: 'la foto de FT-3', clave: '' });
   assert.deepStrictEqual(queEs('ESTADO_QUE_NO_EXISTE', { numero_serie: 'FT-3' }), { que: 'la operación', clave: '' });
   assert.deepStrictEqual(queEs(undefined, {}), { que: 'la operación', clave: '' });

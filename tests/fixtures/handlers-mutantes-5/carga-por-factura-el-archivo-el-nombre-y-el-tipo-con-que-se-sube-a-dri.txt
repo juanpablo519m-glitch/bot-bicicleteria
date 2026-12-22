@@ -34,12 +34,12 @@
      (sin botones)
   -> 301 [HTML] "📄 No pude leer este PDF (está dañado o es raro): mandame una foto o una captura de la factura, o cargá los productos a mano.\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov
   .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
      [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -70,13 +70,13 @@
      (sin botones)
   -> 301 [HTML] "📄 No pude leer este PDF (está dañado o es raro): mandame una foto o una captura de la factura, o cargá los productos a mano.\n\n💾 <a href=\"https://drive.example.invalid/f\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 # Drive caido: no hay link, el resumen no lo nombra y la sesion no lo guarda
 > JuanPablo toca fact_prov
   .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
      [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."

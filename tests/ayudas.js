@@ -6,6 +6,7 @@ const sim = require('./simulador');
 const axios = require('axios');
 const { cache } = require('../lib/sheets');
 const { processUpdate } = require('../lib/handlers');
+const { partir } = require('../lib/boton-marca');
 
 // Cada prueba usa gente nueva: el bot frena a quien manda mas de 30 mensajes por minuto. (El ADMIN_ID del simulador es "1": no se usa aca.)
 let ultimoId = 100;
@@ -22,22 +23,28 @@ const stockDe = serie => Number(porSerie()[serie].stock_actual);
 const sesionDe = u => cache.sesiones.find(s => String(s.telegram_id) === String(u.telegram_id));
 const datosDe = u => JSON.parse(sesionDe(u).datos || '{}');
 
-/** Una persona que escribe y toca botones: `como(u).dice('hola')`, `.toca('stock')`, `.manda({ photo: [...] })`. Cada cosa espera a que se asiente la planilla. */
+/** Una persona que escribe y toca botones: `como(u).dice('hola')`, `.toca('stock')`, `.manda({ photo: [...] })`. Cada cosa espera a que se asiente la planilla.
+ *  toca('vr_ok') aprieta el que tiene EN PANTALLA (con la marca de su carga: tests/simulador.js boton) y botones() los nombra sin ella; tocaCrudo y crudos, tal cual. */
 function como(u) {
   const id = u.telegram_id;
   return {
     id,
     async dice(...textos) { for (const t of textos) await processUpdate(sim.texto(id, t)); await sim.esperarRed(); },
     async toca(...datas) { for (const d of datas) await processUpdate(sim.boton(id, d)); await sim.esperarRed(); },
+    async tocaCrudo(...datas) { for (const d of datas) await processUpdate(sim.botonCrudo(id, d)); await sim.esperarRed(); },
     async manda(extra) { await processUpdate(sim.mensaje(id, extra)); await sim.esperarRed(); },
     ultimo: () => sim.ultimo(id),
     texto: () => { const m = sim.ultimo(id); return m ? m.text : ''; },
-    botones: () => sim.botonesDe(sim.ultimo(id)),
+    botones: () => sim.botonesDe(sim.ultimo(id)).map(b => partir(b).cb),
+    crudos: () => sim.botonesDe(sim.ultimo(id)),
+    crudosConTexto: () => sim.ultimo(id).reply_markup.inline_keyboard.flat(),
     recibidos: () => sim.mensajesA(id),
   };
 }
 /** El boton de la pregunta del monto ("monto_junto_<id>" o "monto_suelto_<id>") que tiene en pantalla: el identificador es el de SU pregunta. */
 const botonMonto = (quien, lectura) => quien.botones().find((b) => b.startsWith('monto_' + lectura + '_'));
+/** El boton que tiene en pantalla cuyo texto dice eso (la opcion de una pregunta: "💵 Efectivo", "🚫 Ninguna"...). */
+const elDe = (quien, que) => quien.crudosConTexto().find(b => que.test(b.text)).callback_data;
 /** Los textos que recibio, todos juntos (para buscar un aviso entre varios). */
 const todo = (quien) => quien.recibidos().map(m => m.text).join('\n---\n');
 /** Cambia axios.get/post/put por un momento. */
@@ -65,4 +72,4 @@ async function revisaYDecide(quien, serie, a) {
   return pregunta;
 }
 
-module.exports = { sim, assert, axios, cache, processUpdate, persona, bici, acc, cuadro, mov, factura, sesion, porSerie, stockDe, sesionDe, datosDe, como, todo, botonMonto, conAxios, conConsola, revisaYDecide };
+module.exports = { sim, assert, axios, cache, processUpdate, persona, bici, acc, cuadro, mov, factura, sesion, porSerie, stockDe, sesionDe, datosDe, como, todo, botonMonto, elDe, conAxios, conConsola, revisaYDecide };

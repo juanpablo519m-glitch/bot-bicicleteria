@@ -1,6 +1,6 @@
 'use strict';
 // server.js de punta a punta: arranca de verdad (express en un puerto local, sin salir a internet) con la planilla y Telegram de mentira
-// (tests/simulador.js) y le pega a cada ruta: /health, /stock-report, /cm-write, /pandora-data, /reportes/vista y /webhook; mas el arranque
+// (tests/simulador.js) y le pega a cada ruta: /health, /pandora-data, /reportes/vista y /webhook (y que /stock-report y /cm-write ya no existen); mas el arranque
 // (cache, webhook, los dos intervalos) y los tres avisos FATAL de las variables que faltan. Correr desde bot-node:  node tests/server.test.js
 const assert = require('assert');
 const http = require('http');
@@ -8,11 +8,11 @@ const realRequest = http.request;          // el simulador bloquea http.request 
 const cp = require('child_process');
 const path = require('path');
 const sim = require('./simulador');
-const axios = require('axios');
+const crypto = require('crypto');
 
 const RAIZ = path.join(__dirname, '..');
-Object.assign(process.env, { CM_SECRET: 'secreto-cm-de-prueba', PANDORA_SECRET: 'secreto-pandora-de-prueba' });
-const AUTH = { authorization: 'Bearer secreto-pandora-de-prueba' };
+Object.assign(process.env, { PANDORA_SECRET: 'secreto-de-prueba' });
+const AUTH = { authorization: 'Bearer secreto-de-prueba' };
 // El secreto del webhook (18/11/2026): Telegram lo manda en este encabezado en CADA pedido; sin el exacto, el bot no atiende nada.
 const SECRETO_WEBHOOK = process.env.WEBHOOK_SECRET;                       // (lo pone tests/simulador.js)
 const ENCABEZADO = 'x-telegram-bot-api-secret-token';
@@ -112,51 +112,43 @@ sim.correr([
     assert.match(r.stdout, /SECRETO_EN_TELEGRAM true/, 'el webhook quedo registrado CON secreto: no queda abierto');
   }],
 
-  ['GET /health dice si el cache esta listo y cuanto tiene', async () => {
+  ['GET /health contesta SOLO que esta vivo ({ ok: true }): ni si el cache esta listo ni cuantos usuarios, productos o movimientos hay (lo ve cualquiera desde internet)', async () => {
     const r = await pedir('GET', '/health');
-    assert.deepStrictEqual(r.json, { ok: true, cacheReady: true, users: 1, stock: 1, movs: 0 });
-  }],
-
-  ['GET /stock-report lista lo que esta en el minimo o debajo (solo productos con serie); si el cache no estaba listo lo carga', async () => {
-    await sim.planilla({ STOCK: [bici({ numero_serie: 'B01', stock_actual: 1, stock_minimo: 2 }), bici({ numero_serie: 'B02', stock_actual: 5, stock_minimo: 1 }),
-      bici({ numero_serie: 'B03', stock_actual: '', stock_minimo: '' }), bici({ numero_serie: '', marca: 'Sin serie', stock_actual: 0, stock_minimo: 3 })] });
-    state.cacheReady = false;
-    cache.stock.splice(0);   // (el cache "no estaba listo": vacio; si la ruta no ESPERA la carga, contesta con la lista vacia y no con la de la planilla)
-    const r = await pedir('GET', '/stock-report');
     assert.strictEqual(r.status, 200);
-    assert.deepStrictEqual(r.json.lowStock.map(p => p.numero_serie), ['B01', 'B03']);
-    assert.strictEqual(r.json.total, 4);
-    assert.match(r.json.fecha, /^\d{2}-\d{2}-\d{4} \d{2}:\d{2}:\d{2}$/);
-    assert.strictEqual(state.cacheReady, true);
-    const otra = await pedir('GET', '/stock-report');                          // ya listo: no recarga
-    assert.strictEqual(otra.status, 200);
+    assert.deepStrictEqual(r.json, { ok: true });
+    assert.strictEqual(r.texto, '{"ok":true}');
   }],
 
-  ['POST /cm-write: sin el secreto (o con otro) 401; sin data o data que no es lista 400; bien armado escribe y dice cuantas celdas', async () => {
-    const datos = [{ range: 'Dia01!A1:B1', values: [['a', 'b']] }];
-    assert.strictEqual((await pedir('POST', '/cm-write', { cuerpo: { data: datos } })).status, 401);
-    assert.strictEqual((await pedir('POST', '/cm-write', { cuerpo: { secret: 'otro', data: datos } })).status, 401);
-    assert.strictEqual((await pedir('POST', '/cm-write')).status, 401, 'sin cuerpo tampoco entra');
-    assert.deepStrictEqual((await pedir('POST', '/cm-write', { cuerpo: { secret: 'secreto-cm-de-prueba' } })).json, { error: 'data must be an array' });
-    assert.strictEqual((await pedir('POST', '/cm-write', { cuerpo: { secret: 'secreto-cm-de-prueba', data: 'no' } })).status, 400);
-    const ok = await pedir('POST', '/cm-write', { cuerpo: { secret: 'secreto-cm-de-prueba', data: datos } });
-    assert.deepStrictEqual(ok.json, { ok: true, updated: 2 });
-    assert.deepStrictEqual(sim.hojas.Dia01[0].slice(0, 2), ['a', 'b']);
-  }],
-
-  ['POST /cm-write: si Google falla contesta 500 con el motivo de Google, o con el del error si no hubo respuesta', async () => {
-    const post = axios.post;
-    const datos = [{ range: 'Dia01!A1:B1', values: [['a', 'b']] }];
+  ['GET /stock-report y POST /cm-write YA NO EXISTEN (21/12/2026): 404 aunque vengan con la clave, y no cargan el cache ni salen a la planilla', async () => {
+    state.cacheReady = false;
+    sim.llamadas.length = 0;
+    process.env.CM_SECRET = 'valor-de-prueba';   // (la variable vieja, puesta: la ruta no tiene que volver por ella)
     try {
-      axios.post = async () => { throw Object.assign(new Error('Request failed'), { response: { data: { error: { message: 'cuota agotada' } } } }); };
-      let r;
-      let dicho = await conConsola(async () => { r = await pedir('POST', '/cm-write', { cuerpo: { secret: 'secreto-cm-de-prueba', data: datos } }); });
-      assert.deepStrictEqual([r.status, r.json], [500, { error: 'cuota agotada' }]);
-      assert.ok(dicho.error.some(l => /\[cm-write\] cuota agotada/.test(l)));
-      axios.post = async () => { throw new Error('sin red'); };
-      dicho = await conConsola(async () => { r = await pedir('POST', '/cm-write', { cuerpo: { secret: 'secreto-cm-de-prueba', data: datos } }); });
-      assert.deepStrictEqual([r.status, r.json], [500, { error: 'sin red' }]);
-    } finally { axios.post = post; }
+      for (const [metodo, ruta, opciones] of [['GET', '/stock-report', {}], ['GET', '/stock-report', { headers: AUTH }],
+        ['POST', '/cm-write', { cuerpo: { secret: 'valor-de-prueba', data: [{ range: 'Dia01!A1:B1', values: [['a', 'b']] }] } }]]) {
+        const r = await pedir(metodo, ruta, opciones);
+        assert.strictEqual(r.status, 404, `${metodo} ${ruta}`);
+        assert.ok(!/lowStock|updated|precio/.test(r.texto), 'no devuelve nada del stock ni de la planilla');
+      }
+    } finally { delete process.env.CM_SECRET; }
+    assert.deepStrictEqual(sim.llamadas, [], 'no salio ni un pedido: ni a la planilla ni a Telegram');
+    assert.strictEqual(state.cacheReady, false, 'ni siquiera cargo el cache');
+  }],
+
+  ['/pandora-data y /reportes/vista comparan la clave con crypto.timingSafeEqual (tiempo constante, no con !==): una del mismo largo no entra y la buena si', async () => {
+    await sim.planilla({ STOCK: [bici()], VENTAS_BICICLETAS: [], VENTAS_ACCESORIOS: [] });
+    const real = crypto.timingSafeEqual, vistos = [];
+    crypto.timingSafeEqual = (a, b) => { vistos.push([a.toString(), b.toString()]); return real(a, b); };
+    try {
+      for (const ruta of ['/pandora-data', '/reportes/vista']) {
+        vistos.length = 0;
+        const mala = await pedir('GET', ruta, { headers: { authorization: 'Bearer secreto-de-pruebb' } });
+        assert.deepStrictEqual([mala.status, vistos], [401, [['secreto-de-pruebb', 'secreto-de-prueba']]], ruta);
+        vistos.length = 0;
+        const buena = await pedir('GET', ruta, { headers: AUTH });
+        assert.deepStrictEqual([buena.status, vistos], [200, [['secreto-de-prueba', 'secreto-de-prueba']]], ruta);
+      }
+    } finally { crypto.timingSafeEqual = real; }
   }],
 
   ['GET /pandora-data: sin el secreto (o con otro, o sin secreto configurado) 401', async () => {

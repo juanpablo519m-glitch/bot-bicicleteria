@@ -8,7 +8,7 @@ const realRequest = http.request;          // el de verdad, ANTES de que el simu
 const expressReal = require('express');
 const sim = require('./simulador');
 
-Object.assign(process.env, { CM_SECRET: 'secreto-cm-de-prueba', PANDORA_SECRET: 'secreto-pandora-de-prueba' });
+Object.assign(process.env, { PANDORA_SECRET: 'secreto-pandora-de-prueba' });
 
 // express de verdad, pero escuchando en un puerto libre de la PC y avisando cuando termina el arranque (el callback de listen es async)
 let servidor, arranque;

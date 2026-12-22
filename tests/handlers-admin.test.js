@@ -38,14 +38,16 @@ sim.correr([
     await j.toca('adm_user');
     assert.match(j.texto(), /ID_telegram,nombre,rol/);
     await j.dice('9001,Rafa');
-    assert.strictEqual(j.texto(), 'Formato: ID,nombre,rol');
+    assert.strictEqual(j.texto(), '❌ Faltan datos. Formato: <code>ID,nombre,rol</code> (ej: <code>123456789,Ana,operador</code>). No agregué a nadie.');
     await j.dice('9001, Rafa, jefe');
     assert.match(j.texto(), /Rol inválido/);
     await j.dice(`${ya.telegram_id}, Otro, operador`);
     assert.strictEqual(j.texto(), `Ya existe ID ${ya.telegram_id}.`);
-    assert.strictEqual(sesionDe(jp).estado, '', 'el "ya existe" cierra el pedido');
-    await j.toca('adm_user');
+    assert.strictEqual(sesionDe(jp).estado, 'ADM_USER', 'sigue abierto: se escribe de nuevo');
     await j.dice('9001, Rafa, aprobador');
+    assert.strictEqual(j.texto(), '❓ ¿Le doy acceso al bot a <b>Rafa</b> (ID 9001) como <b>aprobador</b>?');
+    assert.strictEqual(sim.filas('USUARIOS').length, 2, 'todavia no esta');
+    await j.toca('useralta_ok');
     assert.match(j.texto(), /Usuario Rafa \(aprobador\) agregado/);
     assert.deepStrictEqual(j.botones(), ['admin']);
     const nuevo = sim.filas('USUARIOS').find(u => String(u.telegram_id) === '9001');
@@ -114,14 +116,14 @@ sim.correr([
     assert.match(subida, /Content-Type: image\/png/);
   }],
 
-  ['FACTURA POR FOTO que falla: Telegram sin archivo, la IA caida, nada legible o un JSON roto lo dicen y cierran el pedido (sin tocar nada)', async () => {
+  ['FACTURA POR FOTO que falla: Telegram sin archivo, la IA caida, nada legible o un JSON roto lo dicen y la carga sigue esperando la foto (sin tocar nada)', async () => {
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], COMPRAS: [] });
     const post = axios.post;
     await j.toca('fact_prov', 'fact_prov_foto');
     await conAxios({ post: async (url, body, ...r) => (/getFile$/.test(url) ? { data: { ok: true } } : post(url, body, ...r)) }, () => j.manda({ photo: [{ file_id: 'F' }] }));
     assert.match(j.texto(), /Error al obtener el archivo/);
-    assert.strictEqual(sesionDe(jp).estado, '');
+    assert.strictEqual(sesionDe(jp).estado, 'FACT_PROV_WAIT');
     await j.toca('fact_prov_foto');
     await conConsola(() => conAxios({ post: async (url, body, ...r) => { if (/groq/.test(url)) throw new Error('Groq caido'); return post(url, body, ...r); } }, () => j.manda({ photo: [{ file_id: 'F' }] })));
     assert.match(j.texto(), /Error IA: Groq caido/);
@@ -159,7 +161,9 @@ sim.correr([
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici({ numero_serie: 'B01', stock_actual: 1 })], COMPRAS: [] });
     await j.toca('fact_prov', 'fact_prov_texto');
-    await j.dice(['bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26', 'accesorio, Bell, Casco Nutcase, 3, 15000,', 'Giant, Talon, 1, 200000, 29', 'solo, dos', 'Venzo, Loki, , ', '', 'otro, Caja, Chica, x, , '].join('\n'));
+    await j.dice(['bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26', 'accesorio, Bell, Casco Nutcase, 3, 15000,', 'Giant, Talon, 1, 200000, 29', 'Venzo, Loki, , ', '', 'otro, Caja, Chica, x, , '].join('\n'));
+    assert.match(j.texto(), /Venzo, Loki, ,\n   👉 no tiene precio: lo leí como 1 u\. x \$0\n\n• otro, Caja, Chica, x, ,\n   👉 no tiene precio: lo leí como 1 u\. x \$0/, 'sin precio lo pregunta (lib/factura-texto.js)');
+    await j.toca('fprov_igual');
     assert.match(j.texto(), /📦 <b>5 producto\(s\) a cargar:<\/b>\n\n1\. <b>Raleigh Scout 2\.0<\/b> \(bicicleta\) R26\n   2u × \$150000\n\n2\. <b>Bell Casco Nutcase<\/b> \(accesorio\)\n   3u × \$15000\n\n3\. <b>Giant Talon<\/b> \(bicicleta\) R29\n   1u × \$200000\n\n4\. <b>Venzo Loki<\/b> \(bicicleta\)\n   1u × \$0\n\n5\. <b>Caja Chica<\/b> \(otro\)\n   1u × \$0\n\n¿Dónde ingresan estos productos\?$/);
     assert.doesNotMatch(j.texto(), /Drive/);
     await j.toca('fprov_local');
@@ -171,7 +175,7 @@ sim.correr([
     assert.strictEqual(stockDe('B01'), 1);
   }],
 
-  ['CARGA MANUAL: renglones con menos de 3 datos se ignoran; si no queda ninguno lo dice; una lista enorme se corta; y un producto con datos incompletos se guarda con lo que tiene', async () => {
+  ['CARGA MANUAL: si ningun renglon tiene 3 datos lo dice; una lista enorme se corta; y un producto con datos incompletos se guarda con lo que tiene', async () => {
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], COMPRAS: [] });
     await j.toca('fact_prov_texto'.replace('_texto', ''), 'fact_prov_texto');
@@ -191,12 +195,12 @@ sim.correr([
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], COMPRAS: [], SESIONES: [sesion(jp, 'FACT_PROV_UBIC', { productos: PRODUCTOS.slice(0, 1) })] });
     await j.toca('fprov_galpon');
-    assert.deepStrictEqual(Object.keys(JSON.parse(sesionDe(jp).datos)).sort(), ['driveUrl', 'productos', 'ubicacion']);
+    assert.deepStrictEqual(Object.keys(JSON.parse(sesionDe(jp).datos)).sort(), ['carga', 'driveUrl', 'productos', 'ubicacion']);
     assert.strictEqual(JSON.parse(sesionDe(jp).datos).driveUrl, null);
     await sim.planilla({ USUARIOS: [jp], COMPRAS: [] });
     await j.toca('fprov_galpon', 'fprov_ok');
-    // (ronda 7, R5: ningun toque sin respuesta) la ubicacion fuera de turno no hace nada; el Guardar fuera de turno no guarda pero CONTESTA
-    assert.deepStrictEqual(j.recibidos().map(m => m.text), ['⚠️ Esta confirmación ya fue procesada o expiró.']);
+    // (ronda 7, R5: ningun toque sin respuesta) la ubicacion y el Guardar fuera de turno no hacen nada pero CONTESTAN
+    assert.deepStrictEqual(j.recibidos().map(m => m.text), ['⚠️ Esa carga ya está cerrada (se guardó, se canceló o abriste otra): no toqué nada. Si falta algo, cargalo en una carga nueva.', '⚠️ Esta confirmación ya fue procesada o expiró.']);
     assert.strictEqual(compras().length, 0);
   }],
 ]);

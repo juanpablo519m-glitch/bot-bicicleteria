@@ -19,7 +19,7 @@ sim.correr([
     const op = persona('operador'), O = como(op);
     await sim.planilla({ USUARIOS: [op], STOCK: STOCK(), VENTAS_ACCESORIOS: [] });
     await abrir(O, 'Ana, dos Bell Casco Sport, 30000, Efectivo');
-    assert.strictEqual(O.texto(), '💰 <b>Confirmar venta:</b>\n\n👤 Ana\n📦 dos Bell Casco Sport\n💵 $30000 — Efectivo\n\n📦 Bajo 2 de Bell Casco Sport (A01) del stock.');
+    assert.strictEqual(O.texto(), '💰 <b>Confirmar venta:</b>\n\n👤 Ana\n📦 dos Bell Casco Sport\n💵 $30000 — Efectivo\n\n📦 Bajo 2 de Bell Casco Sport (A01) del stock.\n🔎 n.º A01');
     assert.deepStrictEqual(O.botones(), ['vr_ok', 'vr_edit', 'main_menu']);
     assert.deepStrictEqual([sesionDe(op).estado, datosDe(op).serie, datosDe(op).cantidad], ['VR_CONF', 'A01', 2]);
     await O.toca('vr_ok');
@@ -42,12 +42,12 @@ sim.correr([
     await O.toca('vr_ok');   // un Confirmar viejo no hace nada
     assert.deepStrictEqual([stockDe('A07'), ventas().length], [30, 0]);
     await O.toca('vrcant_1');
-    assert.match(O.texto(), /📦 Bajo 1 de Kenda Camara \(A07\) del stock\.$/);
+    assert.match(O.texto(), /📦 Bajo 1 de Kenda Camara \(A07\) del stock\.\n🔎 n\.º A07$/);
     await O.toca('vr_ok');
     assert.deepStrictEqual([stockDe('A07'), ventas().length], [29, 1]);
     await abrir(O, 'Ana, 26 Camara Kenda, 8000, Efectivo');
     await O.toca('vrcant_26');
-    assert.match(O.texto(), /📦 Bajo 26 de Kenda Camara \(A07\) del stock\.$/);
+    assert.match(O.texto(), /📦 Bajo 26 de Kenda Camara \(A07\) del stock\.\n🔎 n\.º A07$/);
     await O.toca('vr_ok');
     assert.strictEqual(stockDe('A07'), 3);
   }],

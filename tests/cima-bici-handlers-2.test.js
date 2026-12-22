@@ -2,7 +2,7 @@
 // lib/handlers.js (de "producto nuevo" para abajo), CIMA DE STRYKER (01/12/2026): lo que quedaba vivo despues de las pasadas del 25/11. Pruebas de conducta (lo que ve quien
 // escribe por Telegram) con la planilla y el Telegram de mentira (tests/simulador.js); todo inventado. La planilla real y Telegram NUNCA se tocan.
 // Correr desde bot-node:  node tests/correr.js cima-bici-handlers-2
-const { sim, assert, axios, persona, bici, acc, mov, sesion, sesionDe, datosDe, como, conAxios, conConsola, todo } = require('./ayudas');
+const { sim, assert, axios, persona, bici, acc, mov, sesion, sesionDe, datosDe, como, conAxios, conConsola, todo, elDe } = require('./ayudas');
 const rechazo = () => Object.assign(new Error('simulado: Google no contesto'), { code: 'ECONNABORTED' });
 const enHoja = (url, hoja) => decodeURIComponent(url).includes(`/values/${hoja}!`);
 /** La escritura en esa hoja NO llega y despues no se puede leer: la respuesta queda DUDOSA (ni releyendo se sabe). */
@@ -102,10 +102,11 @@ sim.correr([
     const put = axios.put;
     const cierraMal = { put: (u, b, o) => (/SESIONES/.test(decodeURIComponent(u)) && b.values && b.values[0] && b.values[0][1] === '' ? Promise.reject(rechazo()) : put(u, b, o)) };
     await sim.planilla({ USUARIOS: [adm], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], MOVIMIENTOS_PENDIENTES: [mov({ id_movimiento: 'MOV-5', id_producto: 'A01', numero_serie: 'A01', cantidad: 2 })], HISTORIAL: [], SESIONES: [sesion(adm, 'WAIT_REJ', { movId: 'MOV-5' })] });
-    await conConsola(() => conAxios(cierraMal, () => A.dice('No lo necesitamos')));
+    await A.dice('No lo necesitamos');
+    await conConsola(() => conAxios(cierraMal, () => A.toca('rejok')));
     assert.match(A.recibidos().slice(-2)[0].text, /^❌ Movimiento <b>MOV-5<\/b> rechazado\./);
     assert.match(A.texto(), /^⚠️ Google no confirmó que cerré el rechazo del movimiento MOV-5/);
-    assert.strictEqual(datosDe(adm).op.texto, 'No lo necesitamos', 'la operacion abierta guarda el motivo');
+    assert.strictEqual(datosDe(adm).motivo, 'No lo necesitamos', 'la operacion abierta guarda el motivo');
     assert.strictEqual(sim.filas('MOVIMIENTOS_PENDIENTES')[0].motivo_rechazo, 'No lo necesitamos');
     await A.toca('main_menu');
     assert.match(A.texto(), /^⚠️ El movimiento <b>MOV-5<\/b> ya fue rechazado por /, 'se retoma con el motivo y ve que ya estaba');
@@ -129,7 +130,9 @@ sim.correr([
   ['venta rapida con un numero suelto despues del precio y un mail ("15000, 5, juan@mail.com"): el 5 NO son centavos (sobra la forma de pago), el precio queda 15000', async () => {
     const op = persona('operador'), O = como(op);
     await sim.planilla({ USUARIOS: [op], STOCK: [acc()], SESIONES: [sesion(op, 'VR_DATA', { tipo: 'accesorio' })] });
-    await O.dice('Ana, Casco Sport, 15000, 5, juan@mail.com');
+    await O.dice('Ana, Bell Casco Sport, 15000, 5, juan@mail.com');
+    assert.match(O.texto(), /No conozco «5, juan@mail\.com» como forma de pago/);
+    await O.toca(elDe(O, /Dejarla como la escribí/));
     assert.match(O.texto(), /💵 \$15000 — 5, juan@mail\.com/);
   }],
 
@@ -164,7 +167,7 @@ sim.correr([
     await sim.planilla({ USUARIOS: [op], STOCK: [acc()], VENTAS_ACCESORIOS: [], SESIONES: [sesion(op, 'VR_CONF', vieja)] });
     await O.toca('vr_ok');
     assert.match(O.texto(), /^⚠️ Esa confirmación es de antes y no decía qué stock iba a bajar/);
-    assert.deepStrictEqual(O.ultimo().reply_markup.inline_keyboard.flat().map(b => [b.text, b.callback_data]), [['❌ Cancelar', 'main_menu']]);
+    assert.deepStrictEqual([O.ultimo().reply_markup.inline_keyboard.flat().map(b => b.text), O.botones()], [['❌ Cancelar'], ['main_menu']]);
     assert.deepStrictEqual([sesionDe(op).estado, datosDe(op)], ['VR_DATA', { tipo: 'accesorio' }]);
     assert.strictEqual(sim.filas('VENTAS_ACCESORIOS').length, 0);
   }],
@@ -195,13 +198,15 @@ sim.correr([
     }
   }],
 
-  ['venta con factura con el nombre con coma y SIN forma de pago ("Juan, Perez, Calle 1, 12345678, B, 280000"): la forma de pago queda vacia, no un relleno', async () => {
+  ['venta con factura con el nombre con coma y SIN forma de pago ("Juan, Perez, Calle 1, 12345678, B, 280000"): se pregunta con que pago, nunca un relleno', async () => {
     const op = persona('operador'), O = como(op);
     await sim.planilla({ USUARIOS: [op], STOCK: [acc({ numero_serie: 'A01' })], SESIONES: [sesion(op, 'VENTA_DATA', { numero_serie: 'A01', descripcion: 'Bell Casco Sport' })] });
     await O.dice('Juan, Perez, Calle 1, 12345678, B, 280000');
+    assert.match(O.texto(), /Falta la forma de pago/);
+    await O.toca(elDe(O, /Efectivo/));
     assert.match(O.texto(), /👤 Juan, Perez\n/);
-    assert.match(O.texto(), /💵 \$280000 — $/m);
-    assert.strictEqual(datosDe(op).forma_pago, '');
+    assert.match(O.texto(), /💵 \$280000 — Efectivo$/m);
+    assert.strictEqual(datosDe(op).forma_pago, 'Efectivo');
     assert.strictEqual(sesionDe(op).estado, 'VENTA_CONF');
   }],
 

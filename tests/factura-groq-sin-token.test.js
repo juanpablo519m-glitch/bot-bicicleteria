@@ -250,7 +250,7 @@ sim.correr([
     assert.doesNotMatch(t, /413|Request failed|Error IA|no está disponible/);
     assert.ok(t.includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), 'el link de Drive');
     assert.ok(registro.some((l) => l.includes('[ia]') && l.includes('413') && l.includes('Request Entity Too Large')), 'el error real queda en el registro');
-    assert.strictEqual(sesionDe(j.jp).estado, '', 'el pedido se cerro');
+    assert.strictEqual(sesionDe(j.jp).estado, 'FACT_PROV_WAIT', 'la carga espera la foto mas liviana');
     // con Drive caido, ademas dice que la factura NO quedo guardada
     const d = await nuevo();
     const sube = (u, ...r) => (/upload\/drive/.test(u) ? Promise.reject(new Error('Drive caido')) : cae(413)(u, ...r));
@@ -503,7 +503,7 @@ sim.correr([
     const TEXTO = 'Factura A Proveedor Sur SA\nCasco Bell Sport 1 $ 15.000,00';
     const deTexto = (s) => pdfDeTexto([[[10, s]]]);
     assert.deepStrictEqual(await IA.planDeLectura(JPG, 'image/jpeg'), { pedido: IA.pedidoParaGroq(JPG, 'image/jpeg'), porTexto: false });
-    assert.deepStrictEqual(await IA.planDeLectura(FACTURA, 'application/pdf'), { pedido: IA.pedidoDeTextoParaGroq(TEXTO), porTexto: true });
+    assert.deepStrictEqual(await IA.planDeLectura(FACTURA, 'application/pdf'), { pedido: IA.pedidoDeTextoParaGroq(TEXTO), porTexto: true, sinTexto: [] });
     assert.deepStrictEqual(await IA.planDeLectura(Buffer.alloc(14000001), 'image/png'), { aviso: IA.textoPesa(Buffer.alloc(14000001)) });
     const [r1, r2, r3, r4, r5] = await conRegistro(async () => [await IA.planDeLectura(PDF, 'application/pdf'), await IA.planDeLectura(pdfCifrado(), 'application/pdf'), await IA.planDeLectura(pdfQueMiente(3000000), 'application/pdf'), await IA.planDeLectura(pdfSinTexto(), 'application/pdf'), await IA.planDeLectura(pdfDeTexto([[[10, 'Pagina 1 de 1']]]), 'application/pdf')]).then(([r]) => r);
     assert.deepStrictEqual(r1, { aviso: IA.textoPdfIlegible });
@@ -597,7 +597,20 @@ sim.correr([
     assert.ok(IA.MAX_SALIDA_VISION / 40 >= 100, 'unos 100 productos a ~40 tokens cada uno');
   }],
 
-  ['una respuesta cortada por largo (finish_reason length), de la foto o del texto de un PDF: Rafael lee que la factura es muy larga y que mande una foto por pagina (nunca "foto mas nitida"), nunca una lista a medias; la factura queda en Drive y el pedido se cierra', async () => {
+  ['un PDF con una pagina sin texto: los productos de las demas van a la vista previa y avisa CUAL falta; la foto de esa pagina se suma a la misma carga', async () => {
+    const mezcla = pdfDeTexto([['Factura A Proveedor Sur SA', 'Casco Bell Sport 1 $ 15.000,00'], []], { paginas: true });
+    const lista = (modelo) => JSON.stringify([{ tipo: 'accesorio', marca: 'Bell', modelo, cantidad: 1, precio_unitario: '15000', rodado: '' }]);
+    const j = await nuevo({ STOCK: [], COMPRAS: [] });
+    sim.telegram.ocr = lista('Casco');
+    await conArchivo('docs/f.pdf', mezcla, () => j.manda({ document: { file_id: 'PM', mime_type: 'application/pdf' } }));
+    assert.match(j.texto(), /Detecté 1 producto[^]*⚠️ No pude leer la página 2 del PDF[^]*¿Dónde ingresan/);
+    sim.telegram.ocr = lista('Luz');
+    await conArchivo('fotos/p2.jpg', JPG, () => j.manda({ photo: [{ file_id: 'P2' }] }));
+    assert.match(j.texto(), /Sumé 1 producto[^]*Ahora tiene 2 producto/);
+    assert.doesNotMatch(j.texto(), /No pude leer/);
+  }],
+
+  ['una respuesta cortada por largo (finish_reason length), de la foto o del texto de un PDF: Rafael lee que la factura es muy larga y que mande una foto por pagina (nunca "foto mas nitida"), nunca una lista a medias; la factura queda en Drive y la carga espera esas fotos', async () => {
     const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
     const parcial = '[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"1","precio_unitario":"100","rodado":""}]';   // (hasta una lista que cierra bien, si se corto, no se confia)
     const post = axios.post;   // (el de verdad, antes de que conAxios lo cambie)
@@ -612,7 +625,7 @@ sim.correr([
         assert.doesNotMatch(t, /nítida|Detecté|Confirmar/, que);
         assert.ok(t.includes(`<a href="${DRIVE}">Factura guardada en Drive</a>`), `${que}: la factura quedo en Drive`);
         assert.deepStrictEqual(registro.filter((l) => l.startsWith('[ocr]')), ['[ocr] la respuesta de Groq se cortó por largo (finish_reason: length) | raw: ' + contenido.slice(0, 200)], que);
-        assert.strictEqual(sesionDe(j.jp).estado, '', `${que}: el pedido se cerro`);
+        assert.strictEqual(sesionDe(j.jp).estado, 'FACT_PROV_WAIT', `${que}: la carga espera las fotos de cada pagina`);
         await j.toca('fprov_local');
         assert.doesNotMatch(j.texto(), /Confirmar carga/, que);
         assert.deepStrictEqual(sim.filas('COMPRAS'), [], que);
@@ -686,17 +699,18 @@ sim.correr([
 
   ['el texto de los productos que vuelve a Telegram va escapado (la foto y el PDF): un nombre con <b> o & llega como texto, el mensaje no falla ni toma formato, y lo que se guarda en COMPRAS es el valor sin escapar', async () => {
     const FACTURA = pdfDeTexto([[[10, 'Factura A Proveedor Sur SA']], [[10, 'Casco Bell Sport'], [200, '1'], [260, '$ 15.000,00']]]);
-    const raro = [{ tipo: 'cuadro<i>', marca: '<b>Bell', modelo: 'A & B <u>', cantidad: '2<', precio_unitario: '1&2', rodado: '29&' }];
+    const raro = [{ tipo: 'cuadro<i>', marca: '<b>Bell', modelo: 'A & B <u>', cantidad: 2, precio_unitario: '1&2', rodado: '29&' }];
     for (const [ruta, bytes, doc] of [['fotos/f.jpg', JPG, { photo: [{ file_id: 'F' }] }], ['docs/f.pdf', FACTURA, { document: { file_id: 'PD', mime_type: 'application/pdf' } }]]) {
       const j = await nuevo({ STOCK: [], COMPRAS: [] });
       sim.telegram.ocr = JSON.stringify(raro);
       await conArchivo(ruta, bytes, () => j.manda(doc));
       let t = j.texto();
-      assert.ok(t.includes('<b>&lt;b&gt;Bell A &amp; B &lt;u&gt;</b> (cuadro&lt;i&gt;) R29&amp;\n   2&lt;u × $1&amp;2'), `${ruta}: la vista previa escapada: ${t}`);
+      assert.ok(t.includes('<b>&lt;b&gt;Bell A &amp; B &lt;u&gt;</b> (otro) R29&amp;\n   2u × $0'), `${ruta}: la vista previa escapada: ${t}`);
+      assert.ok(t.includes('quedó en 0: &lt;b&gt;Bell A &amp; B &lt;u&gt; ("1&amp;2")'), `${ruta}: el aviso escapado: ${t}`);
       assert.ok(!t.includes('<u>') && !t.includes('<i>'), `${ruta}: ningun formato de mas`);
       await j.toca('fprov_local');
       t = j.texto();
-      assert.ok(t.includes('1. &lt;b&gt;Bell A &amp; B &lt;u&gt; × 2&lt;'), `${ruta}: la confirmacion escapada: ${t}`);
+      assert.ok(t.includes('1. &lt;b&gt;Bell A &amp; B &lt;u&gt; × 2\n'), `${ruta}: la confirmacion escapada: ${t}`);
       await j.toca('fprov_ok');
       assert.ok(JSON.stringify(sim.filas('COMPRAS')).includes('<b>Bell'), `${ruta}: a la planilla va el valor tal cual`);
     }
@@ -726,6 +740,8 @@ sim.correr([
     const j = await nuevo({ STOCK: [], COMPRAS: [] });
     await j.toca('fact_prov_texto');
     await j.manda({ text: 'cuadro, <b>Bell, A & B <u>, 2, 1000, 29&' });
+    assert.ok(j.texto().includes('• cuadro, &lt;b&gt;Bell, A &amp; B &lt;u&gt;, 2, 1000, 29&amp;\n   👉 no conozco el rodado 29&amp;'), `la pregunta escapada: ${j.texto()}`);
+    await j.toca('fprov_igual');
     const tx = j.texto();
     assert.ok(tx.includes('<b>&lt;b&gt;Bell A &amp; B &lt;u&gt;</b> (cuadro) R29&amp;\n   2u × $1000'), `la vista previa escapada: ${tx}`);
     assert.ok(!tx.includes('<u>'), 'ningun formato de mas');

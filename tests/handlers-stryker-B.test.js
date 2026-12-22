@@ -56,7 +56,7 @@ sim.correr([
     await j.dice('bell');
     assert.match(j.texto(), /Encontré 2 coincidencias/);
     await j.toca('t2_pick_A10');
-    assert.deepStrictEqual(datosDe(jp), { origen: 'local', destino: 'galpon', cat: 'accesorio', numero_serie: 'A10', marca: 'Bell', modelo: 'Casco Uno', rodado: '', talle: '', color: '' });
+    assert.deepStrictEqual(datosDe(jp), { origen: 'local', destino: 'galpon', cat: 'accesorio', numero_serie: 'A10', marca: 'Bell', modelo: 'Casco Uno', rodado: '', talle: '', color: '', carga: datosDe(jp).carga });
     assert.match(j.texto(), /📦 Bell Casco Uno \(A10\)\n📍 local → galpon/);
     await j.toca('t2_ok');
     assert.strictEqual(stockDe('A10').ubicacion, 'galpon');
@@ -149,13 +149,15 @@ sim.correr([
     assert.match(j.texto(), /🧾 Factura tipo C\n💵 \$99,5 — Efectivo/);
   }],
 
-  ['cargar productos a mano: los renglones en blanco no cuentan; sin precio o con un "." queda en 0; los puntos son miles; el rodado es el ultimo; una descripcion de por medio se saltea', async () => {
+  ['cargar productos a mano: los renglones en blanco no cuentan; sin precio queda en 0 si lo da por bueno; los puntos son miles; el rodado es el ultimo; una descripcion de por medio se saltea', async () => {
     const jp = admin(), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici({ numero_serie: 'B01' })], COMPRAS: [] });
     await j.toca('fact_prov_texto');
     await j.dice('\n  \n');
     assert.match(j.texto(), /No pude leer los productos/);
-    await j.dice('bicicleta, Raleigh, Scout\n\n  \naccesorio, Bell, Casco, 3, 15.000, \ncuadro, Trek, Alpha, 2, ., 29\naccesorio, Bell, Luz, Led rojo, 4, 2.500, 7\naccesorio, Bell, Timbre, solo-descripcion');
+    await j.dice('bicicleta, Raleigh, Scout\n\n  \naccesorio, Bell, Casco, 3, 15.000, \ncuadro, Trek, Alpha, 2, , 29\naccesorio, Bell, Luz, Led rojo, 4, 2.500, 7\naccesorio, Bell, Timbre, solo-descripcion');
+    assert.match(j.texto(), /no conozco el rodado 7/);
+    await j.toca('fprov_igual');
     assert.strictEqual(j.texto(), '📦 <b>5 producto(s) a cargar:</b>\n\n'
       + '1. <b>Raleigh Scout</b> (bicicleta)\n   1u × $0\n\n'
       + '2. <b>Bell Casco</b> (accesorio)\n   3u × $15000\n\n'
@@ -168,7 +170,7 @@ sim.correr([
     ]);
   }],
 
-  ['la foto de una factura de proveedor: si Telegram no contesta el getFile (da null), se avisa y la sesion se limpia; no se rompe ni se manda nada a la IA', async () => {
+  ['la foto de una factura de proveedor: si Telegram no contesta el getFile (da null), se avisa y la carga sigue esperando la foto; no se rompe ni se manda nada a la IA', async () => {
     const jp = admin(), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici({ numero_serie: 'B01' })] });
     const axios = require('axios');
@@ -185,7 +187,7 @@ sim.correr([
     } finally { axios.post = post; }
     assert.strictEqual(j.texto(), '❌ Error al obtener el archivo.');
     assert.deepStrictEqual(aGroq, []);
-    assert.strictEqual(sesionDe(jp).estado, '', 'la sesion quedo limpia');
+    assert.strictEqual(sesionDe(jp).estado, 'FACT_PROV_WAIT', 'la puede mandar de nuevo sin abrir otra carga');
   }],
 
   ['la foto de una factura de proveedor se guarda con un nombre sin espacios, ni dos puntos ni barras (el dia y la hora, con guiones)', async () => {

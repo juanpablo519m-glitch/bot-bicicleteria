@@ -268,12 +268,13 @@ dorados('handlers-mutantes-2', [
     await j.toca('rej_M2');
     await j.toca('rej_M1');
     g.hojas('MOVIMIENTOS_PENDIENTES');
-    await j.dice('el proveedor no lo mando');
+    await j.dice('el proveedor no lo mando'); await j.toca('rejok');
     await j.toca('rej_M3');
-    await j.dice('no corresponde');
+    await j.dice('no corresponde'); await j.toca('rejok');
     // mientras Rafael escribia el motivo de M4, Juan Pablo lo aprobo; y a la Aprobadora le desaparecio el suyo
     await j.toca('apr_M4');
     await g.como(rafa(), 'Rafael').dice('tarde');
+    await g.como(rafa(), 'Rafael').toca('rejok');
     await g.como(apr(), 'Aprobadora').dice('no importa');
     g.hojas('STOCK', 'MOVIMIENTOS_PENDIENTES', 'HISTORIAL');
   }],

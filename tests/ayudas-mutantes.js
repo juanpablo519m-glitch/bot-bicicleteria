@@ -36,7 +36,8 @@ function grabacion() {
     /** Mueve el reloj congelado: avanza esos ms, o salta a ese instante (ms desde 1970). */
     avanzarMs: (ms) => avanzar(ms),
     avanzarHasta: (ms) => { ahoraMs = ms; },
-    texto: () => sal.join('\n') + '\n',
+    // (la marca de cada carga es al azar -lib/boton-marca.js, que tiene su propia prueba-: no va al dorado)
+    texto: () => (sal.join('\n') + '\n').replace(/~[0-9a-f]{6}(?=\\*")/g, '').replace(/,\\*"(?:carga|factura)\\*":\\*"[0-9a-f]{6}\\*"/g, '').replace(/\\*"(?:carga|factura)\\*":\\*"[0-9a-f]{6}\\*",?/g, ''),
     /** Arma la planilla de mentira (y reinicia lo que se anota). */
     async planilla(datos) { await sim.planilla(datos); hasta = 0; },
     /** Anota los pedidos nuevos a Telegram y a los servicios de afuera, en orden. */

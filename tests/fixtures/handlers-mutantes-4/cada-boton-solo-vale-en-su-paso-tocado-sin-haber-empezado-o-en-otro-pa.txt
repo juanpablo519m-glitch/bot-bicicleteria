@@ -114,15 +114,23 @@
   sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
 > JuanPablo toca fprov_local
   .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa carga ya está cerrada (se guardó, se canceló o abriste otra): no toqué nada. Si falta algo, cargalo en una carga nueva."
+     [["📦 Cargar factura|fact_prov","🏠 Menú|main_menu"]]
   sesion: (ninguna)
 > JuanPablo toca fprov_local
   .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa carga ya está cerrada (se guardó, se canceló o abriste otra): no toqué nada. Si falta algo, cargalo en una carga nueva."
+     [["📦 Cargar factura|fact_prov","🏠 Menú|main_menu"]]
   sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
 > JuanPablo toca fprov_galpon
   .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa carga ya está cerrada (se guardó, se canceló o abriste otra): no toqué nada. Si falta algo, cargalo en una carga nueva."
+     [["📦 Cargar factura|fact_prov","🏠 Menú|main_menu"]]
   sesion: (ninguna)
 > JuanPablo toca fprov_galpon
   .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa carga ya está cerrada (se guardó, se canceló o abriste otra): no toqué nada. Si falta algo, cargalo en una carga nueva."
+     [["📦 Cargar factura|fact_prov","🏠 Menú|main_menu"]]
   sesion: "MOV_INICIO" {"id":"B09","auto":false,"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","precio":"300000","precioMin":"250000","precioCosto":"100000","codigoProv":"","stMin":"1","rodado":"29","talle":"17","color":"Negro","cantidad":2,"referencia":"Remito","numero_serie":"B01","id_producto":"B01","destino":"galpon","origen":"local","ubic_actual":"local","ubicacion":"local","driveUrl":null,"productos":[{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":1,"precio_unitario":"1000","rodado":""}],"descripcion":"Raleigh Mojave 2.0","nombre":"Ana","domicilio":"Calle 1","dni_cuit":"12345678","forma_pago":"Efectivo","mail":"","telefono":"","movId":"M1","cat":"bicicleta"}
 > JuanPablo toca fprov_ok
   .. responde el boton (con id) ""

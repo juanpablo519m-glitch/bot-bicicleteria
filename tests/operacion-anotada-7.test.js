@@ -77,7 +77,7 @@ sim.correr([
     await base([ad], { STOCK: [], VENTAS_ACCESORIOS: [MARCADA()] });
     await reinicio();
     await A.toca('vver_A01');
-    assert.match(A.texto(), /\n📦 <b>A01<\/b> ya no está en STOCK \(lo acabo de leer\): no hay stock que bajar\.\n/);
+    assert.match(A.texto(), /\n📦 No encuentro su fila en STOCK: le pudieron cambiar la serie u otro dato, o la borraron\. Antes de cerrarla mirá en la planilla cuánto dice su stock\.\n/);
     assert.match(A.texto(), /^❓ <b>Venta a verificar<\/b>: <b>A01<\/b> \(A01\)/);
     assert.deepStrictEqual(textosDeBotones(ad.telegram_id), ['✖️ Cerrar sin tocar', '🏠 Menú']);
   }],

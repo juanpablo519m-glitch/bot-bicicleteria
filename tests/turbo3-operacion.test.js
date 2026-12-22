@@ -57,7 +57,7 @@ sim.correr([
     const antes = await cargarDeNuevoA(t0, MEDIA_HORA - 1);
     assert.strictEqual(antes.preguntado, true, 'a 29 min 59,999 s se pregunta');
     assert.strictEqual(antes.cargados, 1, 'y no se cargo');
-    assert.deepStrictEqual(teclado(antes.op), [['✅ Sí, es otra|op_otra'], ['❌ No, era esa|main_menu']]);
+    assert.deepStrictEqual(teclado(antes.op), [['✅ Sí, es otra|op_otra'], [`❌ No, era esa|main_menu~${datosDe(antes.op).carga}`]]);
     const justo = await cargarDeNuevoA(t0, MEDIA_HORA);
     assert.strictEqual(justo.preguntado, false, 'a los 30 minutos justos ya no se pregunta');
     assert.strictEqual(justo.cargados, 2, 'se cargo la segunda');

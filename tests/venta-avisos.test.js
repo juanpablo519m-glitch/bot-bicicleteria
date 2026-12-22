@@ -51,7 +51,7 @@ const pruebas = [
     assert.strictEqual(r({ r: 'ya-bajo', v, actual: 4, anotada: true, auto: 'anotado' }).texto, `✅ Verificado: su operación ya tenía anotado que el stock de <b>A01</b> bajó (STOCK dice 4). No hacía falta preguntarte.\n${LIBRE}`);
     assert.strictEqual(r({ r: 'ya-bajo', v, actual: 4, anotada: true, auto: 'id' }).texto, `✅ Verificado por su id: la fila de <b>A01</b> tiene la marca de esa venta, así que el stock ya había bajado (STOCK dice 4). No hacía falta preguntarte.\n${LIBRE}`);
     assert.strictEqual(r({ r: 'sin-tocar', v, actual: 5, anotada: true }).texto, `✅ Anotado: la cerré sin tocar el stock de <b>A01</b> (sigue en 5). Si hace falta, corregilo a mano.\n${LIBRE}`);
-    assert.strictEqual(r({ r: 'sin-tocar', v, actual: null, anotada: true }).texto, `✅ Anotado: la cerré sin tocar el stock de <b>A01</b> (ya no está en STOCK). Si hace falta, corregilo a mano.\n${LIBRE}`);
+    assert.strictEqual(r({ r: 'sin-tocar', v, actual: null, anotada: true }).texto, `✅ Anotado: la cerré sin tocar el stock de <b>A01</b> (no encuentro su fila en STOCK). Si hace falta, corregilo a mano.\n${LIBRE}`);
     assert.deepStrictEqual(r({ r: 'bajo', v, actual: 4, anotada: true, otra: true }), { texto: '✅ Anotado: bajé <b>A01</b> de 5 a 4 (lo decidiste vos mirando el número).\n⚠️ Todavía hay otra venta a verificar de <b>A01</b>: tocá 🔄 Revisar venta.', botones: REVISAR });
     assert.strictEqual(r({ r: 'bajo', v, actual: 4, anotada: true, cerrar: '7' }).texto, `✅ Anotado: bajé <b>A01</b> de 5 a 4 (lo decidiste vos mirando el número).\n${LIBRE}\nAhora termino su operación (su renglón queda «stock verificado por admin»).`);
     // (lo hecho no se pudo ANOTAR: sigue retenida. ronda 16: nada en la memoria -el "Bajar" quedo pedido en su renglon; lo demas no toco el stock-)
@@ -70,7 +70,7 @@ const pruebas = [
     const C = V.ventaResuelta({ ...q, r: 'cambio', quien: 'Rafa', actual: 1, opciones: ['y', 'c'] }, 'A01');
     assert.match(C.texto, /^🔄 El stock de <b>A01<\/b> \(o la venta\) cambió desde que te pregunté: no hice nada\. Mirá el número de ahora y decidí de nuevo\.\n\n❓ <b>Venta a verificar<\/b>: <b>Bell Casco<\/b> \(A01\)\n🧾 La venta: 2 u\. de Rafa, del 20-11-2026 10:00:00\. .*\n📦 STOCK dice AHORA <b>1<\/b> \(lo acabo de leer\): no alcanza para bajar 2\.\n/);
     assert.deepStrictEqual(C.botones.map(f => f[0].text), ['✅ Ya estaba bajado (queda 1)', '✖️ Cerrar sin tocar', '🏠 Menú']);
-    assert.match(V.ventaResuelta({ ...q, actual: null, producto: 'A01', opciones: ['c'] }, 'A01').texto, /\n📦 <b>A01<\/b> ya no está en STOCK \(lo acabo de leer\): no hay stock que bajar\.\n/);
+    assert.match(V.ventaResuelta({ ...q, actual: null, producto: 'A01', opciones: ['c'] }, 'A01').texto, /\n📦 No encuentro su fila en STOCK: le pudieron cambiar la serie u otro dato, o la borraron\. Antes de cerrarla mirá en la planilla cuánto dice su stock\.\n/);
     // (ronda 16, (c): un "Bajar" ya pedido -leido de su renglon-: el numero de ahora contra el de antes, "anotarlo" o "bajar ahora")
     const D = V.ventaResuelta({ ...q, actual: 5, pedido: { por: 'Juan', n: 7 }, opciones: ['a', 'b', 'c'] }, 'A01');
     assert.match(D.texto, /^⬇️ Juan ya tocó Bajar en esta venta cuando STOCK decía 7: no sé si quedó escrito\.\n❓ <b>Venta a verificar<\/b>[\s\S]*\nMirá el número: si quedó bajado, tocá ✅ y lo anoto \(no lo bajo de nuevo\); si no bajó, ⬇️ lo bajo ahora\.$/);

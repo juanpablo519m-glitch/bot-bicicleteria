@@ -72,7 +72,7 @@ sim.correr([
       await conConsola(() => conAxios(fallaPut('STOCK'), () => o.toca(boton)));
       assert.match(o.texto(), /No pude escribir el traslado/);
       assert.deepStrictEqual(o.botones(), ['main_menu']); assert.deepStrictEqual(o.ultimo().reply_markup.inline_keyboard.flat().map(b => b.text), ['🏠 Menú']);
-      assert.deepStrictEqual([sesionDe(op).estado, datosDe(op)], [estado, d], `${estado}: la sesion queda como estaba`);
+      assert.deepStrictEqual([sesionDe(op).estado, datosDe(op)], [estado, { ...d, carga: datosDe(op).carga }], `${estado}: la sesion queda como estaba`);
     }
     // y si lo que falla es LEER la planilla: tampoco queda abierta (se le dice que no se traslado)
     await sim.planilla({ USUARIOS: [op], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], HISTORIAL: [], SESIONES: [sesion(op, 'MOV_TRANSF_CONF', datos)] });
@@ -81,7 +81,7 @@ sim.correr([
     sim.fallarLectura.clear();
     assert.match(o.texto(), /No pude leer STOCK en la planilla \(Google no contestó\): no trasladé <b>Bell Casco Sport<\/b>/);
     assert.deepStrictEqual(o.botones(), ['main_menu']); assert.deepStrictEqual(o.ultimo().reply_markup.inline_keyboard.flat().map(b => b.text), ['🏠 Menú']);
-    assert.deepStrictEqual([sesionDe(op).estado, datosDe(op)], ['MOV_TRANSF_CONF', datos]);
+    assert.deepStrictEqual([sesionDe(op).estado, datosDe(op)], ['MOV_TRANSF_CONF', { ...datos, carga: datosDe(op).carga }]);
     // un producto que ya no esta en STOCK: se le dice y la confirmacion se cierra (no hay nada que reintentar)
     await sim.planilla({ USUARIOS: [op], STOCK: [], HISTORIAL: [], SESIONES: [sesion(op, 'MOV_TRANSF_CONF', datos)] });
     await conConsola(() => o.toca('transf_ok'));

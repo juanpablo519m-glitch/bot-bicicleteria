@@ -3,7 +3,7 @@
 // "$ 99,5") no parte el campo cuando hace falta unirlo, NO se une cuando el numero suelto es otra cosa (cuotas, mail, telefono) y, si pueden ser las dos cosas, NO SE ADIVINA:
 // se pregunta (dudaDeMonto). Correr desde bot-node:  node tests/importes.test.js
 const assert = require('assert');
-const { indiceDni, lecturaDelMonto, dudaDeMonto, unirPrecio, ubicarMail, limpiarPrecio, precioValido, conComa, precioMostrado } = require('../lib/importes');
+const { indiceDni, lecturaDelMonto, dudaDeMonto, unirPrecio, ubicarPago, limpiarPrecio, precioValido, conComa, precioMostrado } = require('../lib/importes');
 
 let ok = 0;
 const t = (n, fn) => { fn(); ok++; console.log('  ok  ' + n); };
@@ -97,28 +97,23 @@ t('CON forma de pago: lo que sigue es un mail o un telefono: el numero suelto es
   assert.strictEqual(lecturaDelMonto(campos('a, b, 99, 5, Efectivo, m@x.com, 1155550000, otro'), 2, VENTA), 'duda');
 });
 
-t('carga manual de productos (soloSiSobra): despues del precio puede venir el rodado (cifras): solo se une si sobran campos y nunca pregunta', () => {
-  const o = { restoMax: 1, soloSiSobra: true };
-  assert.deepStrictEqual(unirPrecio(campos('bicicleta, Raleigh, Mojave, 2, 150.000, 50, 29'), 4, o), ['bicicleta', 'Raleigh', 'Mojave', '2', '150.000,50', '29']);
-  assert.deepStrictEqual(unirPrecio(campos('a, b, c, 2, 150000, 26'), 4, o), campos('a, b, c, 2, 150000, 26'));   // precio y rodado: justo
-  assert.deepStrictEqual(unirPrecio(campos('a, b, c, 2, 150000, 50, Rojo'), 4, o), ['a', 'b', 'c', '2', '150000,50', 'Rojo']);   // sobra uno: es el decimal, venga lo que venga
-  assert.strictEqual(lecturaDelMonto(campos('a, b, c, 2, 150000, 26'), 4, o), 'separado');
-  assert.strictEqual(lecturaDelMonto(campos('a, b, c, 2, 150000, 50, 29'), 4, o), 'junto');
-  assert.strictEqual(dudaDeMonto(campos('a, b, c, 2, 150000, 26'), 4, o), null);
-  assert.deepStrictEqual(unirPrecio(campos('a, b, c, 2, abc, 50, 29'), 4, o), campos('a, b, c, 2, abc, 50, 29'));
-});
-
-t('ubicarMail: lo que no es un mail ni un telefono va sumado a la forma de pago (como en la venta rapida); un mail, un telefono o nada, queda donde esta', () => {
-  assert.deepStrictEqual(ubicarMail('5', 'Efectivo'), { forma_pago: '5, Efectivo', mail: '' });
-  assert.deepStrictEqual(ubicarMail('Visa', '3 cuotas'), { forma_pago: 'Visa, 3 cuotas', mail: '' });
-  assert.deepStrictEqual(ubicarMail('Visa', 'cuota 3'), { forma_pago: 'Visa, cuota 3', mail: '' });   // termina en cifras pero no es un telefono
-  assert.deepStrictEqual(ubicarMail('Visa', '3 cuotas 12'), { forma_pago: 'Visa, 3 cuotas 12', mail: '' });
-  assert.deepStrictEqual(ubicarMail('', 'Efectivo'), { forma_pago: 'Efectivo', mail: '' });
-  assert.deepStrictEqual(ubicarMail('Efectivo', 'ana@example.invalid'), { forma_pago: 'Efectivo', mail: 'ana@example.invalid' });
-  assert.deepStrictEqual(ubicarMail('Efectivo', '1155550000'), { forma_pago: 'Efectivo', mail: '1155550000' });
-  assert.deepStrictEqual(ubicarMail('Efectivo', '+54 9 (11) 5555-0000'), { forma_pago: 'Efectivo', mail: '+54 9 (11) 5555-0000' });
-  assert.deepStrictEqual(ubicarMail('Efectivo', ''), { forma_pago: 'Efectivo', mail: '' });
-  assert.deepStrictEqual(ubicarMail('Efectivo', undefined), { forma_pago: 'Efectivo', mail: undefined });
+t('ubicarPago: el mail y el telefono se ubican por lo que son, en cualquier orden; todo lo demas es la forma de pago (como en la venta rapida)', () => {
+  const de = (...campos) => { const { forma_pago, mail, telefono, sobra } = ubicarPago(campos); return [forma_pago, mail, telefono, sobra.join(' / ')].join('|'); };
+  const M = 'ana@example.invalid', T = '1155550000';
+  for (const [campos, espera] of [
+    [['5', 'Efectivo'], '5, Efectivo|||'], [['Visa', '3 cuotas', 'sin interes'], 'Visa, 3 cuotas, sin interes|||'], [['', 'Efectivo', ''], 'Efectivo|||'], [['Efectivo'], 'Efectivo|||'], [[], '|||'],
+    [['Efectivo', M], `Efectivo|${M}||`], [['Efectivo', T], `Efectivo||${T}|`], [['Efectivo', M, T], `Efectivo|${M}|${T}|`], [['Efectivo', T, M], `Efectivo|${M}|${T}|`],
+    [['Visa', '3 cuotas', 'sin interes', T, M], `Visa, 3 cuotas, sin interes|${M}|${T}|`], [['Visa', M, '3 cuotas', T], `Visa, 3 cuotas|${M}|${T}|`], [[M], `|${M}||`],
+    [['Efectivo', '+54 9 (11) 5555-0000'], 'Efectivo||+54 9 (11) 5555-0000|'], [['Efectivo', 'tel 1155550000'], 'Efectivo||tel 1155550000|'], [['Efectivo', 'Cel.: 5550000'], 'Efectivo||Cel.: 5550000|'],
+    // lo que tiene menos de 7 cifras no es un telefono (las cuotas, otro importe), ni lo que tiene palabras
+    [['Visa', '3', 'cuotas', M], `Visa, 3, cuotas|${M}||`], [['Efectivo', '300000'], 'Efectivo, 300000|||'], [['Efectivo', '123-456'], 'Efectivo, 123-456|||'], [['Visa', 'cuota 1155550000'], 'Visa, cuota 1155550000|||'],
+    [['Visa', 'telar 1155550000'], 'Visa, telar 1155550000|||'], [['Visa', '1155550000 Ana'], 'Visa, 1155550000 Ana|||'],
+    // siete cifras peladas pueden ser un precio de millones: no son un telefono (se pregunta el precio); con "tel", con guion o con 8 cifras, si
+    [['2800000', 'Efectivo'], '2800000, Efectivo|||'], [['Efectivo', '2800000'], 'Efectivo, 2800000|||'], [['Efectivo', '2 800 000', M], `Efectivo, 2 800 000|${M}||`], [['Efectivo', T, '2800000'], `Efectivo, 2800000||${T}|`],
+    [['Efectivo', '280-0000'], 'Efectivo||280-0000|'], [['Efectivo', '280 0000'], 'Efectivo||280 0000|'], [['Efectivo', 'tel 2800000'], 'Efectivo||tel 2800000|'], [['Efectivo', '28000000'], 'Efectivo||28000000|'], [['Efectivo', '22 800 000'], 'Efectivo||22 800 000|'],
+    // un segundo mail o telefono sobra; y lo que se escriba con los dos ya puestos
+    [['Efectivo', M, 'b@example.invalid'], `Efectivo|${M}||b@example.invalid`], [['Efectivo', T, '555-0000'], `Efectivo||${T}|555-0000`], [['Efectivo', M, T, 'gracias', 'x'], `Efectivo|${M}|${T}|gracias / x`],
+  ]) assert.strictEqual(de(...campos), espera, campos.join(', '));
 });
 
 t('limpiarPrecio: sin "$" ni espacios; con coma el decimal es la coma y el punto es de miles; sin coma un punto con 1 o 2 cifras es el decimal y con 3 son miles; lo que no es un numero normal da "x"', () => {

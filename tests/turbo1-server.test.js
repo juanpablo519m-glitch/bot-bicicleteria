@@ -3,15 +3,10 @@
 //  - los tres FATAL del arranque, EN ESTE proceso (server.test.js los corre en un proceso aparte y Stryker no mide lo que pasa afuera): sin BOT_TOKEN, SHEET_ID
 //    o SA_EMAIL dice cual falta y sale con 1; y que lo PRIMERO que carga es lib/red-espera (la espera de 10 s por intento de conexion);
 //  - el cuerpo EXACTO de cada 401 (solo { error: 'Unauthorized' }, ni una pista mas);
-//  - lo que /cm-write le manda a Google (la direccion, USER_ENTERED, el permiso y el tipo) y que un error de Google sin respuesta, sin cuerpo o sin mensaje
-//    igual se contesta 500 con el motivo del error (y no cuelga el pedido);
 //  - que /pandora-data recarga el cache SOLO si no estaba listo, y que el /webhook (con el secreto bueno) tambien;
 //  - lo que le pasa a los reportes, y el SIGTERM de un deploy: engancha el evento SIGTERM y sale con el codigo que le pidieron.
 // Express de verdad en un puerto libre de la PC (sin salir a internet), planilla y Telegram de mentira (tests/simulador.js); todo inventado.
 // Correr desde bot-node:  node tests/correr.js turbo1-server
-//
-// VIVOS EQUIVALENTES (2): `req.headers.authorization || ''` de /pandora-data y de /reportes/vista (renglones 60 y 91). Sin el encabezado el token queda
-// vacio o "Stryker was here!", y en los dos casos es distinto del secreto del servicio (que tiene que estar puesto y no vacio para entrar): 401 igual.
 const assert = require('assert');
 const http = require('http');
 const realRequest = http.request;          // el de verdad, ANTES de que el simulador lo bloquee: para hablar con NUESTRO servidor
@@ -19,11 +14,10 @@ const net = require('net');
 const path = require('path');
 const expressReal = require('express');
 const sim = require('./simulador');
-const axios = require('axios');
 
 const RAIZ = path.join(__dirname, '..');
-Object.assign(process.env, { CM_SECRET: 'secreto-cm-de-prueba', PANDORA_SECRET: 'secreto-pandora-de-prueba' });
-const AUTH = { authorization: 'Bearer secreto-pandora-de-prueba' };
+Object.assign(process.env, { PANDORA_SECRET: 'secreto-de-prueba' });
+const AUTH = { authorization: 'Bearer secreto-de-prueba' };
 const TELEGRAM = { 'x-telegram-bot-api-secret-token': process.env.WEBHOOK_SECRET };
 const start = (id, nombre, n = 1) => ({ update_id: n, message: { message_id: n, from: { id, first_name: nombre }, chat: { id }, text: '/start' } });
 const bici = o => ({ tipo: 'bicicleta', marca: 'Raleigh', modelo: 'Mojave', numero_serie: 'B01', ubicacion: 'local', stock_actual: 1, stock_minimo: 1, estado_unidad: 'disponible', precio_max: 300000, ...o });
@@ -116,48 +110,11 @@ sim.correr([
     global.__sigterm = eventos[0][1];
   }],
 
-  ['cada 401 contesta SOLO { error: "Unauthorized" }: /cm-write, /pandora-data y /reportes/vista, sin el secreto o con otro', async () => {
-    for (const r of [await pedir('POST', '/cm-write', { cuerpo: { data: [] } }), await pedir('POST', '/cm-write', { cuerpo: { secret: 'otro', data: [] } }),
-      await pedir('GET', '/pandora-data'), await pedir('GET', '/pandora-data', { headers: { authorization: 'Bearer otro' } }),
+  ['cada 401 contesta SOLO { error: "Unauthorized" }: /pandora-data y /reportes/vista, sin el secreto o con otro', async () => {
+    for (const r of [await pedir('GET', '/pandora-data'), await pedir('GET', '/pandora-data', { headers: { authorization: 'Bearer otro' } }),
       await pedir('GET', '/reportes/vista'), await pedir('GET', '/reportes/vista', { headers: { authorization: 'Bearer otro' } })]) {
       assert.deepStrictEqual([r.status, r.json, r.texto], [401, { error: 'Unauthorized' }, '{"error":"Unauthorized"}']);
     }
-  }],
-
-  ['POST /cm-write bien armado le manda a Google la lista tal cual, USER_ENTERED, con el permiso del bot (Bearer) y como JSON', async () => {
-    const post = axios.post, vistos = [];
-    const datos = [{ range: 'Dia01!A1:B1', values: [['a', 'b']] }];
-    try {
-      axios.post = async (...a) => { vistos.push(a); return { data: { totalUpdatedCells: 7 } }; };
-      const r = await pedir('POST', '/cm-write', { cuerpo: { secret: 'secreto-cm-de-prueba', data: datos } });
-      assert.deepStrictEqual([r.status, r.json], [200, { ok: true, updated: 7 }]);
-    } finally { axios.post = post; }
-    assert.strictEqual(vistos.length, 1);
-    const [url, cuerpo, opciones] = vistos[0];
-    assert.match(url, /^https:\/\/sheets\.googleapis\.com\/v4\/spreadsheets\/[A-Za-z0-9_-]+\/values:batchUpdate$/);
-    assert.deepStrictEqual(cuerpo, { valueInputOption: 'USER_ENTERED', data: datos });
-    assert.deepStrictEqual(opciones, { headers: { Authorization: 'Bearer token-google-de-prueba', 'Content-Type': 'application/json' } });
-  }],
-
-  ['POST /cm-write con Google caido: el motivo de Google si lo dio; si no hubo respuesta, o vino sin cuerpo, o sin error, o sin mensaje, el del propio error; siempre 500 y queda en el registro', async () => {
-    const post = axios.post;
-    const datos = [{ range: 'Dia01!A1:B1', values: [['a', 'b']] }];
-    const fallas = [
-      [Object.assign(new Error('sin red'), {}), 'sin red'],
-      [Object.assign(new Error('Request failed'), { response: { status: 502 } }), 'Request failed'],
-      [Object.assign(new Error('Request failed'), { response: { data: {} } }), 'Request failed'],
-      [Object.assign(new Error('Request failed'), { response: { data: { error: {} } } }), 'Request failed'],
-      [Object.assign(new Error('Request failed'), { response: { data: { error: { message: 'cuota agotada' } } } }), 'cuota agotada'],
-    ];
-    try {
-      for (const [error, motivo] of fallas) {
-        axios.post = async () => { throw error; };
-        let r;
-        const dicho = await conConsola(async () => { r = await pedir('POST', '/cm-write', { cuerpo: { secret: 'secreto-cm-de-prueba', data: datos } }); });
-        assert.deepStrictEqual([r.status, r.json], [500, { error: motivo }], motivo);
-        assert.deepStrictEqual(dicho.error, [`[cm-write] ${motivo}`]);
-      }
-    } finally { axios.post = post; }
   }],
 
   ['GET /pandora-data recarga el cache SOLO si no estaba listo (con el cache listo, lo que cambio en la planilla despues no se ve hasta la recarga de cada 20 s)', async () => {

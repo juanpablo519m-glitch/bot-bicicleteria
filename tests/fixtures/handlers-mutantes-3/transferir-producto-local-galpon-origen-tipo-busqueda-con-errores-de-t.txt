@@ -38,7 +38,7 @@
   sesion: "" {}
 > Empleado toca t2_ok
   .. responde el boton (con id) ""
-  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B05 a local terminó a las 12:20:08. No lo hago de nuevo."
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B05 a local terminó a las 12:20:17. No lo hago de nuevo."
      [["🏠 Menú|main_menu"]]
   sesion: "" {}
   [STOCK]
@@ -49,7 +49,7 @@
     {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
     {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
     {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
-    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:20:08","color":"Azul"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:20:17","color":"Azul"}
     {"tipo":"accesorio","marca":"Bell","modelo":"Luz","numero_serie":"A03","ubicacion":"galpon","stock_actual":4,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"talle":"U","color":"Negro"}
 > Empleado toca transf2
   .. responde el boton (con id) ""
@@ -72,7 +72,7 @@
   sesion: "TRANSF2_BUSCA" {"origen":"local","destino":"galpon","cat":"accesorio"}
 > Empleado toca t2_ok
   .. responde el boton (con id) ""
-  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B05 a local terminó a las 12:20:08. No lo hago de nuevo."
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B05 a local terminó a las 12:20:17. No lo hago de nuevo."
      [["🏠 Menú|main_menu"]]
   sesion: "TRANSF2_BUSCA" {"origen":"local","destino":"galpon","cat":"accesorio"}
 > Empleado toca transf2
@@ -169,16 +169,16 @@
   sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"accesorio"}
 > Empleado toca t2_ok
   .. responde el boton (con id) ""
-  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B04 a galpon terminó a las 12:21:11. No lo hago de nuevo."
+  -> 302 [HTML] "ℹ️ Eso ya está hecho: el traslado de B04 a galpon terminó a las 12:21:20. No lo hago de nuevo."
      [["🏠 Menú|main_menu"]]
   sesion: "TRANSF2_BUSCA" {"origen":"galpon","destino":"local","cat":"accesorio"}
   [STOCK]
     {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
     {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
     {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
-    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000,"ultima_actualizacion":"15-06-2026 12:21:11"}
+    {"tipo":"bicicleta","marca":"Trek","modelo":"Loki","numero_serie":"B04","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"precio_costo":100000,"precio_max":412500,"precio_min":250000,"ultima_actualizacion":"15-06-2026 12:21:20"}
     {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
     {"marca":"Bell","modelo":"Casco Pro","numero_serie":"A02","ubicacion":"local","stock_actual":2,"stock_minimo":1,"precio_min":12000}
     {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
-    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:20:08","color":"Azul"}
-    {"tipo":"accesorio","marca":"Bell","modelo":"Luz","numero_serie":"A03","ubicacion":"local","stock_actual":4,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"talle":"U","ultima_actualizacion":"15-06-2026 12:20:41","color":"Negro"}
+    {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B05","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"S","ultima_actualizacion":"15-06-2026 12:20:17","color":"Azul"}
+    {"tipo":"accesorio","marca":"Bell","modelo":"Luz","numero_serie":"A03","ubicacion":"local","stock_actual":4,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000,"talle":"U","ultima_actualizacion":"15-06-2026 12:20:50","color":"Negro"}

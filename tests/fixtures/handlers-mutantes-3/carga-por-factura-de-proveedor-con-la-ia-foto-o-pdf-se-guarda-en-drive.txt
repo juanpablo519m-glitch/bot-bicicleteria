@@ -15,7 +15,7 @@
 > JuanPablo manda {"photo":[{"file_id":"chica"},{"file_id":"grande"}]}
   .. GET https://api.telegram.org/file/bot<TOKEN>/fotos/archivo.jpg {"responseType":"arraybuffer","timeout":60000}
   .. POST https://api.groq.com/openai/v1/chat/completions  {"headers":{"Authorization":"Bearer groq-de-prueba","Content-Type":"application/json"}}
-  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink <archivo> "--bicimqfctork\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"factura_15-06-2026_121444.jpg\",\"parents\":[\"1U-o_gMKtbxYDkWM_LWeZUTc2LdpxJuIP\"]}\r\n--bicimqfctork\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqfctork--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqfctork"},"timeout":60000,"maxBodyLength":null}
+  .. POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink <archivo> "--bicimqfctr2w\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{\"name\":\"factura_15-06-2026_121447.jpg\",\"parents\":[\"1U-o_gMKtbxYDkWM_LWeZUTc2LdpxJuIP\"]}\r\n--bicimqfctr2w\r\nContent-Type: image/jpeg\r\n\r\narchivo\r\n--bicimqfctr2w--" {"headers":{"Authorization":"Bearer token-google-de-prueba","Content-Type":"multipart/related; boundary=bicimqfctr2w"},"timeout":60000,"maxBodyLength":null}
   .. POST https://www.googleapis.com/drive/v3/files/archivo-de-prueba/permissions  {"headers":{"Authorization":"Bearer token-google-de-prueba"},"timeout":20000}
   -> 301 [HTML] "🔍 Analizando con IA..."
      (sin botones)
@@ -28,15 +28,15 @@
   .. responde el boton (con id) ""
   -> 301 [HTML] "✅ <b>Confirmar carga en galpon:</b>\n\n1. Raleigh Scout 2.0 × 2\n2. Bell Casco × 3\n\n¿Guardamos en la hoja de Compras para revisión?"
      [["✅ Guardar en Compras|fprov_ok","❌ Cancelar|main_menu"]]
-  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"ubicacion":"galpon","driveUrl":"https://drive.example.invalid/archivo"}
+  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/archivo","ubicacion":"galpon"}
 > JuanPablo toca fprov_ok
   .. responde el boton (con id) ""
   -> 301 [HTML] "✅ <b>2 producto(s)</b> guardados en la hoja <b>COMPRAS</b>. Revisalos y pasalos al stock cuando quieras.\n💾 <a href=\"https://drive.example.invalid/archivo\">Ver factura en Drive</a>"
      [["🏠 Menú|main_menu"]]
   sesion: "" {}
   [COMPRAS]
-    {"fecha":"15-06-2026 12:14:50","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:14:50","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:14:53","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:14:53","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
   [STOCK]
     {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
     {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":0,"precio_min":250000,"rodado":29,"talle":"M","color":"Rojo"}
@@ -67,9 +67,9 @@
   sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":null}
 > JuanPablo toca fprov_local
   .. responde el boton (con id) ""
-  -> 301 [HTML] "✅ <b>Confirmar carga en local:</b>\n\n1. Raleigh Scout 2.0 × 2\n2. Bell Casco × 3\n\n¿Guardamos en la hoja de Compras para revisión?"
+  -> 301 [HTML] "✅ <b>Confirmar carga en local:</b>\n\n1. Raleigh Scout 2.0 × 2\n2. Bell Casco × 3\n\n⚠️ <b>Ojo: ya hay una carga igual en COMPRAS</b>, del 15-06-2026 12:14:53 (los mismos productos, cantidades y precios). Si es la misma factura, cancelá.\n\n¿Guardamos en la hoja de Compras para revisión?"
      [["✅ Guardar en Compras|fprov_ok","❌ Cancelar|main_menu"]]
-  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"ubicacion":"local","driveUrl":null}
+  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":null,"ubicacion":"local"}
 > JuanPablo toca fprov_ok
   .. responde el boton (con id) ""
   -> 301 [HTML] "✅ <b>2 producto(s)</b> guardados en la hoja <b>COMPRAS</b>. Revisalos y pasalos al stock cuando quieras."
@@ -95,18 +95,18 @@
   sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/archivo"}
 > JuanPablo toca fprov_local
   .. responde el boton (con id) ""
-  -> 301 [HTML] "✅ <b>Confirmar carga en local:</b>\n\n1. Raleigh Scout 2.0 × 2\n2. Bell Casco × 3\n\n¿Guardamos en la hoja de Compras para revisión?"
+  -> 301 [HTML] "✅ <b>Confirmar carga en local:</b>\n\n1. Raleigh Scout 2.0 × 2\n2. Bell Casco × 3\n\n⚠️ <b>Ojo: ya hay una carga igual en COMPRAS</b>, del 15-06-2026 12:15:08 (los mismos productos, cantidades y precios). Si es la misma factura, cancelá.\n\n¿Guardamos en la hoja de Compras para revisión?"
      [["✅ Guardar en Compras|fprov_ok","❌ Cancelar|main_menu"]]
-  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"ubicacion":"local","driveUrl":"https://drive.example.invalid/archivo"}
+  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":3,"precio_unitario":"15000","rodado":""}],"driveUrl":"https://drive.example.invalid/archivo","ubicacion":"local"}
 > JuanPablo toca fprov_ok
   .. responde el boton (con id) ""
   -> 301 [HTML] "✅ <b>2 producto(s)</b> guardados en la hoja <b>COMPRAS</b>. Revisalos y pasalos al stock cuando quieras.\n💾 <a href=\"https://drive.example.invalid/archivo\">Ver factura en Drive</a>"
      [["🏠 Menú|main_menu"]]
   sesion: "" {}
   [COMPRAS]
-    {"fecha":"15-06-2026 12:14:50","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:14:50","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:15:05","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:15:05","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:15:20","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"local","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:15:20","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"local","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:14:53","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:14:53","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"galpon","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:15:08","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:15:08","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:15:23","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"local","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:15:23","tipo":"accesorio","marca":"Bell","modelo":"Casco","cantidad":"3","precio_unitario":"15000","ubicacion":"local","foto_drive":"https://drive.example.invalid/archivo","estado":"pendiente"}

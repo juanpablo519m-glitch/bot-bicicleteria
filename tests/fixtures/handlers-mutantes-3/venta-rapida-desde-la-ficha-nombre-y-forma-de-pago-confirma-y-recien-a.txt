@@ -16,8 +16,8 @@
      (sin botones)
   sesion: "VRAP_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000}
 > Empleado dice "Juan Perez, Efectivo, 3 cuotas"
-  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Sport\n👤 Juan Perez\n💰 $15.000 — Efectivo, 3 cuotas"
-     [["✅ Confirmar|vrap_ok_A01","❌ Cancelar|main_menu"]]
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Sport\n👤 Juan Perez\n💰 $15.000 — Efectivo, 3 cuotas\n📦 Bajo 1 del stock: n.º A01."
+     [["✅ Confirmar|vrap_ok","❌ Cancelar|main_menu"]]
   sesion: "VRAP_CONF" {"numero_serie":"A01","descripcion":"Bell Casco Sport","precio":15000,"nombre":"Juan Perez","forma_pago":"Efectivo, 3 cuotas"}
   [STOCK]
     {"tipo":"bicicleta","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":2,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"color":"Negro"}
@@ -43,8 +43,8 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "VRAP_DATA" {"numero_serie":"B02","descripcion":"Giant Talon R29 TM Rojo","precio":0}
 > Empleado dice "Beto, Debito"
-  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Giant Talon R29 TM Rojo\n👤 Beto\n💰 sin precio — Debito"
-     [["✅ Confirmar|vrap_ok_B02","❌ Cancelar|main_menu"]]
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Giant Talon R29 TM Rojo\n👤 Beto\n💰 sin precio — Debito\n📦 Bajo 1 del stock: n.º B02."
+     [["✅ Confirmar|vrap_ok","❌ Cancelar|main_menu"]]
   sesion: "VRAP_CONF" {"numero_serie":"B02","descripcion":"Giant Talon R29 TM Rojo","precio":0,"nombre":"Beto","forma_pago":"Debito"}
 > Empleado toca vrap_ok_B02
   .. responde el boton (con id) ""
@@ -57,8 +57,8 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "VRAP_DATA" {"numero_serie":"B04","descripcion":"Trek Loki","precio":412500}
 > Empleado dice "Carla, Efectivo"
-  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Trek Loki\n👤 Carla\n💰 $412.500 — Efectivo"
-     [["✅ Confirmar|vrap_ok_B04","❌ Cancelar|main_menu"]]
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Trek Loki\n👤 Carla\n💰 $412.500 — Efectivo\n📦 Bajo 1 del stock: n.º B04."
+     [["✅ Confirmar|vrap_ok","❌ Cancelar|main_menu"]]
   sesion: "VRAP_CONF" {"numero_serie":"B04","descripcion":"Trek Loki","precio":412500,"nombre":"Carla","forma_pago":"Efectivo"}
 > Empleado toca vrap_ok_B04
   .. responde el boton (con id) ""
@@ -71,8 +71,8 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "VRAP_DATA" {"numero_serie":"A02","descripcion":"Bell Casco Pro","precio":0}
 > Empleado dice "Dora, Efectivo"
-  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Pro\n👤 Dora\n💰 sin precio — Efectivo"
-     [["✅ Confirmar|vrap_ok_A02","❌ Cancelar|main_menu"]]
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Bell Casco Pro\n👤 Dora\n💰 sin precio — Efectivo\n📦 Bajo 1 del stock: n.º A02."
+     [["✅ Confirmar|vrap_ok","❌ Cancelar|main_menu"]]
   sesion: "VRAP_CONF" {"numero_serie":"A02","descripcion":"Bell Casco Pro","precio":0,"nombre":"Dora","forma_pago":"Efectivo"}
 > Empleado toca vrap_ok_A02
   .. responde el boton (con id) ""
@@ -85,8 +85,8 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "VRAP_DATA" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris","precio":300000}
 > Empleado dice "Eli, Efectivo"
-  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Raleigh Cuadro 29 R29 TXL Gris\n👤 Eli\n💰 $300.000 — Efectivo"
-     [["✅ Confirmar|vrap_ok_C01","❌ Cancelar|main_menu"]]
+  -> 302 [HTML] "⚡ <b>Confirmar venta rápida:</b>\n\n📦 Raleigh Cuadro 29 R29 TXL Gris\n👤 Eli\n💰 $300.000 — Efectivo\n📦 Bajo 1 del stock: n.º C01."
+     [["✅ Confirmar|vrap_ok","❌ Cancelar|main_menu"]]
   sesion: "VRAP_CONF" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris","precio":300000,"nombre":"Eli","forma_pago":"Efectivo"}
 > Empleado toca vrap_ok_C01
   .. responde el boton (con id) ""

@@ -99,6 +99,11 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "ADM_USER" {}
 > JuanPablo dice "9003, Nueva Admin, administrador"
+  -> 301 [HTML] "❓ ¿Le doy acceso al bot a <b>Nueva Admin</b> (ID 9003) como <b>administrador</b>?"
+     [["✅ Sí, darle acceso|useralta_ok","↩️ No, volver|main_menu"]]
+  sesion: "ADM_USER_CONF" {"alta":{"id":"9003","nombre":"Nueva Admin","rol":"administrador"}}
+> JuanPablo toca useralta_ok
+  .. responde el boton (con id) ""
   -> 301 [HTML] "✅ Usuario Nueva Admin (administrador) agregado."
      [["⚙️ Admin|admin"]]
   sesion: "" {}
@@ -108,7 +113,7 @@
     {"telegram_id":304,"nombre":"Aprobadora","rol":"aprobador","activo":"TRUE"}
     {"telegram_id":302,"nombre":"Empleado","rol":"operador","activo":"TRUE"}
     {"nombre":"Fila sin id","rol":"administrador","activo":"TRUE"}
-    {"telegram_id":"9003","nombre":"Nueva Admin","rol":"administrador","activo":"TRUE","fecha_alta":"15-06-2026 12:16:26"}
+    {"telegram_id":"9003","nombre":"Nueva Admin","rol":"administrador","activo":"TRUE","fecha_alta":"15-06-2026 12:16:29"}
 > JuanPablo toca adm_reload
   .. responde el boton (con id) ""
   -> 301 [HTML] "🔄 Recargando datos..."

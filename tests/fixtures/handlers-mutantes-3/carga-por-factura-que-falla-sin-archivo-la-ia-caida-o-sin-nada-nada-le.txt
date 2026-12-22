@@ -13,7 +13,7 @@
      (sin botones)
   -> 301 [HTML] "❌ Error al obtener el archivo."
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -26,7 +26,7 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ Error IA: Groq caido\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -40,7 +40,7 @@
   .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":4000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -54,7 +54,7 @@
   .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":4000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -67,7 +67,7 @@
   .. groq chat/completions {"model":"qwen/qwen3.8-27b","max_tokens":4000,"mensaje":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/jpeg;base64,YXJjaGl2bw=="}},{"type":"text","text":"Analizá esta factura de proveedor. Extraé TODOS los productos/artículos. Devolvé SOLO un JSON array sin markdown ni texto extra: [{\"tipo\":\"bicicleta\",\"marca\":\"\",\"modelo\":\"\",\"cantidad\":1,\"precio_unitario\":\"0\",\"rodado\":\"\"}]. Tipos: bicicleta, cuadro, accesorio, otro. rodado: número para bicis/cuadros (ej 26, 29), vacío para accesorios."}]}]}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -80,7 +80,7 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."

@@ -26,7 +26,7 @@ sim.correr([
     pasaUnMinuto();
     const a1 = persona('administrador'), a2 = persona('administrador'), op = persona('operador'), A = como(a1), B = como(a2), O = como(op);
     await sim.planilla({ USUARIOS: [a1, a2, op], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], MOVIMIENTOS_PENDIENTES: [mov({ id_movimiento: 'MOV-R3', tipo: 'salida', numero_serie: 'A01', id_producto: 'A01', cantidad: 2, telegram_id_operador: op.telegram_id })], HISTORIAL: [] });
-    await conConsola(() => conAxios(fallaPut(deHoja('MOVIMIENTOS_PENDIENTES')), async () => { await B.toca('rej_MOV-R3'); await B.dice('no corresponde'); }));
+    await conConsola(() => conAxios(fallaPut(deHoja('MOVIMIENTOS_PENDIENTES')), async () => { await B.toca('rej_MOV-R3'); await B.dice('no corresponde'); await B.toca('rejok'); }));
     assert.match(B.texto(), /No pude marcar el movimiento <b>MOV-R3<\/b> como rechazado \(Google no contestó\): sigue pendiente y no le avisé a nadie\. Rechazalo de nuevo\./);
     assert.deepStrictEqual(O.recibidos(), [], 'el operador no se entera de un rechazo que no quedo');
     assert.deepStrictEqual([movs()[0].estado, historial().length, (sesionDe(a2) || {}).estado], ['pendiente', 0, '']);
@@ -35,7 +35,7 @@ sim.correr([
     assert.deepStrictEqual([stockDe('A01'), movs()[0].estado], [3, 'aprobado']);
     // y el que si quedo: el operador se entera con el motivo
     await sim.planilla({ USUARIOS: [a1, op], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], MOVIMIENTOS_PENDIENTES: [mov({ id_movimiento: 'MOV-R3b', tipo: 'salida', numero_serie: 'A01', id_producto: 'A01', telegram_id_operador: op.telegram_id })], HISTORIAL: [] });
-    await A.toca('rej_MOV-R3b'); await A.dice('mal cargado');
+    await A.toca('rej_MOV-R3b'); await A.dice('mal cargado'); await A.toca('rejok');
     assert.match(A.texto(), /Movimiento <b>MOV-R3b<\/b> rechazado\./);
     assert.match(O.texto(), /fue rechazado por .*\nMotivo: mal cargado/);
     // un motivo para un movimiento que ya no esta
@@ -211,7 +211,7 @@ sim.correr([
     assert.deepStrictEqual(A.botones(), ['rej_MOV-P7', 'pendientes', 'main_menu']);
     await A.toca('rej_MOV-P7');
     assert.strictEqual(A.texto(), 'Motivo del rechazo:');
-    await A.dice('el producto no existe');
+    await A.dice('el producto no existe'); await A.toca('rejok');
     assert.strictEqual(A.texto(), '❌ Movimiento <b>MOV-P7</b> rechazado.\n(Estaba a medio aprobar, pero su producto <b>X9</b> ya no está en STOCK: no había stock que deshacer.)');
     assert.deepStrictEqual([movs()[0].estado, O.texto()], ['rechazado', '❌ Tu movimiento <b>MOV-P7</b> fue rechazado por ' + a1.nombre + '.\nMotivo: el producto no existe']);
     await A.toca('rej_MOV-P7b');   // se puede terminar (stock 5 = antes): se revisa, no se rechaza

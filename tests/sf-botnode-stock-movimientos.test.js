@@ -1,20 +1,20 @@
 'use strict';
-// lib/stock-movimientos.js: lo que dejaba escapar la mutacion (Stryker, 07/12/2026). productoReal pone en el cache lo que dice la planilla SOBRE EL MISMO objeto del
+// lib/stock-movimientos.js: lo que dejaba escapar la mutacion (Stryker, 07/12/2026). leerProducto pone en el cache lo que dice la planilla SOBRE EL MISMO objeto del
 // producto: los campos que la planilla ya no tiene se sacan, y los que tiene se actualizan sin cambiarles el lugar (el objeto que otro ya tenia en la mano sigue siendo
 // el mismo, con sus campos en el mismo orden).
 // Planilla de mentira (tests/simulador.js); todo inventado. Correr desde bot-node:  node tests/correr.js sf-botnode-stock-movimientos
 const { sim, assert, cache, acc, persona } = require('./ayudas');
-const { productoReal, enFila } = require('../lib/stock-movimientos');
+const { leerProducto, enFila } = require('../lib/stock-movimientos');
 
 sim.correr([
-  ['productoReal: el producto del cache se actualiza en su lugar (mismo objeto, mismo orden de campos), con lo de la planilla, y sin los campos que la planilla ya no tiene', async () => {
+  ['leerProducto: el producto del cache se actualiza en su lugar (mismo objeto, mismo orden de campos), con lo de la planilla, y sin los campos que la planilla ya no tiene', async () => {
     await sim.planilla({ USUARIOS: [persona('administrador')], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], MOVIMIENTOS_PENDIENTES: [], HISTORIAL: [] });
     const viejo = Object.fromEntries(Object.entries(cache.stock[0]).reverse());   // (los mismos campos, en otro orden)
     viejo.stock_actual = '99';
     viejo.id_operacion = 'OP-vieja';   // (una columna que la planilla ya no tiene)
     cache.stock[0] = viejo;
     const ordenViejo = Object.keys(viejo).filter(k => k !== 'id_operacion');
-    const p = await productoReal('A01');
+    const { p } = await leerProducto('A01');
     assert.strictEqual(p, viejo, 'es el MISMO objeto del cache');
     assert.strictEqual(p.stock_actual, '5', 'con lo que dice la planilla');
     assert.ok(!('id_operacion' in p), 'sin el campo que la planilla ya no tiene');

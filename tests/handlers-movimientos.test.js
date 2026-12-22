@@ -70,7 +70,7 @@ sim.correr([
     await j.toca(`rej_${idMov}`);
     assert.strictEqual(j.texto(), 'Motivo del rechazo:');
     assert.strictEqual(movs()[0].estado, 'pendiente', 'hasta que escribe el motivo, sigue pendiente');
-    await j.dice('el proveedor no lo mando');
+    await j.dice('el proveedor no lo mando'); await j.toca('rejok');
     assert.match(j.texto(), new RegExp(`Movimiento <b>${idMov}</b> rechazado`));
     assert.strictEqual(porSerie().B01, undefined, 'el producto nuevo rechazado no queda en STOCK con stock 0 (auditoria 24/11)');
     assert.deepStrictEqual([movs()[0].estado, movs()[0].motivo_rechazo, movs()[0].nombre_aprobador], ['rechazado', 'el proveedor no lo mando', e.jp.nombre]);
@@ -96,7 +96,7 @@ sim.correr([
     await a.toca('apr_MOV-1');
     assert.strictEqual(stockDe('B01'), 3);
     await a.toca('rej_MOV-2');
-    await a.dice('no corresponde');
+    await a.dice('no corresponde'); await a.toca('rejok');
     assert.strictEqual(stockDe('B01'), 3);
     assert.deepStrictEqual(movs().map(m => m.estado), ['aprobado', 'rechazado']);
   }],
@@ -168,7 +168,7 @@ sim.correr([
     await sim.planilla({ USUARIOS: [jp, jp2, jp3], STOCK: [bici({ tipo: 'accesorio' })], MOVIMIENTOS_PENDIENTES: [mov({ id_movimiento: 'M1' }), mov({ id_movimiento: 'M2' })],
       SESIONES: [sesion(jp, 'WAIT_REJ', { movId: 'M1' }), sesion(jp3, 'WAIT_REJ', { movId: 'NO-HAY' })] });
     await k.toca('apr_M1');
-    await j.dice('tarde');
+    await j.dice('tarde'); await j.toca('rejok');
     assert.match(j.texto(), /ya fue aprobado por/);
     assert.strictEqual(movs()[0].estado, 'aprobado');
     await z.dice('no importa');
@@ -180,10 +180,10 @@ sim.correr([
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici()], MOVIMIENTOS_PENDIENTES: [mov({ id_movimiento: 'M1', telegram_id_operador: '' }), mov({ id_movimiento: 'M2', telegram_id_operador: '' })] });
     await j.toca('rej_M1');
-    await j.dice('no');
-    assert.strictEqual(j.recibidos().length, 2, '"Motivo del rechazo" y la confirmacion: ningun aviso a un operador inexistente');
+    await j.dice('no va'); await j.toca('rejok');
+    assert.strictEqual(j.recibidos().length, 3, '"Motivo del rechazo", ¿lo rechazo por...? y la confirmacion: ningun aviso a un operador inexistente');
     await j.toca('apr_M2');
-    assert.strictEqual(j.recibidos().length, 3);
+    assert.strictEqual(j.recibidos().length, 4);
   }],
 
   ['"Pendientes": sin nada lo dice; con mas de 5 muestra 5 movimientos y 5 facturas y cuenta cuantos faltan', async () => {

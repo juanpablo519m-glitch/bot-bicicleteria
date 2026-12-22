@@ -40,8 +40,8 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "FACT_DATA" {}
 > JuanPablo dice "Perez, Ana, Calle 1, 2012345678, B, Casco, 1000"
-  -> 301 [HTML] "El tipo debe ser A, B o C. Reintentá."
-     (sin botones)
+  -> 301 [HTML] "🤔 No entiendo el DNI o CUIT «Calle 1». <b>No guardé nada.</b>\n\nPara seguir, escribilos de nuevo: <code>Nombre, Domicilio, DNI/CUIT, Tipo, Descripción, Precio</code>"
+     [["❌ Cancelar|main_menu"]]
   sesion: "FACT_DATA" {}
 > JuanPablo toca factura
   .. responde el boton (con id) ""

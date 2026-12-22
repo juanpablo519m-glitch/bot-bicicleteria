@@ -16,13 +16,13 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 # una opcion sin message
 > JuanPablo toca fact_prov
   .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
      [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -35,13 +35,13 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 # sin corchetes
 > JuanPablo toca fact_prov
   .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
      [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -54,13 +54,13 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 # solo abre
 > JuanPablo toca fact_prov
   .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
      [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -73,13 +73,13 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 # solo cierra
 > JuanPablo toca fact_prov
   .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
      [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -92,13 +92,13 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 # el corchete en la posicion 1
 > JuanPablo toca fact_prov
   .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>Carga por factura de proveedor</b>\n¿Cómo querés cargar los productos?"
      [["📷 Foto / PDF|fact_prov_foto","✏️ Escribir manualmente|fact_prov_texto"],["❌ Cancelar|main_menu"]]
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
 > JuanPablo toca fact_prov_foto
   .. responde el boton (con id) ""
   -> 301 [HTML] "📷 <b>Carga por foto/PDF</b>\nMandame una foto o PDF de la factura. La IA detectará los productos automáticamente."
@@ -129,7 +129,7 @@
   .. getFile {"file_id":"F"}
   -> 301 [HTML] "❌ No pude detectar productos. Intentá con una foto más nítida.\n\n💾 <a href=\"https://drive.example.invalid/archivo\">Factura guardada en Drive</a>"
      (sin botones)
-  sesion: "" {}
+  sesion: "FACT_PROV_WAIT" {}
   [COMPRAS]
   [STOCK]
     {"tipo":"bicicleta","marca":"Giant","modelo":"Atlas","numero_serie":"B04","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","color":"Azul"}

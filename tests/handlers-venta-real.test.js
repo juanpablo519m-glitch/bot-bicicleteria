@@ -94,7 +94,7 @@ sim.correr([
     await dudosa();
     sim.hojas.STOCK.splice(1, 1);
     await A.toca('vver_A01');
-    assert.match(A.texto(), /\n📦 <b>A01<\/b> ya no está en STOCK \(lo acabo de leer\): no hay stock que bajar\.\n/);
+    assert.match(A.texto(), /\n📦 No encuentro su fila en STOCK: le pudieron cambiar la serie u otro dato, o la borraron\. Antes de cerrarla mirá en la planilla cuánto dice su stock\.\n/);
     assert.deepStrictEqual(A.botones().map(b => b.slice(0, 7)), ['vdec_c_', 'main_me']);
     // un admin que vende: su propio aviso trae el boton
     await base(op, a1, { SESIONES: [sesion(a1, 'VRAP_CONF', { numero_serie: 'A01', descripcion: 'Casco', nombre: 'Ana', forma_pago: 'Efectivo', precio: 15000 })] });

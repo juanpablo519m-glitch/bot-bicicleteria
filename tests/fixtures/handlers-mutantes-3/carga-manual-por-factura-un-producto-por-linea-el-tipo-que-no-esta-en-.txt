@@ -12,7 +12,16 @@
   -> 301 [HTML] "❌ No pude leer los productos. Revisá el formato:\n<code>Tipo, Marca, Modelo, Cantidad, Precio, Rodado</code>\nUn producto por línea."
      (sin botones)
   sesion: "FACT_PROV_TEXT" {}
-> JuanPablo dice "bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26\naccesorio, Bell, Casco Nutcase, 3, 15000,\nGiant, Talon, 1, 200000, 29\nTrek, Marlin, descripcion larga, 1, 250000, 27.5\nsolo, dos\nVenzo, Loki, , \n\notro, Caja, Chica, x, , \nCUADRO, Raleigh, Cuadro 29, 2, 90,5, 29"
+> JuanPablo dice "bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26\naccesorio, Bell, Casco Nutcase, 3, 15000,\nGiant, Talon, 1, 200000, 29\nbicicleta, Trek, Marlin, descripcion larga, 1, 250000, 27.5\nsolo, dos\nVenzo, Loki, , \n\notro, Caja, Chica, x, , \nCUADRO, Raleigh, Cuadro 29, 2, 90,5, 29"
+  -> 301 [HTML] "❌ <b>Hay 4 renglón(es) que no me cierran:</b>\n\n• bicicleta, Trek, Marlin, descripcion larga, 1, 250000, 27.5\n   👉 «descripcion larga» no tiene dónde ir y no se guarda: lo leí como 1 u. x $250000, rodado 27.5\n\n• solo, dos\n   👉 le faltan datos\n\n• Venzo, Loki, ,\n   👉 no tiene precio: lo leí como 1 u. x $0\n\n• otro, Caja, Chica, x, ,\n   👉 no tiene precio: lo leí como 1 u. x $0\n\nCorregilos y mandame la lista completa de nuevo:\n<code>Tipo, Marca, Modelo, Cantidad, Precio, Rodado</code>"
+     [["❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_TEXT" {}
+> JuanPablo dice "bicicleta, Raleigh, Scout 2.0, 2, 150.000, 26\naccesorio, Bell, Casco Nutcase, 3, 15000,\nGiant, Talon, 1, 200000, 29\nbicicleta, Trek, Marlin, descripcion larga, 1, 250000, 27.5\nVenzo, Loki, , \n\notro, Caja, Chica, x, , \nCUADRO, Raleigh, Cuadro 29, 2, 90,5, 29"
+  -> 301 [HTML] "❓ <b>Hay 3 renglón(es) que no me cierran:</b>\n\n• bicicleta, Trek, Marlin, descripcion larga, 1, 250000, 27.5\n   👉 «descripcion larga» no tiene dónde ir y no se guarda: lo leí como 1 u. x $250000, rodado 27.5\n\n• Venzo, Loki, ,\n   👉 no tiene precio: lo leí como 1 u. x $0\n\n• otro, Caja, Chica, x, ,\n   👉 no tiene precio: lo leí como 1 u. x $0\n\nSi están bien así, tocá el botón. Si no, corregilos y mandame la lista completa de nuevo."
+     [["✅ Están bien así|fprov_igual","❌ Cancelar|main_menu"]]
+  sesion: "FACT_PROV_DUDA" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco Nutcase","cantidad":3,"precio_unitario":"15000","rodado":""},{"tipo":"bicicleta","marca":"Giant","modelo":"Talon","cantidad":1,"precio_unitario":"200000","rodado":"29"},{"tipo":"bicicleta","marca":"Trek","modelo":"Marlin","cantidad":1,"precio_unitario":"250000","rodado":"27.5"},{"tipo":"bicicleta","marca":"Venzo","modelo":"Loki","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"otro","marca":"Caja","modelo":"Chica","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","cantidad":2,"precio_unitario":"90,5","rodado":"29"}]}
+> JuanPablo toca fprov_igual
+  .. responde el boton (con id) ""
   -> 301 [HTML] "📦 <b>7 producto(s) a cargar:</b>\n\n1. <b>Raleigh Scout 2.0</b> (bicicleta) R26\n   2u × $150000\n\n2. <b>Bell Casco Nutcase</b> (accesorio)\n   3u × $15000\n\n3. <b>Giant Talon</b> (bicicleta) R29\n   1u × $200000\n\n4. <b>Trek Marlin</b> (bicicleta) R27.5\n   1u × $250000\n\n5. <b>Venzo Loki</b> (bicicleta)\n   1u × $0\n\n6. <b>Caja Chica</b> (otro)\n   1u × $0\n\n7. <b>Raleigh Cuadro 29</b> (cuadro) R29\n   2u × $90,5\n\n¿Dónde ingresan estos productos?"
      [["🏪 Local|fprov_local","🏭 Galpón|fprov_galpon"],["❌ Cancelar|main_menu"]]
   sesion: "FACT_PROV_UBIC" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco Nutcase","cantidad":3,"precio_unitario":"15000","rodado":""},{"tipo":"bicicleta","marca":"Giant","modelo":"Talon","cantidad":1,"precio_unitario":"200000","rodado":"29"},{"tipo":"bicicleta","marca":"Trek","modelo":"Marlin","cantidad":1,"precio_unitario":"250000","rodado":"27.5"},{"tipo":"bicicleta","marca":"Venzo","modelo":"Loki","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"otro","marca":"Caja","modelo":"Chica","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","cantidad":2,"precio_unitario":"90,5","rodado":"29"}],"driveUrl":null}
@@ -20,20 +29,20 @@
   .. responde el boton (con id) ""
   -> 301 [HTML] "✅ <b>Confirmar carga en local:</b>\n\n1. Raleigh Scout 2.0 × 2\n2. Bell Casco Nutcase × 3\n3. Giant Talon × 1\n4. Trek Marlin × 1\n5. Venzo Loki × 1\n6. Caja Chica × 1\n7. Raleigh Cuadro 29 × 2\n\n¿Guardamos en la hoja de Compras para revisión?"
      [["✅ Guardar en Compras|fprov_ok","❌ Cancelar|main_menu"]]
-  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco Nutcase","cantidad":3,"precio_unitario":"15000","rodado":""},{"tipo":"bicicleta","marca":"Giant","modelo":"Talon","cantidad":1,"precio_unitario":"200000","rodado":"29"},{"tipo":"bicicleta","marca":"Trek","modelo":"Marlin","cantidad":1,"precio_unitario":"250000","rodado":"27.5"},{"tipo":"bicicleta","marca":"Venzo","modelo":"Loki","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"otro","marca":"Caja","modelo":"Chica","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","cantidad":2,"precio_unitario":"90,5","rodado":"29"}],"ubicacion":"local","driveUrl":null}
+  sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":2,"precio_unitario":"150000","rodado":"26"},{"tipo":"accesorio","marca":"Bell","modelo":"Casco Nutcase","cantidad":3,"precio_unitario":"15000","rodado":""},{"tipo":"bicicleta","marca":"Giant","modelo":"Talon","cantidad":1,"precio_unitario":"200000","rodado":"29"},{"tipo":"bicicleta","marca":"Trek","modelo":"Marlin","cantidad":1,"precio_unitario":"250000","rodado":"27.5"},{"tipo":"bicicleta","marca":"Venzo","modelo":"Loki","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"otro","marca":"Caja","modelo":"Chica","cantidad":1,"precio_unitario":"0","rodado":""},{"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","cantidad":2,"precio_unitario":"90,5","rodado":"29"}],"driveUrl":null,"ubicacion":"local"}
 > JuanPablo toca fprov_ok
   .. responde el boton (con id) ""
   -> 301 [HTML] "✅ <b>7 producto(s)</b> guardados en la hoja <b>COMPRAS</b>. Revisalos y pasalos al stock cuando quieras."
      [["🏠 Menú|main_menu"]]
   sesion: "" {}
   [COMPRAS]
-    {"fecha":"15-06-2026 12:18:25","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:18:25","tipo":"accesorio","marca":"Bell","modelo":"Casco Nutcase","cantidad":"3","precio_unitario":"15000","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:18:25","tipo":"bicicleta","marca":"Giant","modelo":"Talon","cantidad":"1","precio_unitario":"200000","rodado":"29","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:18:25","tipo":"bicicleta","marca":"Trek","modelo":"Marlin","cantidad":"1","precio_unitario":"250000","rodado":"27.5","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:18:25","tipo":"bicicleta","marca":"Venzo","modelo":"Loki","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:18:25","tipo":"otro","marca":"Caja","modelo":"Chica","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:18:25","tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","cantidad":"2","precio_unitario":"90,5","rodado":"29","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:34","tipo":"bicicleta","marca":"Raleigh","modelo":"Scout 2.0","cantidad":"2","precio_unitario":"150000","rodado":"26","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:34","tipo":"accesorio","marca":"Bell","modelo":"Casco Nutcase","cantidad":"3","precio_unitario":"15000","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:34","tipo":"bicicleta","marca":"Giant","modelo":"Talon","cantidad":"1","precio_unitario":"200000","rodado":"29","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:34","tipo":"bicicleta","marca":"Trek","modelo":"Marlin","cantidad":"1","precio_unitario":"250000","rodado":"27.5","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:34","tipo":"bicicleta","marca":"Venzo","modelo":"Loki","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:34","tipo":"otro","marca":"Caja","modelo":"Chica","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:34","tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","cantidad":"2","precio_unitario":"90,5","rodado":"29","ubicacion":"local","estado":"pendiente"}
 > JuanPablo toca fact_prov_texto
   .. responde el boton (con id) ""
   -> 301 [HTML] "✏️ <b>Carga manual</b>\nMandame los productos, <b>uno por línea</b>, con este formato:\n\n<code>Tipo, Marca, Modelo, Cantidad, Precio unitario, Rodado</code>\n\n<i>Tipos:</i> bicicleta, cuadro, accesorio, otro\n<i>Rodado:</i> número para bicis (26, 29), dejalo vacío para accesorios\n\n<i>Ejemplo:</i>\n<code>bicicleta, Raleigh, Scout 2.0, 2, 150000, 26\naccesorio, Bell, Casco Nutcase, 3, 15000,</code>"
@@ -49,8 +58,8 @@
      [["🏠 Menú|main_menu"]]
   sesion: "" {}
   [COMPRAS]
-    {"fecha":"15-06-2026 12:18:34","tipo":"otro","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
-    {"fecha":"15-06-2026 12:18:34","tipo":"bicicleta","marca":"Solo","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:43","tipo":"otro","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
+    {"fecha":"15-06-2026 12:18:43","tipo":"bicicleta","marca":"Solo","cantidad":"1","precio_unitario":"0","ubicacion":"local","estado":"pendiente"}
 > JuanPablo toca fprov_galpon
   .. responde el boton (con id) ""
   -> 301 [HTML] "✅ <b>Confirmar carga en galpon:</b>\n\n1. A B × 1\n\n¿Guardamos en la hoja de Compras para revisión?"
@@ -58,6 +67,8 @@
   sesion: "FACT_PROV_CONF" {"productos":[{"tipo":"otro","marca":"A","modelo":"B","cantidad":1,"precio_unitario":"1","rodado":""}],"ubicacion":"galpon","driveUrl":null}
 > JuanPablo toca fprov_galpon
   .. responde el boton (con id) ""
+  -> 301 [HTML] "⚠️ Esa carga ya está cerrada (se guardó, se canceló o abriste otra): no toqué nada. Si falta algo, cargalo en una carga nueva."
+     [["📦 Cargar factura|fact_prov","🏠 Menú|main_menu"]]
   sesion: (ninguna)
 > JuanPablo toca fprov_ok
   .. responde el boton (con id) ""

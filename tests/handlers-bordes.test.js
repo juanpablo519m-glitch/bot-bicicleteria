@@ -77,7 +77,7 @@ sim.correr([
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], STOCK: [...huecos(), bici({ numero_serie: 'B01' }), bici({ numero_serie: 'BX', modelo: 'Raro' })] });
     await j.toca('movimiento', 'mov_nuevo');
-    await j.dice(', Raleigh, 7.0, 300000, 1, 29, 17, Negro, , 1, Compra');       // tipo vacio: serie "P01"
+    await j.dice('otro, Raleigh, 7.0, 300000, 1, 29, 17, Negro, , 1, Compra');       // ni bici ni cuadro ni accesorio: serie "P01"
     assert.match(j.texto(), /Serie: <b>P01<\/b> \(auto\)/);
     await j.toca('movnew_ok');
     assert.ok(porSerie().P01);
@@ -86,11 +86,11 @@ sim.correr([
     assert.match(j.texto(), /Serie: <b>B02<\/b> \(auto\)/, 'B01 existe y "BX" no es un numero: sigue B02');
     // un nuevo producto sin nada (marca, modelo, talle, color) con la serie de uno vacio igual: coincide
     await j.toca('movimiento', 'mov_nuevo');
-    await j.dice('accesorio, , , , 1, , , , N2, 1, ref');
+    await j.dice('accesorio, , , 0, 1, , , , N2, 1, ref');
     assert.match(j.texto(), /Ya existe este producto en stock/);
     assert.doesNotMatch(j.texto(), /undefined/);
     await j.toca('movimiento', 'mov_nuevo');
-    await j.dice('accesorio, Otra, Cosa, , 1, , , , N2, 1, ref');
+    await j.dice('accesorio, Otra, Cosa, 0, 1, , , , N2, 1, ref');
     assert.match(j.texto(), /ya existe pero corresponde a otro producto \( \)/);
     assert.strictEqual(sim.filas('STOCK').filter(f => f.numero_serie === 'N2').length, 1);
   }],
@@ -121,9 +121,9 @@ sim.correr([
     assert.match(j.texto(), /La cantidad del movimiento <b>M1<\/b> es "<code>x<\/code>": tiene que ser un número entero mayor a 0/);
     assert.strictEqual(sim.filas('MOVIMIENTOS_PENDIENTES')[0].estado, 'pendiente');
     await j.toca('rej_M2');
-    await j.dice('sin datos');
+    await j.dice('sin datos'); await j.toca('rejok');
     assert.deepStrictEqual(sim.filas('HISTORIAL').map(h => [h.id_movimiento, h.estado, h.tipo, h.nombre_operador, h.motivo_rechazo]), [['M2', 'rechazado', '', '', 'sin datos']]);
-    assert.strictEqual(j.recibidos().length, 3, 'el aviso de la cantidad, "Motivo del rechazo" y rechazado');
+    assert.strictEqual(j.recibidos().length, 4, 'el aviso de la cantidad, "Motivo del rechazo", ¿lo rechazo por...? y rechazado');
   }],
 
   ['una factura pendiente sin fecha se muestra sin romper (la fecha vacia)', async () => {
@@ -144,12 +144,15 @@ sim.correr([
     assert.match(j.texto(), /Stock: 5 productos/);
   }],
 
-  ['CARGA MANUAL por factura con datos a medias: sin marca ni modelo, con un precio que es solo un punto', async () => {
+  ['CARGA MANUAL por factura con datos a medias: sin marca ni modelo, y sin precio (un precio que es solo un punto no se entiende)', async () => {
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], COMPRAS: [] });
     await j.toca('fact_prov', 'fact_prov_texto');
     await j.dice('accesorio, , , 2, ., ');
-    assert.match(j.texto(), /1\. <b> <\/b> \(accesorio\)\n   2u × \$0/);
+    assert.match(j.texto(), /👉 no entendí el precio \./);
+    await j.dice('accesorio, , , 2, , ');
+    await j.toca('fprov_igual');
+    assert.match(j.texto(), /1\. <b><\/b> \(accesorio\)\n   2u × \$0/);
     await j.toca('fprov_local', 'fprov_ok');
     assert.deepStrictEqual(sim.filas('COMPRAS').map(c => [c.tipo, c.marca, c.modelo, String(c.cantidad), String(c.precio_unitario)]), [['accesorio', '', '', '2', '0']]);
   }],
@@ -249,18 +252,18 @@ sim.correr([
     assert.match(j.texto(), /Precio: \$500$/);
   }],
 
-  ['VENTAS sobre productos a medio llenar: con stock y estado vacio queda "disponible"; el boton de confirmar sin sesion con serie usa el del boton; sin ninguna serie no vende a un producto "vacio"', async () => {
+  ['VENTAS sobre productos a medio llenar: con stock y estado vacio queda "disponible"; la venta abierta sin serie no vende nada; sin ninguna serie no vende a un producto "vacio"', async () => {
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici({ numero_serie: 'B01', stock_actual: 2, estado_unidad: '' }), acc({ numero_serie: 'A01', stock_actual: 3 })], FACTURAS: [], VENTAS_BICICLETAS: [], VENTAS_ACCESORIOS: [] });
     await j.toca('vender_B01');
-    await j.dice('Ana, Calle 1, 12345678, B, 100, Efectivo');
+    await j.dice('Ana, Calle 1, 12345678, B, 280000, Efectivo');
     await j.toca('venta_ok_B01');
     assert.deepStrictEqual([stockDe('B01'), porSerie().B01.estado_unidad], [1, 'disponible']);
-    // venta rapida: la sesion sin numero de serie y el boton con serie
+    // venta rapida: la sesion sin numero de serie (el bot nunca la deja asi)
     await sim.planilla({ USUARIOS: [jp], STOCK: [acc({ numero_serie: 'A01', stock_actual: 3 })], VENTAS_ACCESORIOS: [], SESIONES: [sesion(jp, 'VRAP_CONF', { descripcion: 'Casco', nombre: 'Ana', forma_pago: 'Efectivo', precio: 0 })] });
     await j.toca('vrap_ok_A01');
-    assert.strictEqual(stockDe('A01'), 2);
-    assert.strictEqual(sim.filas('VENTAS_ACCESORIOS').length, 1);
+    assert.strictEqual(stockDe('A01'), 3);
+    assert.strictEqual(sim.filas('VENTAS_ACCESORIOS').length, 0);
   }],
 
   ['el aviso a los admins al CREAR un producto y al pedir un movimiento no le llega a quien lo pidio ni a un admin inactivo (el aviso es de a uno, por orden)', async () => {

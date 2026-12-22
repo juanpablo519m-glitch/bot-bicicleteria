@@ -4,7 +4,7 @@
 //   P1 rechazo de otro admin mientras la aprobacion espera a Google; P2 rechazo de un movimiento que quedo a medio aprobar (ronda 3: se revisa); P3 venta del mismo producto mientras una aprobacion
 //   espera y despues falla (se RESTA lo sumado, no se pisa); P4 "3 Bell Casco Sport" baja 3 (y si no se entiende, pregunta); P5 marca y modelo como palabras enteras.
 // Planilla y Telegram de mentira (tests/simulador.js); todo inventado. Correr desde bot-node:  node tests/correr.js handlers-stock-fila
-const { sim, assert, axios, cache, processUpdate, persona, bici, acc, mov, sesion, porSerie, stockDe, sesionDe, como, todo, conAxios, conConsola } = require('./ayudas');
+const { sim, assert, axios, cache, processUpdate, persona, bici, acc, mov, sesion, porSerie, stockDe, sesionDe, como, todo, elDe, conAxios, conConsola } = require('./ayudas');
 const S = require('../lib/sheets');
 
 const movs = () => sim.filas('MOVIMIENTOS_PENDIENTES');
@@ -60,7 +60,7 @@ sim.correr([
     assert.match(B.texto(), /quedó a medio aprobar: no se puede rechazar así/);
     assert.deepStrictEqual(B.botones(), ['apr_MOV-42', 'pendientes', 'main_menu'], 'el boton es "Revisar de nuevo"');
     assert.strictEqual((sesionDe(a2) || {}).estado || '', '', 'ni siquiera le pide el motivo');
-    await C.dice('error mio');                                            // el motivo estaba escrito a medias: tampoco
+    await C.dice('error mio'); await C.toca('rejok');                                       // el motivo estaba escrito a medias: tampoco
     assert.match(C.texto(), /quedó a medio aprobar/);
     assert.deepStrictEqual([stockDe('A01'), movs()[0].estado, historial().length], [7, 'aprobando', 0]);
     await B.toca('apr_MOV-42');                                           // revisar: el stock ya esta en 5 + 2 -> solo lo cierra
@@ -146,6 +146,8 @@ sim.correr([
     pasaUnMinuto();
     await O.toca('venta_rapida', 'vr_bici');
     await O.dice('Ana, Raleigh M usada, 300000, Efectivo');
+    assert.match(O.texto(), /¿Cuál se lleva\?/, '"usada" no figura en STOCK: se pregunta cual es, no se baja la unica en silencio');
+    await O.toca(elDe(O, /B01/));
     await O.toca('vr_ok');
     assert.strictEqual(stockDe('B01'), 0);
     assert.match(O.texto(), /Raleigh M \(B01\) queda en 0\./);
@@ -251,28 +253,28 @@ sim.correr([
 
   ['rechazar un producto NUEVO cuya fila no se pudo sacar de STOCK: lo dice (queda con stock 0); y si el movimiento desaparece mientras el rechazo espera su turno, avisa', async () => {
     pasaUnMinuto();
-    const op = persona('operador'), a = persona('administrador'), o = como(op), A = como(a);
+    const op = persona('operador'), a = persona('administrador'), a2 = persona('administrador'), o = como(op), A = como(a);   // (a2: aprobar otro movimiento cierra el rechazo propio)
     await sim.planilla({ USUARIOS: [op, a], STOCK: [], MOVIMIENTOS_PENDIENTES: [], HISTORIAL: [] });
     await o.toca('movimiento', 'mov_nuevo');
     await o.dice('accesorio, Giant, Luz, 8000, 1, , , Negro, , 1, Compra');
     await o.toca('movnew_ok');
     const id = movs()[0].id_movimiento;
     const postOriginal = axios.post;
-    await conConsola(() => conAxios({ post: (u, b, op2) => (/values:batchClear/.test(u) ? Promise.reject(rechazo()) : postOriginal(u, b, op2)) }, async () => { await A.toca(`rej_${id}`); await A.dice('no'); }));
+    await conConsola(() => conAxios({ post: (u, b, op2) => (/values:batchClear/.test(u) ? Promise.reject(rechazo()) : postOriginal(u, b, op2)) }, async () => { await A.toca(`rej_${id}`); await A.dice('no va'); await A.toca('rejok'); }));
     assert.match(A.texto(), /rechazado\.\n⚠️ No pude sacar de STOCK la fila del producto nuevo <b>A01<\/b> \(queda con stock 0\): sacala a mano\./);
     assert.strictEqual(movs()[0].estado, 'rechazado');
     assert.ok(porSerie().A01);
     // el movimiento desaparece de la planilla (se recargo) mientras el rechazo espera
-    await sim.planilla({ USUARIOS: [a], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], MOVIMIENTOS_PENDIENTES: [mov({ id_movimiento: 'MOV-44', numero_serie: 'A01', id_producto: 'A01', cantidad: 2 }), mov({ id_movimiento: 'MOV-45', numero_serie: 'A01', id_producto: 'A01', cantidad: 1 })], HISTORIAL: [],
-      SESIONES: [sesion(a, 'WAIT_REJ', { movId: 'MOV-45' })] });
+    await sim.planilla({ USUARIOS: [a, a2], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], MOVIMIENTOS_PENDIENTES: [mov({ id_movimiento: 'MOV-44', numero_serie: 'A01', id_producto: 'A01', cantidad: 2 }), mov({ id_movimiento: 'MOV-45', numero_serie: 'A01', id_producto: 'A01', cantidad: 1 })], HISTORIAL: [],
+      SESIONES: [sesion(a2, 'WAIT_REJ_CONF', { movId: 'MOV-45', motivo: 'tarde' })] });
     const original = axios.put;
     let saco = false;
     await conAxios({ put: async (u, b, p) => { if (!saco && enHoja(u, 'STOCK')) { saco = true; await espera(80); cache.movimientos.splice(cache.movimientos.findIndex(m => m.id_movimiento === 'MOV-45'), 1); } return original(u, b, p); } }, async () => {
-      await Promise.all([processUpdate(sim.boton(a.telegram_id, 'apr_MOV-44')), (async () => { await sim.esperarQue(() => saco, "la aprobacion llego a escribir STOCK"); await processUpdate(sim.texto(a.telegram_id, 'tarde')); })()]);
+      await Promise.all([processUpdate(sim.boton(a.telegram_id, 'apr_MOV-44')), (async () => { await sim.esperarQue(() => saco, "la aprobacion llego a escribir STOCK"); await processUpdate(sim.boton(a2.telegram_id, 'rejok')); })()]);
       await sim.esperarRed();
     });
     assert.ok(saco);
-    assert.ok(todo(A).includes('Movimiento no encontrado.'));
+    assert.ok(todo(como(a2)).includes('Movimiento no encontrado.'));
   }],
 
   ['la serie AUTOMATICA no reutiliza una que ya figura en HISTORIAL: un producto nuevo rechazado (su fila se vacio) no devuelve su serie', async () => {
@@ -282,7 +284,7 @@ sim.correr([
     const nuevo = async () => { pasaUnMinuto(); await o.toca('movimiento', 'mov_nuevo'); await o.dice('bicicleta, Giant, Talon, 280000, 1, 29, M, Rojo, , 1, Compra'); return o.texto().match(/Serie: <b>(\w+)<\/b>/)[1]; };
     assert.strictEqual(await nuevo(), 'B02');
     await o.toca('movnew_ok');
-    await A.toca(`rej_${movs()[0].id_movimiento}`); await A.dice('no');
+    await A.toca(`rej_${movs()[0].id_movimiento}`); await A.dice('no va'); await A.toca('rejok');
     assert.strictEqual(porSerie().B02, undefined, 'se vacio la fila');
     assert.strictEqual(await nuevo(), 'B03', 'la B02 figura en HISTORIAL (rechazada): no se reutiliza');
     // y con una serie vieja que solo esta en HISTORIAL

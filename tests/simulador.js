@@ -106,6 +106,8 @@ function atender(metodo, url, body) {
   if (url.startsWith('https://api.telegram.org/bot')) {
     const api = url.split('/').pop();
     return responder(() => {
+      // (como el Telegram de verdad: con un boton de mas de 64 bytes el mensaje no sale)
+      if (api === 'sendMessage' && botonesDe(body).some(b => Buffer.byteLength(b || '') > 64)) throw Object.assign(new Error('400'), { response: { status: 400, data: { description: 'Bad Request: BUTTON_DATA_INVALID' } } });
       if (api === 'sendMessage') { telegram.enviados.push(body); return { ok: true, result: { message_id: telegram.enviados.length } }; }
       if (api === 'getFile') return { ok: true, result: { file_path: 'fotos/archivo.jpg' } };
       if (api === 'getWebhookInfo') return { ok: true, result: telegram.webhook || {} };
@@ -180,6 +182,15 @@ async function esperarQue(condicion, que, topeMs = 15000) {
 const lecturasDe = hoja => llamadas.filter(l => l.metodo === 'get' && decodeURIComponent(l.url).includes(`/values/${hoja}!`)).length;
 
 const { HEADERS, POR_POSICION, cache, state, refreshCache } = require('../lib/sheets');
+const { ESTADO_DE, estadoDeBoton, partir, marcar, conMarca } = require('../lib/boton-marca');
+const { filaDeSesion, datosDeSesion } = require('../lib/sesiones');
+const estadosConMarca = new Set(ESTADO_DE.map(([, estado]) => estado));
+/** Una sesion sembrada en una confirmacion lleva su marca, como la deja el bot (la ilegible, o la que ya la trae, queda igual). */
+const conSuMarca = o => {
+  let d;
+  try { d = JSON.parse(o.datos || '{}'); } catch { return o; }
+  return !estadosConMarca.has(o.estado) || !d || typeof d !== 'object' || Array.isArray(d) || d.carga ? o : { ...o, datos: JSON.stringify(conMarca(o.estado, d)) };
+};
 /** Las columnas que el bot lee por su posicion (stock_antes en T): [campo, indice] de esa hoja. */
 const porPosicion = nombre => Object.entries(POR_POSICION[nombre] || {});
 
@@ -190,7 +201,7 @@ async function planilla(datos) {
     const enc = HEADERS[nombre] || Object.keys(filas[0] || {});
     // (un titulo repetido, como en la planilla real: el dato va solo en la primera columna)
     const aFila = o => { const r = enc.map((h, i) => (o[h] === undefined || enc.indexOf(h) !== i ? '' : o[h])); for (const [c, i] of porPosicion(nombre)) if (o[c] !== undefined) r[i] = o[c]; return r; };
-    hojas[nombre] = [enc.slice(), ...filas.map(o => (Array.isArray(o) ? o : aFila(o)))];
+    hojas[nombre] = [enc.slice(), ...filas.map(o => (Array.isArray(o) ? o : aFila(nombre === 'SESIONES' ? conSuMarca(o) : o)))];
   }
   for (const n of [...Object.keys(HEADERS), 'CATALOGO_PROVEEDORES', 'VISTA_BICIS'])
     if (!hojas[n]) hojas[n] = [HEADERS[n] ? HEADERS[n].slice() : ['col']];
@@ -224,7 +235,33 @@ function filas(nombre) {
 let nUpdate = 100;
 const persona = uid => ({ id: Number(uid), first_name: 'Prueba' });
 const texto = (uid, text) => ({ update_id: ++nUpdate, message: { message_id: nUpdate, from: persona(uid), chat: { id: Number(uid) }, text } });
-const boton = (uid, data) => ({ update_id: ++nUpdate, callback_query: { id: 'cb' + nUpdate, from: persona(uid), message: { message_id: 1, chat: { id: Number(uid) } }, data } });
+const botonCrudo = (uid, data) => ({ update_id: ++nUpdate, callback_query: { id: 'cb' + nUpdate, from: persona(uid), message: { message_id: 1, chat: { id: Number(uid) } }, data } });
+// El boton que esa persona tiene EN PANTALLA: los que confirman llevan la marca de su carga (lib/boton-marca.js) y aca se piden por su nombre a secas ("vr_ok"). Es el de
+// la operacion sin terminar, el del ultimo mensaje que lo trajo o el de la sesion; si no hay ninguno (o ya viene con marca), tal cual. botonCrudo no busca nada.
+// (se resuelve cuando el bot lo LEE: varias pruebas arman de antemano toda la charla y la mandan despues)
+const boton = (uid, data) => {
+  const u = botonCrudo(uid, data);
+  let leido;
+  Object.defineProperty(u.callback_query, 'data', { enumerable: true, get: () => (leido = leido || enPantalla(String(uid), data)) });
+  return u;
+};
+const DE_OTRA = '000000';   // la marca de una carga que no es la abierta
+/** "vrap_ok_A02" con la venta de A01 abierta: ese boton es de otra carga. */
+const deOtraSerie = (data, d) => { const m = /^(?:vrap|venta)_ok_(.+)$/.exec(data); return !!m && !!d.numero_serie && m[1].trim() !== String(d.numero_serie).trim(); };
+function enPantalla(uid, data) {
+  const esEse = b => b !== undefined && partir(b).cb === data;
+  if (data === 'main_menu') return mensajesA(uid).flatMap(botonesDe).filter(esEse).pop() || data;   // (el Cancelar de una confirmacion lleva su marca)
+  if (!estadoDeBoton(data) || partir(data).marca) return data;
+  const fila = filaDeSesion(uid), { op } = datosDeSesion(fila);
+  if (op && esEse(op.boton)) return op.boton;
+  // (una confirmacion que la prueba dejo a mano, sin la pantalla del bot: se completa con su marca, y su boton es ese)
+  if (fila && fila.estado === estadoDeBoton(data) && !datosDeSesion(fila).carga) Object.assign(fila, conSuMarca(fila));
+  const { carga } = datosDeSesion(fila);
+  if (deOtraSerie(data, datosDeSesion(fila))) return marcar(data, DE_OTRA);
+  if (fila && fila.estado === estadoDeBoton(data) && carga) return marcar(data, carga);
+  const enviado = mensajesA(uid).flatMap(botonesDe).filter(esEse).pop();
+  return enviado || (carga ? marcar(data, carga) : data);
+}
 const mensaje = (uid, extra) => ({ update_id: ++nUpdate, message: { message_id: nUpdate, from: persona(uid), chat: { id: Number(uid) }, ...extra } });
 
 const mensajesA = uid => telegram.enviados.filter(m => String(m.chat_id) === String(uid));
@@ -248,5 +285,5 @@ function correr(pruebas) {
 
 module.exports = {
   hojas, llamadas, telegram, fallarLectura, columnasMax, demora, planilla, filas, esperarRed, esperarQue, lecturasDe, correrDiferidos,
-  texto, boton, mensaje, mensajesA, ultimo, botonesDe, correr,
+  texto, boton, botonCrudo, mensaje, mensajesA, ultimo, botonesDe, correr,
 };

@@ -46,7 +46,7 @@ sim.correr([
     const a = persona('administrador'), A = como(a);
     await real([fila({ A: 'M1', B: 'salida', C: 'pendiente', D: 'A01', E: 'A01', F: 2, R: 'Mal cargado error mio' }), fila({ A: 'M2', B: 'entrada', C: 'pendiente', D: 'A01', E: 'A01', F: 2 })],
       { USUARIOS: [a], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], HISTORIAL: [] });
-    await A.toca('rej_M1'); await A.dice('no corresponde');
+    await A.toca('rej_M1'); await A.dice('no corresponde'); await A.toca('rejok');
     assert.match(A.texto(), /Movimiento <b>M1<\/b> rechazado\./);
     assert.deepStrictEqual([celda(2, 'C'), celda(2, 'P'), celda(2, 'R')], ['rechazado', 'no corresponde', 'Mal cargado error mio']);
     assert.strictEqual(sim.filas('HISTORIAL')[0].motivo_rechazo, 'no corresponde');
@@ -81,7 +81,7 @@ sim.correr([
     assert.match(A.texto(), /Falta la columna T en MOVIMIENTOS_PENDIENTES/);
     assert.strictEqual(celda(2, 'C'), 'pendiente');
     assert.strictEqual(await S.appendRow('MOVIMIENTOS_PENDIENTES', mov({ id_movimiento: 'M2' }), { esperar: true }), true, 'el alta (A..S) anda');
-    await A.toca('rej_M1'); await A.dice('no va');
+    await A.toca('rej_M1'); await A.dice('no va'); await A.toca('rejok');
     assert.deepStrictEqual([celda(2, 'C'), celda(2, 'P')], ['rechazado', 'no va'], 'el rechazo anda');
   }],
 

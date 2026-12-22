@@ -30,7 +30,7 @@ sim.correr([
     await o.toca('movnew_ok');
     assert.strictEqual(stockDe('B77'), 0, 'mientras esta pendiente existe, con stock 0');
     await a.toca(`rej_${movs()[0].id_movimiento}`);
-    await a.dice('no lo quiero');
+    await a.dice('no lo quiero'); await a.toca('rejok');
     assert.strictEqual(porSerie().B77, undefined, 'rechazado: ya no esta');
     assert.deepStrictEqual(Object.keys(porSerie()).sort(), ['A01', 'B01']);
     assert.ok(!cache.stock.some(p => p.numero_serie === 'B77'), 'ni en el cache');
@@ -53,7 +53,7 @@ sim.correr([
       MOVIMIENTOS_PENDIENTES: ['A01', 'A02', 'A03', 'A04'].map((s, i) => mov({ id_movimiento: `MOV-${i + 1}`, numero_serie: s, id_producto: s, cantidad: 1, fecha_creacion: t }))
         .concat([mov({ id_movimiento: 'MOV-5', numero_serie: 'A03', id_producto: 'A03', cantidad: 1, fecha_creacion: '02-10-2026 10:00:00' }),
           mov({ id_movimiento: 'MOV-6', numero_serie: 'A05', id_producto: 'A05', tipo: 'salida', cantidad: 1, fecha_creacion: t })]), HISTORIAL: [] });
-    for (const n of [1, 2, 3, 4, 6]) { await a.toca(`rej_MOV-${n}`); await a.dice('no'); }
+    for (const n of [1, 2, 3, 4, 6]) { await a.toca(`rej_MOV-${n}`); await a.dice('no va'); await a.toca('rejok'); }
     assert.deepStrictEqual(Object.keys(porSerie()).sort(), ['A01', 'A02', 'A03', 'A04', 'A05']);
     assert.deepStrictEqual(movs().map(m => m.estado), ['rechazado', 'rechazado', 'rechazado', 'rechazado', 'pendiente', 'rechazado']);
   }],
@@ -68,9 +68,9 @@ sim.correr([
       mov({ id_movimiento: 'MOV-2', numero_serie: 'A11', id_producto: 'A11', cantidad: 1, fecha_creacion: t }),
       mov({ id_movimiento: 'MOV-3', numero_serie: '', id_producto: 'A11', cantidad: 2, fecha_creacion: t }),                       // otro movimiento de A11 (solo con id_producto): A11 queda
       mov({ id_movimiento: 'MOV-4', numero_serie: 'A99', id_producto: 'A99', cantidad: 1, fecha_creacion: t })], HISTORIAL: [] });   // A99 no esta en STOCK
-    await a.toca('rej_MOV-1'); await a.dice('no');
-    await a.toca('rej_MOV-2'); await a.dice('no');
-    await a.toca('rej_MOV-4'); await a.dice('no');
+    await a.toca('rej_MOV-1'); await a.dice('no va'); await a.toca('rejok');
+    await a.toca('rej_MOV-2'); await a.dice('no va'); await a.toca('rejok');
+    await a.toca('rej_MOV-4'); await a.dice('no va'); await a.toca('rejok');
     assert.deepStrictEqual(Object.keys(porSerie()).sort(), ['A11']);
     assert.match(a.texto(), /rechazado/);
   }],

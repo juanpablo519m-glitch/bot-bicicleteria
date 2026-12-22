@@ -29,13 +29,22 @@ async function conRegistro(fn) {
 const pruebas = [
   ['un PDF digital: pdf-parse lo lee de verdad (en otro hilo); renglon por renglon, las columnas del mismo renglon separadas por un espacio, con tildes, parentesis y barra; dice cuantas paginas tiene y que no fallo', async () => {
     const [r, registro] = await conRegistro(() => textoDelPdf(FACTURA));
-    assert.deepStrictEqual(r, { texto: TEXTO_FACTURA, paginas: 1, falla: null });
+    assert.deepStrictEqual(r, { texto: TEXTO_FACTURA, paginas: 1, sinTexto: [], falla: null });
     assert.deepStrictEqual(registro, [], 'nada que avisar en el registro');
+  }],
+
+  ['un PDF con paginas que no traen texto (una escaneada en el medio, una en blanco, una con una marca suelta): dice CUALES, y lo demas se lee igual', async () => {
+    const mezcla = pdfDeTexto([['Primera pagina de la factura'], [], ['Tercera pagina con los totales'], ['Pag. 4']], { paginas: true });
+    const r = await textoDelPdf(mezcla);
+    assert.deepStrictEqual(r.sinTexto, [2, 4]);
+    assert.strictEqual(r.paginas, 4);
+    assert.match(r.texto, /Primera pagina de la factura[\s\S]*Tercera pagina con los totales/);
+    assert.deepStrictEqual((await leerEnHilo({ bytes: mezcla, modulo: 'pdf-parse', max: 2 })).sinTexto, [2], 'solo se habla de las paginas que se miraron');
   }],
 
   ['un PDF de varias paginas: una pagina tras otra, y dos PDF seguidos en el mismo proceso no se mezclan (el pool de Buffer de Node)', async () => {
     const dos = pdfDeTexto([['Primera pagina de la factura'], ['Segunda pagina con los totales']], { paginas: true });
-    assert.deepStrictEqual(await textoDelPdf(dos), { texto: 'Primera pagina de la factura\n\nSegunda pagina con los totales', paginas: 2, falla: null });
+    assert.deepStrictEqual(await textoDelPdf(dos), { texto: 'Primera pagina de la factura\n\nSegunda pagina con los totales', paginas: 2, sinTexto: [], falla: null });
     const a = pdfDeTexto(['Factura de Proveedor Uno SA']);
     const b = pdfDeTexto(['Factura de Proveedor Dos SA']);
     assert.strictEqual((await textoDelPdf(a)).texto, 'Factura de Proveedor Uno SA');
@@ -45,22 +54,22 @@ const pruebas = [
 
   ['un PDF escaneado (la pagina es una imagen sola): sin texto y sin falla (no es un error: es una imagen), no tira', async () => {
     const r = await textoDelPdf(pdfSinTexto());
-    assert.deepStrictEqual(r, { texto: '', paginas: 1, falla: null });
+    assert.deepStrictEqual(r, { texto: '', paginas: 1, sinTexto: [1], falla: null });
     assert.strictEqual(tieneTexto(r.texto), false);
   }],
 
   ['un PDF roto, cortado, que ni es un PDF o vacio: no tira, dice falla "ilegible" y deja un renglon [pdf] con el motivo, sin nada de lo que dice la factura', async () => {
     const casos = [Buffer.from('%PDF-1.4 esto esta roto'), FACTURA.subarray(0, 120), Buffer.from('no es un pdf, es un zip o cualquier cosa'), Buffer.alloc(0)];
     const [rs, registro] = await conRegistro(async () => { const v = []; for (const b of casos) v.push(await textoDelPdf(b)); return v; });
-    for (const r of rs) assert.deepStrictEqual(r, { texto: '', paginas: 0, falla: 'ilegible' });
+    for (const r of rs) assert.deepStrictEqual(r, { texto: '', paginas: 0, sinTexto: [], falla: 'ilegible' });
     assert.strictEqual(registro.length, 4, 'un renglon por PDF que no se pudo leer');
     for (const l of registro) { assert.match(l, /^\[pdf\] no pude leer el PDF: \S+ - .+/); assert.ok(!/Casco|Proveedor|53\.000/.test(l), 'el registro no lleva lo que dice la factura'); }
   }],
 
   ['un PDF protegido con clave: falla "clave" (se le dice a Rafael que esta protegido, no que parece escaneado) y un renglon [pdf]; lo mismo con un pdf-parse que tira PasswordException', async () => {
     const [[a, b], registro] = await conRegistro(async () => [await textoDelPdf(pdfCifrado()), await textoDelPdf(falso('CLAVE'), { modulo: FALSO })]);
-    assert.deepStrictEqual(a, { texto: '', paginas: 0, falla: 'clave' });
-    assert.deepStrictEqual(b, { texto: '', paginas: 0, falla: 'clave' });
+    assert.deepStrictEqual(a, { texto: '', paginas: 0, sinTexto: [], falla: 'clave' });
+    assert.deepStrictEqual(b, { texto: '', paginas: 0, sinTexto: [], falla: 'clave' });
     assert.strictEqual(registro.length, 2);
     assert.match(registro[0], /^\[pdf\] no pude leer el PDF: PasswordException - /, 'el codigo de pdf.js es un numero: se nombra por su clase');
     assert.match(registro[1], /^\[pdf\] no pude leer el PDF: PasswordException - No password given$/);
@@ -69,7 +78,7 @@ const pruebas = [
   ['el PDF que miente en /Count (300 bytes que dicen 3.000.000 paginas): vuelve rapido con paginas = 3000000 (mas que MAX_PAGINAS), sin matar el proceso ni gastar la memoria; uno honesto de MAX_PAGINAS paginas pasa y de MAX_PAGINAS + 1 dice que son mas', async () => {
     assert.strictEqual(MAX_PAGINAS, 20);
     assert.strictEqual(TOPE_LECTURA_MS, 20000, 'el tope de tiempo es de 20 s');
-    assert.deepStrictEqual(await textoDelPdf(falso('LIMITE'), { modulo: FALSO }), { texto: 'limite 256', paginas: 1, falla: null }, 'el hilo arranca con tope de monton de 256 MB');
+    assert.deepStrictEqual(await textoDelPdf(falso('LIMITE'), { modulo: FALSO }), { texto: 'limite 256', paginas: 1, sinTexto: [1], falla: null }, 'el hilo arranca con tope de monton de 256 MB');
     const mentiroso = pdfQueMiente(3000000);
     assert.ok(mentiroso.length < 400);
     const antes = Date.now(), rss = process.memoryUsage().rss;
@@ -90,7 +99,7 @@ const pruebas = [
     assert.ok(bomba.length < 2 * 1024 * 1024, 'el PDF chico (comprimido)');
     const antes = Date.now();
     const [r, registro] = await conRegistro(() => textoDelPdf(bomba, { memoriaMb: 100 }));
-    assert.deepStrictEqual(r, { texto: '', paginas: 0, falla: 'ilegible' });
+    assert.deepStrictEqual(r, { texto: '', paginas: 0, sinTexto: [], falla: 'ilegible' });
     assert.match(registro.join('\n'), /\[pdf\] no pude leer el PDF: MEMORIA_PDF - necesitó más de 100 MB de memoria/);
     assert.ok(Date.now() - antes < TOPE_LECTURA_MS, 'se corto antes del tope de tiempo');
     assert.ok(MEMORIA_CRECE_MB <= 400);
@@ -106,7 +115,7 @@ const pruebas = [
       await textoDelPdf(falso('EXPLOTA'), { modulo: FALSO }),
       await textoDelPdf(FACTURA, { modulo: 'este-paquete-no-existe' }),
     ]);
-    for (const r of rs) assert.deepStrictEqual(r, { texto: '', paginas: 0, falla: 'ilegible' });
+    for (const r of rs) assert.deepStrictEqual(r, { texto: '', paginas: 0, sinTexto: [], falla: 'ilegible' });
     assert.strictEqual(registro.length, 7);
     assert.match(registro[0], /^\[pdf\] no pude leer el PDF: TOPE_PDF - tardó más de 0\.3 s en leerse: corté la lectura$/);
     assert.match(registro[1], /^\[pdf\] no pude leer el PDF: MEMORIA_PDF - necesitó más de 25 MB de memoria: corté la lectura$/);
@@ -121,13 +130,13 @@ const pruebas = [
     const [[a, b, c]] = await conRegistro(async () => [
       await textoDelPdf(falso('OK'), { modulo: FALSO }), await textoDelPdf(falso('OK'), { modulo: FALSO, max: 5 }), await textoDelPdf(falso('AVISOS'), { modulo: FALSO }),
     ]);
-    assert.deepStrictEqual(a, { texto: `texto de ${falso('OK').length} bytes, max 20, function`, paginas: 2, falla: null });
+    assert.deepStrictEqual(a, { texto: `texto de ${falso('OK').length} bytes, max 20, function`, paginas: 2, sinTexto: [1, 2], falla: null });
     assert.strictEqual(b.texto, `texto de ${falso('OK').length} bytes, max 5, function`);
     assert.strictEqual(c.falla, null);
   }],
 
   ['leerEnHilo (lo que corre dentro del hilo) lee igual que textoDelPdf, y silenciarAvisos calla solo los "Warning:" de pdf.js', async () => {
-    assert.deepStrictEqual(await leerEnHilo({ bytes: FACTURA, modulo: 'pdf-parse', max: MAX_PAGINAS }), { texto: TEXTO_FACTURA, paginas: 1 });
+    assert.deepStrictEqual(await leerEnHilo({ bytes: FACTURA, modulo: 'pdf-parse', max: MAX_PAGINAS }), { texto: TEXTO_FACTURA, paginas: 1, sinTexto: [] });
     const vistos = [], consola = { log: (...a) => vistos.push(a.join(' ')) };
     const logOriginal = consola.log;
     silenciarAvisos(consola);
@@ -190,7 +199,7 @@ const pruebas = [
     assert.strictEqual(justo.falla, null, 'justo en el tope: se lee');
     assert.strictEqual(justo.paginas, 2);
     const [pasado, registro] = await conRegistro(() => textoDelPdf(falso('DEMORA'), { modulo: FALSO, memoriaMb: tope, rss: conCrecimiento(tope * MB + 1) }));
-    assert.deepStrictEqual(pasado, { texto: '', paginas: 0, falla: 'ilegible' });
+    assert.deepStrictEqual(pasado, { texto: '', paginas: 0, sinTexto: [], falla: 'ilegible' });
     assert.match(registro[0], /^\[pdf\] no pude leer el PDF: MEMORIA_PDF - necesitó más de 10 MB de memoria: corté la lectura$/);
   }],
 

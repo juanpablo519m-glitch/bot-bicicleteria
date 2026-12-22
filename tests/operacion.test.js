@@ -108,7 +108,7 @@ sim.correr([
     assert.deepStrictEqual(movs().map(m => m.id_movimiento), ['MOV-9']);
     await guardarSesionDe(op, 'MOV_CONF', mov); await O.toca('mov_ok');
     assert.match(O.texto(), /^⚠️ Esto es igual a el movimiento \(entrada de 2 de A01\), que terminé a las \d{2}:\d{2}:\d{2} \(había quedado sin terminar y la terminé después\)\. ¿Es OTRA\?/);
-    assert.deepStrictEqual([O.botones(), movs().length, datosDe(op).repetida], [['op_otra', 'main_menu'], 1, { boton: 'mov_ok', texto: '' }]);
+    assert.deepStrictEqual([O.botones(), movs().length, datosDe(op).repetida], [['op_otra', 'main_menu'], 1, { boton: `mov_ok~${datosDe(op).carga}`, texto: '' }]);
     await O.toca('mov_ok');   // el mismo Confirmar de nuevo: pregunta otra vez
     assert.deepStrictEqual([movs().length, O.botones()], [1, ['op_otra', 'main_menu']]);
     await O.toca('op_otra');

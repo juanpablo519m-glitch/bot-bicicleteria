@@ -59,7 +59,7 @@ sim.correr([
     assert.strictEqual(sim.filas('STOCK').length, 0);
   }],
 
-  ['PRODUCTO NUEVO: el precio acepta puntos de miles y coma, se redondea a 5000; sin precio queda en 0; sin referencia dice "Sin referencia"', async () => {
+  ['PRODUCTO NUEVO: el precio acepta puntos de miles y coma, se redondea a 5000; el precio 0 se escribe (vacio, se pregunta); sin referencia dice "Sin referencia"', async () => {
     const jp = persona('administrador'), j = como(jp);
     await sim.planilla({ USUARIOS: [jp], STOCK: [] });
     await j.toca('movimiento', 'mov_nuevo');
@@ -69,6 +69,8 @@ sim.correr([
     assert.strictEqual(String(porSerie().A01.precio_max), '10000');
     await j.toca('movimiento', 'mov_nuevo');
     await j.dice('otro, Sin, Precio, , 2, , , , , 4, Compra');
+    assert.match(j.texto(), /No entiendo el precio, que está vacío \(si no lo sabés, poné 0\)/);
+    await j.dice('otro, Sin, Precio, 0, 2, , , , , 4, Compra');
     assert.match(j.texto(), /Serie: <b>P01<\/b> \(auto\)\nTipo: otro \| Sin Precio\nPrecio: \$0 \| Stock mín: 2/);
     await j.toca('movimiento', 'mov_nuevo');
     await j.dice('cuadro, Raleigh, Cuadro 29, 100000, 1, , XL, Gris, , 1, Compra');
@@ -138,7 +140,7 @@ sim.correr([
     assert.deepStrictEqual(j.botones(), ['mov_nuevo', 'main_menu']);
     assert.strictEqual(sesionDe(jp).estado, '', 'se limpia la sesion');
     await j.toca('movimiento', 'mov_nuevo');
-    await j.dice('accesorio, , , , 1, , , , A09, 1, Compra');            // todo vacio salvo la serie: mismo producto (sin marca, modelo, talle ni color)
+    await j.dice('accesorio, , , 0, 1, , , , A09, 1, Compra');            // todo vacio salvo la serie: mismo producto (sin marca, modelo, talle ni color)
     assert.match(j.texto(), /Ya existe este producto en stock:<\/b>\n\nSerie: <code>A09<\/code>\n \nStock actual: <b>0<\/b> uds/);
   }],
 
@@ -194,9 +196,9 @@ sim.correr([
     await o.dice('casco');
     assert.match(o.texto(), /Producto: <b>Bell Casco Sport<\/b>\n¿Cuántas unidades\?/);
     await o.dice('abc');
-    assert.strictEqual(o.texto(), 'Ingresá un número válido:');
+    assert.strictEqual(o.texto(), 'Ingresá un número entero (ej: 3):');
     await o.dice('0');
-    assert.strictEqual(o.texto(), 'Ingresá un número válido:');
+    assert.strictEqual(o.texto(), 'Ingresá un número entero (ej: 3):');
     await o.dice('3');
     assert.strictEqual(o.texto(), 'Referencia/documento:');
     await o.dice('Remito 22');

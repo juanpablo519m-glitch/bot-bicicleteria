@@ -68,7 +68,7 @@ sim.correr([
     // Rafael rechaza el que queda: el stock sigue igual
     const r = como(rafa), ultimo = movs()[3].id_movimiento;
     await r.toca(`rej_${ultimo}`);
-    await r.dice('ese ya lo cargamos');
+    await r.dice('ese ya lo cargamos'); await r.toca('rejok');
     assert.strictEqual(foto().B01, 2);
     assert.deepStrictEqual(movs().map(m => m.estado), ['aprobado', 'aprobado', 'aprobado', 'rechazado']);
     assert.deepStrictEqual(historial().map(h => h.estado), ['realizado', 'aprobado', 'aprobado', 'aprobado', 'rechazado']);

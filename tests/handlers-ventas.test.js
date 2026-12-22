@@ -18,7 +18,7 @@ sim.correr([
     assert.strictEqual(stockDe('A01'), 5);
     await o.dice('Juan Pérez, Efectivo, 3 cuotas');
     assert.match(o.texto(), /Confirmar venta rápida:<\/b>\n\n📦 Bell Casco Sport\n👤 Juan Pérez\n💰 \$15\.000 — Efectivo, 3 cuotas/);
-    assert.deepStrictEqual(o.botones(), ['vrap_ok_A01', 'main_menu']);
+    assert.deepStrictEqual(o.botones(), ['vrap_ok', 'main_menu']);
     assert.strictEqual(stockDe('A01'), 5, 'hasta confirmar, el stock no se toca');
     await o.toca('vrap_ok_A01');
     assert.match(o.texto(), /Venta rápida registrada<\/b>\n\n📦 Bell Casco Sport\n👤 Juan Pérez\n💰 \$15\.000 — Efectivo, 3 cuotas/);
@@ -72,7 +72,7 @@ sim.correr([
     await j.toca('vrap_A01');
     await j.dice('Ana, Efectivo');
     await j.toca('vrap_ok_A02');
-    assert.match(j.texto(), /Ese botón es de una venta anterior \(<b>A02<\/b>\)\. La venta abierta ahora es la de <b>Bell Casco Sport<\/b>/);
+    assert.match(j.texto(), /^⚠️ Ese botón es de otra carga: no toqué nada\.\nLa que tenés abierta es <b>[^<]*Bell Casco Sport[^<]*<\/b>: usá los botones de su propio mensaje\.$/);
     assert.strictEqual(stockDe('A02'), 3);
     await j.toca('vrap_ok');                                           // un boton sin numero: vale el de la venta abierta
     assert.strictEqual(stockDe('A01'), 2);
@@ -85,10 +85,6 @@ sim.correr([
     await j.toca('vrap_ok_A01');
     assert.match(j.texto(), /Sin stock/);
     assert.strictEqual(ventasA().length, 0);
-    // y un descripcion vacia en el aviso de "otra venta"
-    await sim.planilla({ USUARIOS: [jp], SESIONES: [sesion(jp, 'VRAP_CONF', { numero_serie: 'A01', nombre: 'Ana', forma_pago: 'x', precio: 0 })] });
-    await j.toca('vrap_ok_A09');
-    assert.match(j.texto(), /La venta abierta ahora es la de <b>otro producto<\/b>/);
   }],
 
   ['VENTA con factura: datos del cliente (con o sin DNI en su lugar), confirmacion, y al confirmar baja el stock, queda la FACTURA pendiente y la venta', async () => {
@@ -99,8 +95,8 @@ sim.correr([
     await o.dice('Ana, Calle 1');
     assert.match(o.texto(), /Faltan datos\. Mandame al menos los 6/);
     await o.dice(CLIENTE);
-    assert.match(o.texto(), /Confirmar venta:<\/b>\n\n📦 Raleigh Mojave 2\.0 R29 T17 Negro\n👤 Ana Perez\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 \$280000 — Efectivo\n📧 ana@example\.invalid\n📞 1155550000/);
-    assert.deepStrictEqual(o.botones(), ['venta_ok_B01', 'venta_edit', 'main_menu']);
+    assert.match(o.texto(), /Confirmar venta:<\/b>\n\n📦 Raleigh Mojave 2\.0 R29 T17 Negro\n👤 Ana Perez\n🏠 Calle 1\n🪪 12345678\n🧾 Factura tipo B\n💵 \$280000 — Efectivo\n📦 Bajo 1 del stock: n\.º B01\.\n📧 ana@example\.invalid\n📞 1155550000/);
+    assert.deepStrictEqual(o.botones(), ['venta_ok', 'venta_edit', 'main_menu']);
     assert.strictEqual(stockDe('B01'), 1);
     await o.toca('venta_ok_B01');
     assert.match(o.texto(), /Venta registrada<\/b>\n\n📦 Raleigh Mojave 2\.0 R29 T17 Negro\n👤 Ana Perez\n💵 \$280000 — Efectivo\n\n📋 Factura pendiente en Google Sheets/);
@@ -114,7 +110,7 @@ sim.correr([
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici({ numero_serie: 'B01' }), acc({ numero_serie: 'A01' })] });
     await j.toca('vender_B01');
     await j.dice('Perez, Ana, Calle 1, 20-12345678-9, b, 280000, Efectivo');
-    assert.match(j.texto(), /👤 Perez, Ana\n🏠 Calle 1\n🪪 20-12345678-9\n🧾 Factura tipo B\n💵 \$280000 — Efectivo$/);
+    assert.match(j.texto(), /👤 Perez, Ana\n🏠 Calle 1\n🪪 20-12345678-9\n🧾 Factura tipo B\n💵 \$280000 — Efectivo\n📦 Bajo 1 del stock: n\.º B01\.$/);
     await j.toca('venta_edit');
     assert.match(j.texto(), /Datos anteriores:<\/i>\n<code>Perez, Ana, Calle 1, 20-12345678-9, B, 280000, Efectivo, , <\/code>/);
     // sin un DNI de 7-8 digitos o CUIT: el orden fijo
@@ -122,8 +118,8 @@ sim.correr([
     assert.match(j.texto(), /👤 Ana\n🏠 Calle 1\n🪪 sin dni\n🧾 Factura tipo C\n💵 \$1500 — Tarjeta/);
     // el DNI en la primera o segunda posicion no cuenta (seria el nombre o el domicilio)
     await j.toca('venta_edit');
-    await j.dice('12345678, Calle 1, 99999999, A, 100, Efectivo');
-    assert.match(j.texto(), /👤 12345678\n🏠 Calle 1\n🪪 99999999\n🧾 Factura tipo A\n💵 \$100 — Efectivo/);
+    await j.dice('12345678, Calle 1, 99999999, A, 100000, Efectivo');
+    assert.match(j.texto(), /👤 12345678\n🏠 Calle 1\n🪪 99999999\n🧾 Factura tipo A\n💵 \$100000 — Efectivo/);
     // datos de menos al final: un precio vacio no queda en 0 (se vuelve a pedir); con un 0 escrito, la forma de pago queda vacia
     await j.toca('venta_edit');
     await j.dice('Ana, Calle 1, 12345678, B, , ');
@@ -179,7 +175,7 @@ sim.correr([
     // otra venta
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici({ numero_serie: 'B01' })], SESIONES: [sesion(jp, 'VENTA_CONF', { numero_serie: 'B01', descripcion: 'Mojave', nombre: 'Ana', precio: '1' })] });
     await j.toca('venta_ok_B09');
-    assert.match(j.texto(), /Ese botón es de una venta anterior \(<b>B09<\/b>\)/);
+    assert.match(j.texto(), /^⚠️ Ese botón es de otra carga: no toqué nada\./);
     // el producto ya no esta
     await sim.planilla({ USUARIOS: [jp], SESIONES: [sesion(jp, 'VENTA_CONF', { numero_serie: 'FANTASMA', descripcion: 'Mojave', nombre: 'Ana', precio: '1' })] });
     await j.toca('venta_ok_FANTASMA');
@@ -190,17 +186,17 @@ sim.correr([
     await j.toca('venta_ok_B01');
     assert.match(j.texto(), /Sin stock/);
     assert.strictEqual(facturas().length, 0);
-    // una venta abierta sin numero de serie guardado y el boton con serie: vale el del boton
+    // una venta abierta sin numero de serie guardado (el bot nunca la deja asi): no vende nada
     await sim.planilla({ USUARIOS: [jp], STOCK: [bici({ numero_serie: 'B01', stock_actual: 1 })], FACTURAS: [], VENTAS_BICICLETAS: [], SESIONES: [sesion(jp, 'VENTA_CONF', { descripcion: 'Mojave', nombre: 'Ana', precio: '1' })] });
     await j.toca('venta_ok_B01');
-    assert.strictEqual(stockDe('B01'), 0);
+    assert.strictEqual(stockDe('B01'), 1);
     // y un accesorio / cuadro / sin tipo, para la hoja de ventas
     await sim.planilla({ USUARIOS: [jp], STOCK: [cuadro({ numero_serie: 'C01', estado_unidad: '' }), acc({ numero_serie: 'A01', tipo: '' })], VENTAS_BICICLETAS: [], VENTAS_ACCESORIOS: [], FACTURAS: [] });
     await j.toca('vender_C01');
-    await j.dice('Ana, Calle 1, 12345678, B, 10, Efectivo');
+    await j.dice('Ana, Calle 1, 12345678, B, 90000, Efectivo');
     await j.toca('venta_ok_C01');
     await j.toca('vender_A01');
-    await j.dice('Ana, Calle 1, 12345678, B, 10, Efectivo');
+    await j.dice('Ana, Calle 1, 12345678, B, 15000, Efectivo');
     await j.toca('venta_ok_A01');
     assert.deepStrictEqual([ventasB().length, ventasA().length], [1, 1]);
   }],

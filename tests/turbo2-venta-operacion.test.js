@@ -65,12 +65,16 @@ sim.correr([
     assert.strictEqual(Number(sim.filas('STOCK')[0].stock_actual), 4);
   }],
 
-  ['una venta que se COMPRUEBA que no toco el stock suelta el producto: no encontrado, sin stock y sin poder anotar (aunque tenga un intento anotado)', async () => {
-    // no encontrado
+  ['una venta que se COMPRUEBA que no toco el stock suelta el producto: sin stock y sin poder anotar (aunque tenga un intento anotado); no encontrado, solo si nunca lo intento', async () => {
+    // no encontrado (con un intento anotado no prueba nada: a su fila le pudieron corregir la serie. Queda a verificar y sigue retenida)
     await base([acc({ numero_serie: 'A01', stock_actual: 5 })]);
     retenidaPorElArranque('A99');
-    assert.strictEqual((await VO.venderOperacion(operacion({ info: { stock: INTENTO('A99') } }), 'A99', 1)).falla, 'no-encontrado');
-    assert.strictEqual(retenidas('A99'), 0, 'no-encontrado');
+    const r = await VO.venderOperacion(operacion({ info: { stock: INTENTO('A99') } }), 'A99', 1);
+    assert.deepStrictEqual([r.falla, r.dudosa, r.sinFila, r.antes, r.queda, r.p.numero_serie], [undefined, true, true, 5, 4, 'A99']);
+    assert.strictEqual(retenidas('A99'), 1, 'sigue retenida');
+    retenidaPorElArranque('A99');
+    assert.strictEqual((await VO.venderOperacion(operacion(), 'A99', 1)).falla, 'no-encontrado');
+    assert.strictEqual(retenidas('A99'), 0, 'no-encontrado, sin haberlo intentado');
     // sin stock (la fila ya tiene el id de OTRA operacion: no es una venta a verificar)
     await base([acc({ numero_serie: 'A01', stock_actual: 0, estado_unidad: 'vendido' })]);
     await conIdEnStock('OP-OTRA');

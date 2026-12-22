@@ -52,23 +52,28 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "ADM_USER" {}
 > JuanPablo dice "9001,Rafa"
-  -> 301 [HTML] "Formato: ID,nombre,rol"
-     (sin botones)
+  -> 301 [HTML] "❌ Faltan datos. Formato: <code>ID,nombre,rol</code> (ej: <code>123456789,Ana,operador</code>). No agregué a nadie."
+     [["❌ Cancelar|main_menu"]]
   sesion: "ADM_USER" {}
 > JuanPablo dice "9001, Rafa, jefe"
-  -> 301 [HTML] "❌ Rol inválido. Usá: operador / aprobador / administrador"
-     (sin botones)
+  -> 301 [HTML] "❌ Rol inválido: «jefe». Usá: operador / aprobador / administrador. No agregué a nadie."
+     [["❌ Cancelar|main_menu"]]
   sesion: "ADM_USER" {}
 > JuanPablo dice "302, Otro, operador"
   -> 301 [HTML] "Ya existe ID 302."
-     (sin botones)
-  sesion: "" {}
+     [["❌ Cancelar|main_menu"]]
+  sesion: "ADM_USER" {}
 > JuanPablo toca adm_user
   .. responde el boton (con id) ""
   -> 301 [HTML] "Datos del usuario:\n<code>ID_telegram,nombre,rol</code>\nRoles: operador / aprobador / administrador"
      [["❌ Cancelar|main_menu"]]
   sesion: "ADM_USER" {}
 > JuanPablo dice "9001, Rafa, aprobador"
+  -> 301 [HTML] "❓ ¿Le doy acceso al bot a <b>Rafa</b> (ID 9001) como <b>aprobador</b>?"
+     [["✅ Sí, darle acceso|useralta_ok","↩️ No, volver|main_menu"]]
+  sesion: "ADM_USER_CONF" {"alta":{"id":"9001","nombre":"Rafa","rol":"aprobador"}}
+> JuanPablo toca useralta_ok
+  .. responde el boton (con id) ""
   -> 301 [HTML] "✅ Usuario Rafa (aprobador) agregado."
      [["⚙️ Admin|admin"]]
   sesion: "" {}
@@ -78,12 +83,11 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "ADM_USER" {}
 > JuanPablo dice "9002, Nora, operador, de mas"
-  -> 301 [HTML] "✅ Usuario Nora (operador) agregado."
-     [["⚙️ Admin|admin"]]
-  sesion: "" {}
+  -> 301 [HTML] "❌ Sobra «de mas». Formato: <code>ID,nombre,rol</code> (ej: <code>123456789,Ana,operador</code>). No agregué a nadie."
+     [["❌ Cancelar|main_menu"]]
+  sesion: "ADM_USER" {}
   [USUARIOS]
     {"telegram_id":301,"nombre":"Juan Pablo","rol":"administrador","activo":"TRUE"}
     {"telegram_id":304,"nombre":"Aprobadora","rol":"aprobador","activo":"TRUE"}
     {"telegram_id":302,"nombre":"Empleado","rol":"operador","activo":"TRUE"}
-    {"telegram_id":"9001","nombre":"Rafa","rol":"aprobador","activo":"TRUE","fecha_alta":"15-06-2026 12:13:25"}
-    {"telegram_id":"9002","nombre":"Nora","rol":"operador","activo":"TRUE","fecha_alta":"15-06-2026 12:13:31"}
+    {"telegram_id":"9001","nombre":"Rafa","rol":"aprobador","activo":"TRUE","fecha_alta":"15-06-2026 12:13:28"}

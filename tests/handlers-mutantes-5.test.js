@@ -118,21 +118,24 @@ dorados('handlers-mutantes-5', [
     g.hojas('COMPRAS');
   }],
 
-  ['CARGA MANUAL, el renglon: con 3 datos justos vale (con 2 no); la descripcion que sobra se saltea solo si lo que sigue es una cantidad entera (un numero con letras no lo es)', async (g) => {
+  ['CARGA MANUAL, el renglon: con 3 datos justos vale (con 2 no); la descripcion que sobra se saltea y un numero con letras no es una cantidad: se pide la lista de nuevo', async (g) => {
     await base(g);
     const j = g.como(jp(), 'JuanPablo');
     await j.toca('fact_prov', 'fact_prov_texto');
     await j.dice([
       'Venzo, Loki, 7',
-      'solo, dos',
-      'Trek, Marlin, x2, 3, 1000, 29',
       'Trek, Marlin, 2x, 3, 1000, 29',
-      'Trek, Marlin, 12, 3000, 26',
-      'Trek, Marlin, desc, x3, 1000, 26',
-      'Trek, Marlin, desc, 3x, 1000, 26',
-      'Trek, Marlin, desc, 12, 1000, 26',
-      'Trek, Marlin, desc larga, 4, 2000, 27.5',
+      'bicicleta, Trek, Marlin, desc, x3, 1000, 26',
+      'bicicleta, Trek, Marlin, desc, 3x, 1000, 26',
     ].join('\n'));
+    await j.dice([
+      'Venzo, Loki, 7',
+      'bicicleta, Trek, Marlin, v2, 3, 1000, 29',
+      'Trek, Marlin, 12, 3000, 26',
+      'bicicleta, Trek, Marlin, desc, 12, 1000, 26',
+      'bicicleta, Trek, Marlin, desc larga, 4, 2000, 27.5',
+    ].join('\n'));
+    await j.toca('fprov_igual');
     await j.toca('fprov_galpon');
     await j.toca('fprov_ok');
     g.hojas('COMPRAS', 'STOCK');

@@ -28,15 +28,15 @@
   .. responde el boton (con id) ""
   sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
 > Empleado dice "cero"
-  -> 302 [HTML] "Ingresá un número válido:"
+  -> 302 [HTML] "Ingresá un número entero (ej: 3):"
      (sin botones)
   sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
 > Empleado dice "0"
-  -> 302 [HTML] "Ingresá un número válido:"
+  -> 302 [HTML] "Ingresá un número entero (ej: 3):"
      (sin botones)
   sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
 > Empleado dice "-3"
-  -> 302 [HTML] "Ingresá un número válido:"
+  -> 302 [HTML] "Ingresá un número entero (ej: 3):"
      (sin botones)
   sesion: "MOV_CANT" {"tipo":"entrada","id_producto":"B02","numero_serie":"B02","marca":"Giant","modelo":"Talon"}
 > Empleado dice "4"

@@ -3,7 +3,7 @@
 // quedaba como forma de pago o como mail, y el precio salia cortado ("99"). Ahora el importe queda entero y cada dato en su lugar, en los tres lugares donde
 // se escribe un precio separado por comas: la venta con factura, los datos de factura sueltos y "Registrar Venta" (venta sin producto).
 // Telegram y la planilla de mentira (tests/simulador.js); todo inventado. Correr desde bot-node:  node tests/handlers-precio-coma.test.js
-const { sim, assert, persona, acc, factura, datosDe, como, sesionDe, todo, botonMonto } = require('./ayudas');
+const { sim, assert, persona, acc, factura, datosDe, como, sesionDe, todo, botonMonto, elDe } = require('./ayudas');
 
 const ADM = () => persona('administrador');
 // Con coma decimal Y una forma de pago despues (venta, Registrar Venta) el bot NO adivina centavos o cuotas: PREGUNTA (23/11/2026, lib/importes.js). Aca se escribe, se comprueba si
@@ -36,7 +36,7 @@ sim.correr([
       assert.strictEqual(sesionDe(adm).estado, 'VENTA_CONF', `${escrito}: ${a.texto()}`);
       assert.deepStrictEqual([d.precio, d.forma_pago, d.mail, d.telefono, d.tipo, d.dni_cuit, d.nombre, d.domicilio],
         [esperado, 'Tarjeta', 'ana@example.invalid', '1155550000', 'B', '12345678', 'Ana Perez', 'Calle 1'], `precio escrito: ${escrito}`);
-      assert.match(a.texto(), new RegExp(`💵 \\$${esperado.replace('.', ',')} — Tarjeta\\n📧 ana@example\\.invalid\\n📞 1155550000`), escrito);
+      assert.match(a.texto(), new RegExp(`💵 \\$${esperado.replace('.', ',')} — Tarjeta\\n📦 Bajo 1 del stock: n\\.º A01\\.\\n📧 ana@example\\.invalid\\n📞 1155550000`), escrito);
     }
   }],
 
@@ -88,29 +88,30 @@ sim.correr([
   ['SIN coma decimal NO se une nada: un numero suelto despues del precio es la forma de pago (cuotas), el mail o lo que siga; con la cantidad justa de campos tampoco', async () => {
     const adm = ADM(), a = como(adm);
     await sim.planilla({ USUARIOS: [adm], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], FACTURAS: [], VENTAS_ACCESORIOS: [] });
-    // venta con factura: 8 campos justos (precio, forma de pago "12" cuotas, mail, telefono)
+    // venta con factura: 8 campos justos (precio, forma de pago "12 cuotas", mail, telefono)
     await a.toca('vender_A01');
-    await a.dice('Juan, Calle 1, 12345678, B, 280000, 12, juan@mail.com, 1155667788');
+    await a.dice('Juan, Calle 1, 12345678, B, 280000, 12 cuotas, juan@mail.com, 1155667788');
     let d = datosDe(adm);
-    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail, d.telefono], ['280000', '12', 'juan@mail.com', '1155667788']);
+    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail, d.telefono], ['280000', '12 cuotas', 'juan@mail.com', '1155667788']);
     // venta con factura: un "12" en el ultimo campo (la cuenta justa) NO es una forma de pago segura: el bot pregunta (ronda 2, 23/11); si dice que es otro dato, es la forma de pago
     await a.toca('vender_A01');
     await a.dice('Juan, Calle 1, 12345678, B, 280000, 12');
     assert.match(a.texto(), /No estoy seguro del monto/);
     await a.toca(botonMonto(a, 'suelto'));
+    await a.toca(elDe(a, /Dejarla como la escribí/));   // ("12" no es una forma de pago conocida: pregunta)
     d = datosDe(adm);
     assert.deepStrictEqual([d.precio, d.forma_pago, d.mail], ['280000', '12', '']);
-    // Registrar Venta: nombre, descripcion "2", precio "50", forma de pago: 4 campos justos
+    // Registrar Venta: "2" es el lugar de la descripcion y "50" el del precio (4 campos justos): no se leen como 2,50. (22/12/2026: y una descripcion que es solo "2" no arma la venta)
     await a.toca('venta_rapida', 'vr_acc');
     await a.dice('Cliente, 2, 50, Efectivo');
-    d = datosDe(adm);
-    assert.strictEqual(sesionDe(adm).estado, 'VR_CONF', a.texto());
-    assert.deepStrictEqual([d.nombre, d.descripcion, d.precio, d.forma_pago], ['Cliente', '2', '50', 'Efectivo']);
+    assert.match(a.texto(), /donde va la descripción dice solo «2»/);
+    assert.strictEqual(sesionDe(adm).estado, 'VR_DATA');
     // y el precio en el ultimo lugar, solo con un 12 despues (cifras, sin forma de pago): pregunta; si dice que es otro dato, es la forma de pago
     await a.toca('venta_rapida', 'vr_acc');
     await a.dice('Cliente, Casco, 5000, 12');
     assert.match(a.texto(), /No estoy seguro del monto/);
     await a.toca(botonMonto(a, 'suelto'));
+    await a.toca(elDe(a, /Dejarla como la escribí/));   // ("12" no es una forma de pago conocida: pregunta)
     d = datosDe(adm);
     assert.deepStrictEqual([d.precio, d.forma_pago], ['5000', '12']);
     // datos de factura: un 12 en el lugar del mail no es nada: es el decimal del precio
@@ -133,6 +134,7 @@ sim.correr([
     ]) {
       await a.toca('vender_A01');
       await diceMonto(a, linea, pregunta);
+      if (forma === '12') await a.toca(elDe(a, /Dejarla como la escribí/));   // ("12" no es una forma de pago conocida: pregunta)
       const d = datosDe(adm);
       assert.strictEqual(sesionDe(adm).estado, 'VENTA_CONF', linea);
       assert.deepStrictEqual([d.precio, d.forma_pago], [precio, forma], linea);
@@ -209,7 +211,7 @@ sim.correr([
     const anterior = a.texto().match(/<code>(Ana Perez[^<]*)<\/code>/)[1];
     assert.match(anterior, /, 1250,50, /);
     await diceMonto(a, anterior, true);
-    assert.deepStrictEqual(datosDe(adm), antes);
+    assert.deepStrictEqual({ ...datosDe(adm), carga: antes.carga }, antes);   // (la marca de la carga es otra: lib/boton-marca.js)
     // lo mismo en "Registrar Venta"
     await a.toca('venta_rapida', 'vr_acc');
     await diceMonto(a, 'Juan Perez, Casco, $ 15.000,5, Tarjeta, 3 cuotas', true);
@@ -218,7 +220,7 @@ sim.correr([
     const anteriorVr = a.texto().match(/<code>(Juan Perez[^<]*)<\/code>/)[1];
     assert.match(anteriorVr, /, 15000,5, /);
     await diceMonto(a, anteriorVr, true);
-    assert.deepStrictEqual(datosDe(adm), antesVr);
+    assert.deepStrictEqual({ ...datosDe(adm), carga: antesVr.carga }, antesVr);
   }],
 
   ['FACTURAS PENDIENTES ("Pendientes" y "Facturas"): el precio se muestra con coma, como en las confirmaciones (un numero 99.5 de la planilla, un texto "99,5" o un entero)', async () => {

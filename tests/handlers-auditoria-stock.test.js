@@ -11,7 +11,7 @@
 // (Partida el 02/12/2026 en cinco suites -handlers-auditoria-stock*.test.js- porque sola tardaba 30 s y con la PC cargada pasaba el tope de 60 s del corredor; ninguna prueba se perdio.
 // Esta tiene las partes 1 y 2; las otras: -aprobar (3), -cantidades (4 y 5), -rechazo (6) y -sheets (las piezas de lib/sheets.js).)
 // Correr desde bot-node:  node tests/correr.js handlers-auditoria-stock
-const { sim, assert, axios, cache, persona, bici, acc, cuadro, mov, sesion, porSerie, stockDe, como, todo, conAxios, conConsola } = require('./ayudas');
+const { sim, assert, axios, cache, persona, bici, acc, cuadro, mov, sesion, porSerie, stockDe, como, todo, elDe, conAxios, conConsola } = require('./ayudas');
 const S = require('../lib/sheets');
 const { processUpdate } = require('../lib/handlers');
 
@@ -105,7 +105,7 @@ sim.correr([
       acc({ numero_serie: 'A05', marca: 'Trek', modelo: '', stock_actual: 2 }), acc({ numero_serie: '', marca: 'Giant', modelo: 'Bomba', stock_actual: 2 }),
       acc({ numero_serie: 'A06', marca: 'Cube', modelo: 'Bidon', stock_actual: 0, estado_unidad: 'vendido' }),
       bici({ numero_serie: 'B01', marca: 'Cube', modelo: 'Bidon' })], VENTAS_ACCESORIOS: [], VENTAS_BICICLETAS: [] });
-    const vende = async (tipo, texto) => { pasaUnMinuto(); await o.toca('venta_rapida', tipo); await o.dice(texto); await o.toca('vr_ok'); return o.texto(); };
+    const vende = async (tipo, texto, cual = /Ninguna: no bajes el stock/) => { pasaUnMinuto(); await o.toca('venta_rapida', tipo); await o.dice(texto); if (/¿Cuál se lleva\?/.test(o.texto())) await o.toca(elDe(o, cual)); await o.toca('vr_ok'); return o.texto(); };
     for (const desc of ['Bell Casco Sport', 'Casco inexistente', 'Trek', 'Timbre', 'Giant Bomba', 'Cube Bidon']) {
       const t = await vende('vr_acc', `Ana, ${desc}, 1000, Efectivo`);
       assert.match(t, /No bajé el stock: no encontré UN solo producto a la venta/, desc);
@@ -117,7 +117,7 @@ sim.correr([
     assert.match(t, /No bajé el stock/);
     assert.strictEqual(stockDe('B01'), 1);
     // por la serie sola (una palabra de la descripcion igual a la serie)
-    const u = await vende('vr_acc', 'Ana, el A03 que estaba en vidriera, 1000, Efectivo');
+    const u = await vende('vr_acc', 'Ana, el A03 que estaba en vidriera, 1000, Efectivo', /A03/);
     assert.match(u, /\(A03\) queda en 1\./);
     assert.strictEqual(stockDe('A03'), 1);
   }],

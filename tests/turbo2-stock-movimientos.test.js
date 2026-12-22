@@ -34,13 +34,12 @@ sim.correr([
     assert.deepStrictEqual(orden, ['1-ini', '1-fin', '2-ini', '2-fin', '3-ini'], 'la tercera empezo recien cuando termino la segunda');
   }],
 
-  ['leerProducto / productoReal: sin serie (vacia, solo espacios, null) no hay producto, aunque en STOCK haya otro SIN serie', async () => {
+  ['leerProducto: sin serie (vacia, solo espacios, null) no hay producto, aunque en STOCK haya otro SIN serie', async () => {
     await sim.planilla({ USUARIOS: [persona('administrador')], STOCK: [acc({ numero_serie: '', marca: 'Bell', modelo: 'Timbre' }), acc({ numero_serie: 'A01' })] });
     for (const serie of ['', '   ', undefined, null]) {
       assert.deepStrictEqual(await M.leerProducto(serie), { p: null }, JSON.stringify(serie));
-      assert.strictEqual(await M.productoReal(serie), null, JSON.stringify(serie));
     }
-    assert.strictEqual((await M.productoReal(' a01 ')).numero_serie, 'A01', 'con serie, la fila de esa serie');
+    assert.strictEqual((await M.leerProducto(' a01 ')).p.numero_serie, 'A01', 'con serie, la fila de esa serie');
   }],
 
   ['escribirStock con una marca { ultima_actualizacion } sin id: la hora se escribe en la fila (y la que no trae id no escribe ninguno)', async () => {

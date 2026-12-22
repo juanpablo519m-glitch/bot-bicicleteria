@@ -24,6 +24,11 @@
     {"id_movimiento":"M3","estado":"pendiente","numero_serie":"B01"}
     {"id_movimiento":"M4","tipo":"entrada","estado":"pendiente","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","fecha_creacion":"01-10-2026 10:00:00"}
 > JuanPablo dice "el proveedor no lo mando"
+  -> 301 [HTML] "❓ ¿Rechazo la entrada de 4 de Raleigh Mojave 2.0 (B01) por: «el proveedor no lo mando»?"
+     [["❌ Sí, rechazar|rejok","↩️ No, volver|main_menu"]]
+  sesion: "WAIT_REJ_CONF" {"movId":"M1","motivo":"el proveedor no lo mando"}
+> JuanPablo toca rejok
+  .. responde el boton (con id) ""
   -> 301 [HTML] "❌ Movimiento <b>M1</b> rechazado."
      [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
   -> 302 [HTML] "❌ Tu movimiento <b>M1</b> fue rechazado por Juan Pablo.\nMotivo: el proveedor no lo mando"
@@ -35,6 +40,11 @@
      [["❌ Cancelar|main_menu"]]
   sesion: "WAIT_REJ" {"movId":"M3"}
 > JuanPablo dice "no corresponde"
+  -> 301 [HTML] "❓ ¿Rechazo la  de  de Raleigh Mojave 2.0 (B01) por: «no corresponde»?"
+     [["❌ Sí, rechazar|rejok","↩️ No, volver|main_menu"]]
+  sesion: "WAIT_REJ_CONF" {"movId":"M3","motivo":"no corresponde"}
+> JuanPablo toca rejok
+  .. responde el boton (con id) ""
   -> 301 [HTML] "❌ Movimiento <b>M3</b> rechazado."
      [["📋 Ver más|pendientes","🏠 Menú|main_menu"]]
   sesion: "" {}
@@ -46,6 +56,11 @@
      (sin botones)
   sesion: "" {}
 > Rafael dice "tarde"
+  -> 303 [HTML] "❓ ¿Rechazo la entrada de 2 de Raleigh Mojave 2.0 (B01) por: «tarde»?"
+     [["❌ Sí, rechazar|rejok","↩️ No, volver|main_menu"]]
+  sesion: "WAIT_REJ_CONF" {"movId":"M4","motivo":"tarde"}
+> Rafael toca rejok
+  .. responde el boton (con id) ""
   -> 303 [HTML] "⚠️ El movimiento <b>M4</b> ya fue aprobado por Juan Pablo. No se tocó nada."
      [["📋 Ver pendientes|pendientes","🏠 Menú|main_menu"]]
   sesion: "" {}
@@ -54,7 +69,7 @@
      (sin botones)
   sesion: "" {}
   [STOCK]
-    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"4","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:19:22","color":"Negro"}
+    {"tipo":"accesorio","marca":"Raleigh","modelo":"Mojave 2.0","numero_serie":"B01","ubicacion":"local","stock_actual":"4","stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":17,"ultima_actualizacion":"15-06-2026 12:19:28","color":"Negro"}
     {"tipo":"accesorio","marca":"Giant","modelo":"Talon","numero_serie":"B02","ubicacion":"galpon","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"M","ficha_tecnica":"Aluminio","foto_url":"FOTO-B02","color":"Rojo","codigo_proveedor":"BIN7.0-29C"}
     {"tipo":"bicicleta","marca":"Giant","modelo":"Talon","numero_serie":"B03","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"L","color":"Rojo"}
     {"tipo":"accesorio","marca":"Bell","modelo":"Casco Sport","numero_serie":"A01","ubicacion":"local","stock_actual":5,"stock_minimo":1,"estado_unidad":"disponible","precio_max":15000,"precio_min":12000}
@@ -62,11 +77,11 @@
     {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 29","numero_serie":"C01","ubicacion":"local","stock_actual":1,"stock_minimo":1,"estado_unidad":"disponible","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
     {"tipo":"cuadro","marca":"Raleigh","modelo":"Cuadro 26","numero_serie":"C02","ubicacion":"local","stock_actual":0,"stock_minimo":1,"estado_unidad":"vendido","precio_costo":100000,"precio_max":300000,"precio_min":250000,"rodado":29,"talle":"XL","color":"Gris"}
   [MOVIMIENTOS_PENDIENTES]
-    {"id_movimiento":"M1","tipo":"entrada","estado":"rechazado","id_producto":"B01","numero_serie":"B01","cantidad":4,"referencia_doc":"Factura 1","telegram_id_operador":302,"nombre_operador":"Empleado","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:13","motivo_rechazo":"el proveedor no lo mando"}
+    {"id_movimiento":"M1","tipo":"entrada","estado":"rechazado","id_producto":"B01","numero_serie":"B01","cantidad":4,"referencia_doc":"Factura 1","telegram_id_operador":302,"nombre_operador":"Empleado","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:16","motivo_rechazo":"el proveedor no lo mando"}
     {"id_movimiento":"M2","tipo":"entrada","estado":"aprobado","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","nombre_aprobador":"Rafael","fecha_creacion":"01-10-2026 10:00:00"}
-    {"id_movimiento":"M3","estado":"rechazado","numero_serie":"B01","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_aprobacion":"15-06-2026 12:19:19","motivo_rechazo":"no corresponde"}
-    {"id_movimiento":"M4","tipo":"entrada","estado":"aprobado","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:22","stock_antes":"2"}
+    {"id_movimiento":"M3","estado":"rechazado","numero_serie":"B01","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_aprobacion":"15-06-2026 12:19:25","motivo_rechazo":"no corresponde"}
+    {"id_movimiento":"M4","tipo":"entrada","estado":"aprobado","id_producto":"B01","numero_serie":"B01","cantidad":2,"referencia_doc":"Factura 1","telegram_id_operador":3,"nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:28","stock_antes":"2"}
   [HISTORIAL]
-    {"id_movimiento":"M1","tipo":"entrada","estado":"rechazado","id_producto":"B01","cantidad":"4","referencia_doc":"Factura 1","telegram_id_operador":"302","nombre_operador":"Empleado","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:13","motivo_rechazo":"el proveedor no lo mando"}
-    {"id_movimiento":"M3","estado":"rechazado","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_aprobacion":"15-06-2026 12:19:19","motivo_rechazo":"no corresponde"}
-    {"id_movimiento":"M4","tipo":"entrada","estado":"aprobado","id_producto":"B01","cantidad":"2","referencia_doc":"Factura 1","telegram_id_operador":"3","nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:22"}
+    {"id_movimiento":"M1","tipo":"entrada","estado":"rechazado","id_producto":"B01","cantidad":"4","referencia_doc":"Factura 1","telegram_id_operador":"302","nombre_operador":"Empleado","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:16","motivo_rechazo":"el proveedor no lo mando"}
+    {"id_movimiento":"M3","estado":"rechazado","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_aprobacion":"15-06-2026 12:19:25","motivo_rechazo":"no corresponde"}
+    {"id_movimiento":"M4","tipo":"entrada","estado":"aprobado","id_producto":"B01","cantidad":"2","referencia_doc":"Factura 1","telegram_id_operador":"3","nombre_operador":"Operador","telegram_id_aprobador":"301","nombre_aprobador":"Juan Pablo","fecha_creacion":"01-10-2026 10:00:00","fecha_aprobacion":"15-06-2026 12:19:28"}

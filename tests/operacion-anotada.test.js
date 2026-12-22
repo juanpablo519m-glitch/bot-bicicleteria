@@ -29,7 +29,7 @@ sim.correr([
     await vrap(O);
     let alEscribirStock = null;
     await conAxios({ put: (u, b, o) => { if (enHoja(u, 'STOCK') && !alEscribirStock) alEscribirStock = JSON.parse(sim.filas('SESIONES').find(f => String(f.telegram_id) === String(op.telegram_id)).datos).op; return SIM.put(u, b, o); } }, () => O.toca('vrap_ok_A01'));
-    assert.deepStrictEqual([alEscribirStock.estado, alEscribirStock.boton, alEscribirStock.fase, alEscribirStock.stock.serie, alEscribirStock.stock.antes, alEscribirStock.stock.queda, typeof alEscribirStock.ts], ['VRAP_CONF', 'vrap_ok_A01', 'en-curso', 'A01', 5, 4, 'string']);
+    assert.deepStrictEqual([alEscribirStock.estado, alEscribirStock.boton.replace(/~[0-9a-f]{6}$/, ''), alEscribirStock.fase, alEscribirStock.stock.serie, alEscribirStock.stock.antes, alEscribirStock.stock.queda, typeof alEscribirStock.ts], ['VRAP_CONF', 'vrap_ok_A01', 'en-curso', 'A01', 5, 4, 'string']);
     assert.match(O.texto(), /^✅ <b>Venta rápida registrada<\/b>/);
     assert.deepStrictEqual([stockDe('A01'), ventas().length], [4, 1]);
     const fila = sim.filas('SESIONES').find(f => String(f.telegram_id) === String(op.telegram_id));
@@ -157,7 +157,8 @@ sim.correr([
     assert.match(J.texto(), /^✅ Factura <b>FAC-1<\/b> marcada como realizada\./);
     // un usuario: no quedo -> sin ✅, abierta; Terminar lo agrega UNA vez
     await J.toca('admin', 'adm_user');
-    await conConsola(() => conAxios({ put: (u, b, o) => (enHoja(u, 'USUARIOS') ? Promise.reject(rechazo()) : SIM.put(u, b, o)) }, () => J.dice('555,Nuevo,operador')));   // (no llego y se pudo releer: "no")
+    await J.dice('555,Nuevo,operador');
+    await conConsola(() => conAxios({ put: (u, b, o) => (enHoja(u, 'USUARIOS') ? Promise.reject(rechazo()) : SIM.put(u, b, o)) }, () => J.toca('useralta_ok')));   // (no llego y se pudo releer: "no")
     assert.match(J.texto(), /^❌ No pude dar de alta a Nuevo \(Google no contestó\)\. Quedó como operación sin terminar/);
     assert.deepStrictEqual([J.botones(), sim.filas('USUARIOS').length, R.recibidos().length], [TERMINAR, 2, 0], 'no llego (y se pudo releer): sin aviso a los admins');
     await J.toca('op_terminar');
@@ -166,9 +167,10 @@ sim.correr([
     // dudoso: llego y no se pudo releer -> "pude?"; Terminar lo ve y no lo duplica
     await J.toca('admin', 'adm_user');
     let llego = false;
-    await conConsola(() => conAxios({ put: async (u, b, o) => { if (!llego && enHoja(u, 'USUARIOS')) { llego = true; await SIM.put(u, b, o); throw rechazo(); } return SIM.put(u, b, o); }, get: (u, o) => (llego && enHoja(u, 'USUARIOS') ? Promise.reject(rechazo()) : SIM.get(u, o)) }, () => J.dice('556,Otro,operador')));
+    await J.dice('556,Otro,operador');
+    await conConsola(() => conAxios({ put: async (u, b, o) => { if (!llego && enHoja(u, 'USUARIOS')) { llego = true; await SIM.put(u, b, o); throw rechazo(); } return SIM.put(u, b, o); }, get: (u, o) => (llego && enHoja(u, 'USUARIOS') ? Promise.reject(rechazo()) : SIM.get(u, o)) }, () => J.toca('useralta_ok')));
     assert.match(J.texto(), /^⚠️ No pude confirmar con Google si pude dar de alta a Otro/);
-    assert.strictEqual(R.texto(), `⚠️ ${jp.nombre}: no pude confirmar con Google si quedó el alta de un usuario. Quedó anotada como operación sin terminar: la completo apenas Google conteste (no la carguen de nuevo).`, 'dudoso: los otros admins avisados (R2)');
+    assert.strictEqual(R.texto(), `⚠️ ${jp.nombre}: no pude confirmar con Google si quedó el alta de Otro. Quedó anotada como operación sin terminar: la completo apenas Google conteste (no la carguen de nuevo).`, 'dudoso: los otros admins avisados (R2)');
     await J.dice('cualquier cosa');
     assert.deepStrictEqual([sim.filas('USUARIOS').filter(u => String(u.telegram_id) === '556').length, J.texto()], [1, '✅ Usuario Otro (operador) agregado.']);
     // COMPRAS: 3 productos (dos iguales), el segundo no sale -> sin ✅; Terminar escribe SOLO el que falta

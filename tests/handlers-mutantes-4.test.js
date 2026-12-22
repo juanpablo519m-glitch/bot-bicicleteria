@@ -194,6 +194,7 @@ dorados('handlers-mutantes-4', [
     const j = g.como(jp(), 'JuanPablo');
     await j.toca('adm_user');
     await j.dice('9003, Nueva Admin, administrador');
+    await j.toca('useralta_ok');
     g.hojas('USUARIOS');
     // el panel admin: la cuenta de productos de la planilla no cuenta filas fantasma (sin serie ni marca)
     await j.toca('adm_reload');
@@ -209,7 +210,7 @@ dorados('handlers-mutantes-4', [
     await e.dice('Beto, Calle 2, 12345, C, 99000, Efectivo');                       // sin DNI reconocible, 6 datos
     await e.toca('venta_ok_A02');
     await e.toca('vender_A01');
-    await e.dice('Cata, Calle 3, 12345, C, 500, Efectivo, cata@example.invalid, 1155550000');   // sin DNI reconocible, con mail y telefono
+    await e.dice('Cata, Calle 3, 12345, C, 15000, Efectivo, cata@example.invalid, 1155550000');   // sin DNI reconocible, con mail y telefono
     await e.toca('venta_ok_A01');
     await e.toca('vrap_A01');
     await e.dice('Dora, Efectivo');

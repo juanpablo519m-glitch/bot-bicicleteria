@@ -13,7 +13,7 @@ const { HEADERS, refreshCache, state } = require('../lib/sheets');
 const { tgSend } = require('../lib/telegram');
 const { arrancar } = require('../lib/arranque');
 const { ventaRetenida, ventasRetenidas, olvidarRetenidas } = require('../lib/venta-retenidas');
-const { productoReal } = require('../lib/stock-movimientos');
+const { leerProducto } = require('../lib/stock-movimientos');
 const { PROCESO, soltarLasMias } = require('../lib/dueno');
 const { guardarSesion } = require('../lib/sesiones');
 const { horaParaEscribir } = require('../lib/marca');
@@ -190,7 +190,7 @@ sim.correr([
     await refreshCache();
     assert.strictEqual(cache.stock[0].id_operacion, 'OP-viejo000000');
     sim.hojas.STOCK[0][HEADERS.STOCK.length] = '';
-    await productoReal('A01');
+    await leerProducto('A01');
     assert.ok(!('id_operacion' in cache.stock[0]));
   }],
 
