@@ -58,7 +58,7 @@ sim.correr([
     assert.strictEqual(menu(r.opciones[0].texto, { elegida: r.opciones[0] }).texto, 'Ana, Bell Casco Sport, 15, efectivo');
     assert.strictEqual(menu('Ana, Kenda Cinta, 15, efectivo').texto, 'Ana, Kenda Cinta, 15, efectivo');   // (sin precio de lista no hay con que comparar)
   }],
-  ['la unidad que no calza se elige; "ninguna" no baja stock', () => {
+  ['la unidad que no calza se elige; "es otra" no baja stock', () => {
     const r = bicis('Ana, Raleigh Mojave 2.0 talle 19, 300000, efectivo');
     assert.match(r.decir, /¿Cuál se lleva\?.*no calza justo/s);
     assert.deepStrictEqual(botones(r).length, 2);

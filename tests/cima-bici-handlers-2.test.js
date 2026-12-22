@@ -127,13 +127,13 @@ sim.correr([
     assert.match(todo(A), /no la carguen de nuevo/);
   }],
 
-  ['venta rapida con un numero suelto despues del precio y un mail ("15000, 5, juan@mail.com"): el 5 NO son centavos (sobra la forma de pago), el precio queda 15000', async () => {
+  ['venta rapida con un numero suelto despues del precio y un mail ("15000, 5, juan@example.invalid"): el 5 NO son centavos (sobra la forma de pago), el precio queda 15000', async () => {
     const op = persona('operador'), O = como(op);
     await sim.planilla({ USUARIOS: [op], STOCK: [acc()], SESIONES: [sesion(op, 'VR_DATA', { tipo: 'accesorio' })] });
-    await O.dice('Ana, Bell Casco Sport, 15000, 5, juan@mail.com');
-    assert.match(O.texto(), /No conozco «5, juan@mail\.com» como forma de pago/);
+    await O.dice('Ana, Bell Casco Sport, 15000, 5, juan@example.invalid');
+    assert.match(O.texto(), /No conozco «5, juan@example\.invalid» como forma de pago/);
     await O.toca(elDe(O, /Dejarla como la escribí/));
-    assert.match(O.texto(), /💵 \$15000 — 5, juan@mail\.com/);
+    assert.match(O.texto(), /💵 \$15000 — 5, juan@example\.invalid/);
   }],
 
   ['"¿Cuantas son?": un boton que no es ninguno de los dos que se ofrecieron avisa que ya no vale y deja el boton Cancelar', async () => {

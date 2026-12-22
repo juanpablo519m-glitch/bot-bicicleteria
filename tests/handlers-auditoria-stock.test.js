@@ -96,7 +96,7 @@ sim.correr([
     await sim.correrDiferidos();   // (la vista de bicis se rearma 2 s despues de una venta que toco el stock)
   }],
 
-  ['2b. la venta del menu NO adivina: sin producto que coincida, con DOS que coinciden, o ya vendido, queda registrada y avisa que no toco el stock', async () => {
+  ['2b. la venta del menu NO adivina: sin producto que coincida, o con DOS que coinciden, queda registrada y avisa que no toco el stock; una ya vendida no se registra', async () => {
     pasaUnMinuto();
     const op = persona('operador'), o = como(op);
     await sim.planilla({ USUARIOS: [op], STOCK: [
@@ -105,13 +105,17 @@ sim.correr([
       acc({ numero_serie: 'A05', marca: 'Trek', modelo: '', stock_actual: 2 }), acc({ numero_serie: '', marca: 'Giant', modelo: 'Bomba', stock_actual: 2 }),
       acc({ numero_serie: 'A06', marca: 'Cube', modelo: 'Bidon', stock_actual: 0, estado_unidad: 'vendido' }),
       bici({ numero_serie: 'B01', marca: 'Cube', modelo: 'Bidon' })], VENTAS_ACCESORIOS: [], VENTAS_BICICLETAS: [] });
-    const vende = async (tipo, texto, cual = /Ninguna: no bajes el stock/) => { pasaUnMinuto(); await o.toca('venta_rapida', tipo); await o.dice(texto); if (/¿Cuál se lleva\?/.test(o.texto())) await o.toca(elDe(o, cual)); await o.toca('vr_ok'); return o.texto(); };
-    for (const desc of ['Bell Casco Sport', 'Casco inexistente', 'Trek', 'Timbre', 'Giant Bomba', 'Cube Bidon']) {
+    const vende = async (tipo, texto, cual = /Es otra: registrala sin bajar el stock/) => { pasaUnMinuto(); await o.toca('venta_rapida', tipo); await o.dice(texto); if (/¿Cuál se lleva\?/.test(o.texto())) await o.toca(elDe(o, cual)); await o.toca('vr_ok'); return o.texto(); };
+    for (const desc of ['Bell Casco Sport', 'Casco inexistente', 'Trek', 'Timbre', 'Giant Bomba']) {
       const t = await vende('vr_acc', `Ana, ${desc}, 1000, Efectivo`);
       assert.match(t, /No bajé el stock: no encontré UN solo producto a la venta/, desc);
     }
+    // (22/12/2026: "Cube Bidon", sin stock, quedaba registrada: una segunda venta de lo mismo)
+    pasaUnMinuto(); await o.toca('venta_rapida', 'vr_acc'); await o.dice('Ana, Cube Bidon, 1000, Efectivo');
+    assert.match(o.texto(), /^❌ Sin stock: <b>Cube Bidon<\/b> \(A06\)/);
+    assert.ok(!o.botones().includes('vr_ok'));
     assert.deepStrictEqual(['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'B01'].map(stockDe), [5, 3, 2, 2, 2, 0, 1], 'ningun stock se movio');
-    assert.strictEqual(sim.filas('VENTAS_ACCESORIOS').length, 6, 'las ventas quedaron registradas igual');
+    assert.strictEqual(sim.filas('VENTAS_ACCESORIOS').length, 5, 'las ventas quedaron registradas igual');
     // una serie de otro tipo: la bici B01 no se vende como accesorio, ni un accesorio como bicicleta
     const t = await vende('vr_bici', 'Ana, Bell Casco Sport, 1000, Efectivo');
     assert.match(t, /No bajé el stock/);

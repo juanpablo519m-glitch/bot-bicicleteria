@@ -90,9 +90,9 @@ sim.correr([
     await sim.planilla({ USUARIOS: [adm], STOCK: [acc({ numero_serie: 'A01', stock_actual: 5 })], FACTURAS: [], VENTAS_ACCESORIOS: [] });
     // venta con factura: 8 campos justos (precio, forma de pago "12 cuotas", mail, telefono)
     await a.toca('vender_A01');
-    await a.dice('Juan, Calle 1, 12345678, B, 280000, 12 cuotas, juan@mail.com, 1155667788');
+    await a.dice('Juan, Calle 1, 12345678, B, 280000, 12 cuotas, juan@example.invalid, 1155667788');
     let d = datosDe(adm);
-    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail, d.telefono], ['280000', '12 cuotas', 'juan@mail.com', '1155667788']);
+    assert.deepStrictEqual([d.precio, d.forma_pago, d.mail, d.telefono], ['280000', '12 cuotas', 'juan@example.invalid', '1155667788']);
     // venta con factura: un "12" en el ultimo campo (la cuenta justa) NO es una forma de pago segura: el bot pregunta (ronda 2, 23/11); si dice que es otro dato, es la forma de pago
     await a.toca('vender_A01');
     await a.dice('Juan, Calle 1, 12345678, B, 280000, 12');

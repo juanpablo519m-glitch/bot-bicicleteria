@@ -22,9 +22,9 @@ sim.correr([
     await q.toca('vr_ok');
     assert.strictEqual(stockDe('B01'), 0);
   }],
-  ['"ninguna" vende sin bajar stock, y la vista lo dice', async () => {
+  ['"es otra" vende sin bajar stock, y la vista lo dice', async () => {
     const u = persona('operador'), q = await venta(u, 'vr_bici', 'Ana, Raleigh Mojave 2.0 talle 19, 300000, efectivo');
-    await q.toca(elDe(q, /Ninguna/));
+    await q.toca(elDe(q, /Es otra/));
     assert.match(q.texto(), /No bajo el stock/);
     await q.toca('vr_ok');
     assert.strictEqual(stockDe('B01'), 1);

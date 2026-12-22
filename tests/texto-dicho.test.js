@@ -77,6 +77,8 @@ sim.correr([
     for (const t of ['son 1', 'son un casco', 'son 1000', 'son 12.500', 'son 3 mil', 'son 3k', 'son 5 lucas', 'son 3 cuotas', 'son 6 pagos', 'son varios', 'efectivo son 2', 'Edison 5', 'sonia 5', '2', '']) assert.strictEqual(cuantosSon(t), null, t);
     assert.deepStrictEqual(importesEn('efectivo, son 14.000'), { valores: [14000], resto: 'efectivo' });
     assert.deepStrictEqual(importesEn('efectivo, son 2'), { valores: [], resto: 'efectivo, son 2' });
+    for (const [t, v] of [['14000.50', 14000.5], ['14.000.5', 14000.5], ['1.5 mil', 1500], ['14.55 mil', 14550]]) assert.deepStrictEqual(importesEn(`${t}, efectivo`), { valores: [v], resto: 'efectivo' }, t);   // (los centavos con punto)
+    assert.deepStrictEqual(importesEn('4555.123'), { valores: [4555], resto: '.123' });   // (tres cifras no son centavos)
     assert.deepStrictEqual(importesEn('Edison 14000'), { valores: [14000], resto: 'Edison' });
   }],
   ['empieza con plata, no con una cantidad', () => {

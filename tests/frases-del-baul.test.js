@@ -68,19 +68,83 @@ sim.correr([
       assert.strictEqual(sesionDe(q.u).estado, 'VRAP_DATA');
     }
     for (const [t, forma] of [['Ana, 1, efectivo', '1, efectivo'], ['Ana, tarjeta, 3', 'tarjeta, 3'], ['Ana, tarjeta, 3 cuotas', 'tarjeta, 3 cuotas'], ['Ana, 15000, efectivo', 'efectivo'],
-      ['Ana, 3, tarjeta', '3, tarjeta'], ['Ana, 12, sin interes, visa', '12, sin interes, visa'], ['Ana, 15.000,50, efectivo', '50, efectivo']]) {
+      ['Ana, 3, tarjeta', '3, tarjeta'], ['Ana, 12, sin interes, visa', '12, sin interes, visa'], ['Ana, 15.000,00, efectivo', 'efectivo'],
+      ['Ana, 15.000, 12, visa', '12, visa'], ['Ana, 15.000, 12, sin interes, visa', '12, sin interes, visa'], ['Ana, efectivo, 1', 'efectivo, 1']]) {
       const q = await abrir('vrap_A01');
       await q.dice(t);
       assert.deepStrictEqual([sesionDe(q.u).estado, datosDe(q.u).forma_pago], ['VRAP_CONF', forma], t);
     }
-    const q = await abrir('vrap_A01');   // (el 20 son los centavos: lo que se pregunta es el precio)
-    await q.dice('Ana, 150.000,20, efectivo');
-    assert.match(q.texto(), /¿Cuál es el precio\?/);
-    await q.toca(elDe(q, /150\.000/));   // (y al elegirlo, el 20 que quedó no pasa a ser una cantidad)
-    assert.deepStrictEqual([sesionDe(q.u).estado, String(datosDe(q.u).precio), datosDe(q.u).forma_pago], ['VRAP_CONF', '150000', '20, efectivo']);
-    await q.toca('vrap_A01');
+    const q = await abrir('vrap_A01');
     await q.dice('Ana, 6, pagos con visa');
     assert.match(q.texto(), /¿Cómo pagó\?/);
+  }],
+  ['desde la ficha, los centavos de un importe son del importe, no de la forma de pago', async () => {
+    for (const [t, importe, precio, forma] of [['Ana, 15.000,50, efectivo', '$15.000,50', '15000.5', 'efectivo'], ['Ana, 150.000,20, efectivo', '$150.000,20', '150000.2', 'efectivo'], ['Ana, efectivo, 14.000,75', '$14.000,75', '14000.75', 'efectivo'],
+      ['Ana,14000,50,efectivo', '$14.000,50', '14000.5', 'efectivo'], ['Ana, $ 14.000,50, tarjeta', '$14.000,50', '14000.5', 'tarjeta'], ['Ana, 14.000,50, 3, tarjeta', '$14.000,50', '14000.5', '3, tarjeta']]) {
+      const q = await abrir('vrap_A01');
+      await q.dice(t);
+      assert.match(q.texto(), /¿Cuál es el precio\?/, t);
+      assert.deepStrictEqual(opciones(q), [importe, '$15.000 (el sugerido)'], t);
+      await q.toca(elDe(q, /,/));
+      assert.deepStrictEqual([sesionDe(q.u).estado, String(datosDe(q.u).precio), datosDe(q.u).forma_pago], ['VRAP_CONF', precio, forma], t);
+      assert.ok(q.texto().includes(`💰 ${importe} — ${forma}\n`), t);
+      await q.dice('mejor 300');
+      assert.ok(q.texto().includes(` por ${importe}: `), t);   // (el mismo importe en cada pantalla)
+    }
+    const q = await abrir('vrap_A01');
+    await q.dice('Ana, 14.000,50');
+    await q.toca(elDe(q, /,50/));
+    assert.match(q.texto(), /Falta la forma de pago/);
+    await q.toca(elDe(q, /Efectivo/));
+    await q.toca('vrap_ok');
+    assert.match(q.texto(), /💰 \$14\.000,50 — Efectivo/);
+    assert.strictEqual(sim.filas('VENTAS_ACCESORIOS')[0].precio, '14000,5');
+    for (const t of ['Ana, 14.000, 12', 'Ana,14.000,12,tarjeta']) {   // (pueden ser las cuotas: no se toma como centavos y queda a la vista)
+      const z = await abrir('vrap_A01');
+      await z.dice(t);
+      assert.deepStrictEqual(opciones(z), ['$14.000', '$15.000 (el sugerido)'], t);
+      await z.toca(elDe(z, /14\.000/));
+      assert.ok(z.texto().includes('12'), t);
+    }
+  }],
+  ['una cantidad suelta después de la forma de pago, o en el lugar del precio, se pregunta: no queda en la forma de pago ni es un precio de $2', async () => {
+    for (const [t, que] of [['Ana, casco sport bell, 30000, efectivo, 2', '2'], ['Ana, casco sport bell, 30000, efectivo, x2', 'x2'], ['Ana, casco sport bell, 30000, efectivo, dos', 'dos'], ['Ana, casco sport bell, 30000, transferencia, 2 unidades', '2 unidades'],
+      ['Ana, casco sport bell, 2, 15000', '2'], ['Ana, casco sport bell, 2, 15000, efectivo', '2'], ['Ana, casco sport bell, x2, 15 mil, efectivo', 'x2']]) {
+      const q = await venta('vr_acc', t);
+      assert.match(q.texto(), new RegExp(`^🤔 No entiendo «${que}»: si es la cantidad, va adelante de la descripción`), t);
+      assert.deepStrictEqual([q.botones(), sesionDe(q.u).estado], [['main_menu'], 'VR_DATA'], t);
+    }
+    for (const [t, forma] of [['Ana, casco sport bell, 15000, tarjeta, 6', 'tarjeta, 6'], ['Ana, casco sport bell, 15000, visa, 12, sin interes', 'visa, 12, sin interes'], ['Ana, casco sport bell, 15000, echeq, 30', 'echeq, 30'],
+      ['Ana, casco sport bell, 15000, efectivo, 1', 'efectivo, 1']]) {
+      const q = await venta('vr_acc', t);
+      assert.deepStrictEqual([sesionDe(q.u).estado, datosDe(q.u).forma_pago], ['VR_CONF', forma], t);
+    }
+    const f = await abrir('vrap_A01');
+    await f.dice('Ana, efectivo, 2');
+    assert.match(f.texto(), /^🤔 No entiendo «2»: desde la ficha se vende una sola unidad/);
+    const q = await abrir('vender_B01');
+    await q.dice('Ana, Calle 1, 12345678, B, 300000, Efectivo, 2, ana@example.invalid');
+    assert.match(q.texto(), /^🤔 No entiendo «2»: en una venta con factura se vende una sola unidad/);
+  }],
+  ['"visa, son 3 cuotas" se conoce, y "camara kenda 29 valvula 48" es la cámara 29', async () => {
+    for (const forma of ['visa, son 3 cuotas', 'tarjeta, son tres cuotas', 'son 6 cuotas visa']) assert.deepStrictEqual(bajo(await venta('vr_acc', `Ana, casco sport bell, 15000, ${forma}`)), ['VR_CONF', 'A01', 1, '15000'], forma);
+    for (const forma of ['visa, son muchas cuotas', 'visa, son 90 cuotas', 'visa, son de Beto']) assert.match((await venta('vr_acc', `Ana, casco sport bell, 15000, ${forma}`)).texto(), /¿Cómo pagó\?/, forma);
+    for (const d of ['camara kenda 29 valvula 48', 'camara kenda 29 válvula de 48 mm', 'camara kenda 29 valvula presta 48mm', 'camara kenda 29 valvula']) assert.deepStrictEqual(bajo(await venta('vr_acc', `Ana, ${d}, 8000, efectivo`)), ['VR_CONF', 'A03', 1, '8000'], d);
+    for (const d of ['camara kenda 29 48', 'camara kenda 29 valvula 48 reforzada', 'camara kenda 29 valvula 48 26', 'cubierta kenda 700 25', 'casco sport bell valvula 48']) assert.match((await venta('vr_acc', `Ana, ${d}, 8000, efectivo`)).texto(), /¿Cuál se lleva\?/, d);
+    const u = persona('operador');   // (si la cámara cargada dice su válvula, tiene que calzar)
+    await sim.planilla({ STOCK: [acc({ marca: 'Kenda', modelo: 'Camara 29 valvula', numero_serie: 'A06' })], USUARIOS: [u] });
+    const q = como(u);
+    await q.toca('venta_rapida', 'vr_acc');
+    await q.dice('Ana, camara kenda 29 valvula 48, 8000, efectivo');
+    assert.match(q.texto(), /¿Cuál se lleva\?/);
+    const camaras = [acc({ marca: 'Kenda', modelo: 'Camara 29', numero_serie: 'A03' }), acc({ marca: 'Kenda', modelo: 'Camara 29 valvula 48', numero_serie: 'A06' }), acc({ marca: 'Kenda', modelo: 'Camara 26', color: 'valvula 40', numero_serie: 'A07' })];
+    for (const [d, serie] of [['camara kenda 29 valvula 48', 'A06'], ['camara kenda 29', 'A03'], ['camara kenda 26 valvula 40', 'A07'], ['camara kenda 26 valvula 48', null]]) {   // (la que dice su válvula, antes que la que no la dice; si dice otra, no calza)
+      await sim.planilla({ STOCK: camaras, USUARIOS: [u] });
+      await q.toca('venta_rapida', 'vr_acc');
+      await q.dice(`Ana, ${d}, 8000, efectivo`);
+      if (serie) assert.deepStrictEqual(bajo({ u }), ['VR_CONF', serie, 1, '8000'], d);
+      else assert.match(q.texto(), /¿Cuál se lleva\?/, d);
+    }
   }],
   ['"son 12.500,50" es el precio con sus centavos', async () => {
     const q = await venta('vr_acc', 'Ana, casco sport bell, son 12.500,50, efectivo');
@@ -187,7 +251,38 @@ sim.correr([
     assert.deepStrictEqual(await con('Tarjeta, 3 cuotas, sin interes, 1155667788'), ['Tarjeta, 3 cuotas, sin interes', '', '1155667788']);
     assert.deepStrictEqual(await con('Efectivo, 1155667788, juan@example.invalid'), ['Efectivo', 'juan@example.invalid', '1155667788']);
     assert.deepStrictEqual(await con('Tarjeta, 3, cuotas, juan@example.invalid'), ['Tarjeta, 3, cuotas', 'juan@example.invalid', '']);
-    assert.deepStrictEqual(await con('Tarjeta, 3 cuotas, tel 1155667788'), ['Tarjeta, 3 cuotas', '', 'tel 1155667788']);
+    assert.deepStrictEqual(await con('Tarjeta, 3 cuotas, tel 1155667788'), ['Tarjeta, 3 cuotas', '', '1155667788']);
+    // (22/12/2026: de "tel 11 5566-7788" y "mail ana@..." se guarda el dato, sin la palabra; tambien despues de otra pregunta, que vuelve a leer lo escrito)
+    for (const [t, mail, tel] of [['tel 11 5566-7788, mail ana@example.invalid', 'ana@example.invalid', '11 5566-7788'], ['Mail: ana@example.invalid, Teléfono: 11 5566-7788', 'ana@example.invalid', '11 5566-7788'], ['cel. +54 9 11 5566-7788, e-mail ana@example.invalid', 'ana@example.invalid', '+54 9 11 5566-7788'],
+      ['correo:ana@example.invalid, tel 5550000', 'ana@example.invalid', '5550000'], ['mail@example.invalid, 1155667788', 'mail@example.invalid', '1155667788'], ['mailen@example.invalid, 1155667788', 'mailen@example.invalid', '1155667788']]) {
+      assert.deepStrictEqual(await con(`Efectivo, ${t}`), ['Efectivo', mail, tel], t);
+      const q = await abrir('vender_B01');
+      await q.dice(`Ana, Calle 1, 12345678, B, 300000, trueque, ${t}`);
+      await q.toca(elDe(q, /Efectivo/));
+      const d = datosDe(q.u);
+      assert.deepStrictEqual([d.forma_pago, d.mail, d.telefono], ['Efectivo', mail, tel], `preguntando: ${t}`);
+      const adm = persona('administrador');
+      await sim.planilla({ USUARIOS: [adm] });
+      const f = como(adm);
+      await f.toca('admin', 'factura');
+      await f.dice(`Ana, Calle 1, 12345678, B, Bici, 300000, ${t}`);
+      assert.deepStrictEqual([sesionDe(adm).estado, datosDe(adm).mail, datosDe(adm).telefono], ['FACT_CONF', mail, tel], `factura: ${t}`);
+    }
+    const q = await abrir('vender_B01');   // (al editar se copia el renglón entero: un teléfono de siete cifras tiene que volver a leerse como teléfono)
+    await q.dice('Ana, Calle 1, 12345678, B, 300000, Efectivo, tel 5550000');
+    await q.toca('venta_edit');
+    const [, renglon] = /<code>(Ana.*)<\/code>/.exec(q.texto());
+    await q.dice(renglon);
+    assert.deepStrictEqual([sesionDe(q.u).estado, datosDe(q.u).forma_pago, datosDe(q.u).telefono], ['VENTA_CONF', 'Efectivo', '5550000']);
+    const adm = persona('administrador');   // (en los datos de factura, lo que no se reconoce sigue yendo por su lugar)
+    await sim.planilla({ USUARIOS: [adm] });
+    const f = como(adm);
+    for (const [t, mail, tel] of [['no tiene, 1155667788', 'no tiene', '1155667788'], ['1155667788, ana@example.invalid', 'ana@example.invalid', '1155667788'], ['ana@example.invalid, beto@example.invalid', 'ana@example.invalid', 'beto@example.invalid'], ['sin mail', 'sin mail', ''], [', 5550000', '', '5550000']]) {
+      await f.toca('admin', 'factura');
+      await f.dice(`Ana, Calle 1, 12345678, B, Bici, 300000, ${t}`);
+      if (sesionDe(adm).estado === 'FACT_CONF') assert.deepStrictEqual([datosDe(adm).mail, datosDe(adm).telefono], [mail, tel], t);
+      else assert.match(f.texto(), /leí «|No entiendo/, t);
+    }
   }],
   ['"pago pendiente" como referencia de un producto nuevo se puede dejar con su botón (cerrado: ya no pasaba)', async () => {
     const q = await abrir('movimiento', 'mov_nuevo');

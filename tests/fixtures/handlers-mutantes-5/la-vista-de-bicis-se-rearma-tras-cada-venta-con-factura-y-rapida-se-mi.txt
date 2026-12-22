@@ -1,6 +1,6 @@
 > Empleado toca vender_B04
   .. responde el boton (con id) ""
-  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Giant Atlas R29 TM Azul\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Giant Atlas R29 TM Azul\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@example.invalid, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
      [["❌ Cancelar|main_menu"]]
   sesion: "VENTA_DATA" {"numero_serie":"B04","descripcion":"Giant Atlas R29 TM Azul"}
 > Empleado dice "Ana Perez, Calle 1, 12345678, B, 280000, Efectivo"

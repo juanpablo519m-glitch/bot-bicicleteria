@@ -10,7 +10,7 @@
   sesion: (ninguna)
 > Empleado toca vender_B01
   .. responde el boton (con id) ""
-  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Raleigh Mojave 2.0 R29 T17 Negro\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Raleigh Mojave 2.0 R29 T17 Negro\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@example.invalid, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
      [["❌ Cancelar|main_menu"]]
   sesion: "VENTA_DATA" {"numero_serie":"B01","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro"}
 > Empleado dice "Ana, Calle 1"
@@ -74,7 +74,7 @@
     {"fecha":"15-06-2026 12:06:58","nombre":"Ana Perez","descripcion":"Raleigh Mojave 2.0 R29 T17 Negro","precio":"280000","forma_pago":"Efectivo","operador":"Empleado"}
 > Empleado toca vender_B02
   .. responde el boton (con id) ""
-  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Giant Talon R29 TM Rojo\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $0), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Giant Talon R29 TM Rojo\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $0), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@example.invalid, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
      [["❌ Cancelar|main_menu"]]
   sesion: "VENTA_DATA" {"numero_serie":"B02","descripcion":"Giant Talon R29 TM Rojo"}
 > Empleado dice "Perez, Ana, Calle 1, 12.345.678, c, 99,5, Debito, 3 cuotas"
@@ -97,7 +97,7 @@
   sesion: "" {}
 > Empleado toca vender_A01
   .. responde el boton (con id) ""
-  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Bell Casco Sport\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $15.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@example.invalid, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
      [["❌ Cancelar|main_menu"]]
   sesion: "VENTA_DATA" {"numero_serie":"A01","descripcion":"Bell Casco Sport"}
 > Empleado dice "Beto, Calle 2, 30111222, A, 15000, Efectivo"
@@ -111,7 +111,7 @@
   sesion: "" {}
 > Empleado toca vender_C01
   .. responde el boton (con id) ""
-  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Raleigh Cuadro 29 R29 TXL Gris\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Raleigh Cuadro 29 R29 TXL Gris\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $300.000), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@example.invalid, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
      [["❌ Cancelar|main_menu"]]
   sesion: "VENTA_DATA" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris"}
 > Empleado dice "Cata, Calle 3, 30111222, A, , Efectivo"
@@ -129,7 +129,7 @@
   sesion: "VENTA_DATA" {"numero_serie":"C01","descripcion":"Raleigh Cuadro 29 R29 TXL Gris"}
 > Empleado toca vender_B04
   .. responde el boton (con id) ""
-  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Trek Loki\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $412.500), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
+  -> 302 [HTML] "💰 <b>Registrar Venta</b>\n📦 Trek Loki\n\nMandame los datos separados por coma:\n<code>Nombre, Domicilio, DNI/CUIT, Tipo (A/B/C), Precio (sugerido: $412.500), Forma de pago, Mail, Teléfono</code>\n\n<i>Ejemplo:</i>\n<code>Juan Pérez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@example.invalid, 1155667788</code>\n<i>Mail y teléfono son opcionales, podés dejarlos vacíos.</i>"
      [["❌ Cancelar|main_menu"]]
   sesion: "VENTA_DATA" {"numero_serie":"B04","descripcion":"Trek Loki"}
 > Empleado dice "Dani, Calle 3, 30111222, A, 15000, Efectivo, dani@example.invalid, +54 9 11 5555-0000"

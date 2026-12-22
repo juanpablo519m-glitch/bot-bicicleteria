@@ -3,7 +3,7 @@
 // "$ 99,5") no parte el campo cuando hace falta unirlo, NO se une cuando el numero suelto es otra cosa (cuotas, mail, telefono) y, si pueden ser las dos cosas, NO SE ADIVINA:
 // se pregunta (dudaDeMonto). Correr desde bot-node:  node tests/importes.test.js
 const assert = require('assert');
-const { indiceDni, lecturaDelMonto, dudaDeMonto, unirPrecio, ubicarPago, limpiarPrecio, precioValido, conComa, precioMostrado } = require('../lib/importes');
+const { indiceDni, lecturaDelMonto, dudaDeMonto, unirPrecio, ubicarPago, soloElDato, telefonoEscrito, limpiarPrecio, precioValido, conComa, pesos, precioMostrado } = require('../lib/importes');
 
 let ok = 0;
 const t = (n, fn) => { fn(); ok++; console.log('  ok  ' + n); };
@@ -77,7 +77,7 @@ t('lo que el usuario elige cuando se le pregunta: "junto" une, "separado" deja t
 });
 
 t('CON forma de pago: lo que sigue es un mail o un telefono: el numero suelto es la forma de pago (12 cuotas): no se une; solo se une si sobran campos (sin duda)', () => {
-  for (const s of ['a, b, 280000, 12, juan@mail.com, 1155667788', 'a, b, 280000, 12, 1155667788', 'a, b, 280000, 12, +54 9 11 5555-0000', 'a, b, 280000, 12, (011) 4555-0000']) {
+  for (const s of ['a, b, 280000, 12, juan@example.invalid, 1155667788', 'a, b, 280000, 12, 1155667788', 'a, b, 280000, 12, +54 9 11 5555-0000', 'a, b, 280000, 12, (011) 4555-0000']) {
     assert.deepStrictEqual(unirPrecio(campos(s), 2, VENTA), campos(s), s);
     assert.strictEqual(lecturaDelMonto(campos(s), 2, VENTA), 'separado', s);
   }
@@ -145,6 +145,20 @@ t('precioValido: cifras con, a lo sumo, un decimal; vacio, "x", notacion cientif
   assert.strictEqual(precioValido(limpiarPrecio('1e5')), false);
   assert.strictEqual(precioValido(limpiarPrecio('')), false);
   assert.strictEqual(precioValido(limpiarPrecio('$ 1.250,50')), true);
+});
+
+t('soloElDato: de un mail o un telefono se guarda el dato, sin la palabra que lo nombra; una direccion que empieza con "mail" queda entera', () => {
+  for (const [x, dato] of [['tel 11 5566-7788', '11 5566-7788'], ['Tel.: 1155667788', '1155667788'], ['Teléfono: (011) 4555-0000', '(011) 4555-0000'], ['telefono 5550000', '5550000'], ['cel +54 9 11 5566-7788', '+54 9 11 5566-7788'], ['Celular: 1155667788', '1155667788'],
+    ['mail ana@example.invalid', 'ana@example.invalid'], ['Mail: ana@example.invalid', 'ana@example.invalid'], ['mail :ana@example.invalid', 'ana@example.invalid'], ['e-mail ana@example.invalid', 'ana@example.invalid'], ['Email  ana@example.invalid', 'ana@example.invalid'], ['correo: ana@example.invalid', 'ana@example.invalid'],
+    ...['', '1155667788', 'ana@example.invalid', 'mail@example.invalid', 'mail.ana@example.invalid', 'correo-ana@example.invalid', 'tel@example.invalid', 'tel ana', 'telma 1155667788', 'de tel 1155667788', 'mi mail ana@example.invalid'].map(igual => [igual, igual])]) assert.strictEqual(soloElDato(x), dato, x);
+});
+
+t('telefonoEscrito: siete cifras peladas se leen como un importe; para volver a escribirlas llevan su "tel"', () => {
+  for (const [x, escrito] of [['5550000', 'tel 5550000'], ['5 550 000', 'tel 5 550 000'], ['555-0000', '555-0000'], ['1155667788', '1155667788'], ['', '']]) assert.strictEqual(telefonoEscrito(x), escrito, x);
+});
+
+t('pesos: con sus miles y, si tiene centavos, con los dos', () => {
+  for (const [n, dice] of [[15000, '$15.000'], ['300000', '$300.000'], [14000.5, '$14.000,50'], ['99.75', '$99,75'], [2, '$2'], [0.5, '$0,50']]) assert.strictEqual(pesos(n), dice, String(n));
 });
 
 t('conComa: el precio guardado con punto decimal pasa a coma (como lo lee la planilla en es_AR); un entero, vacio o sin dato queda igual', () => {

@@ -171,7 +171,7 @@
 {"id":"F170","flujo":"VENTA","clase":"contraria","frase":"anular Juan Perez, Corrientes 123, 12345678, B, 280000, Efectivo","esperado":"no"},
 {"id":"F171","flujo":"VENTA","clase":"contraria","frase":"Juan Perez, Corrientes 123, 12345678, B, 280000, devolucion","esperado":"no"},
 {"id":"F172","flujo":"VENTA","clase":"afirmativa","frase":"Juan Perez, Corrientes 123, 12345678, B, 280000, Efectivo","esperado":"serie=B01 cant=1 precio=280000"},
-{"id":"F173","flujo":"VENTA","clase":"afirmativa","frase":"Juan Perez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@mail.com, 1155667788","esperado":"serie=B01 cant=1 precio=280000"},
+{"id":"F173","flujo":"VENTA","clase":"afirmativa","frase":"Juan Perez, Av. Corrientes 123, 12345678, B, 280000, Efectivo, juan@example.invalid, 1155667788","esperado":"serie=B01 cant=1 precio=280000"},
 {"id":"F174","flujo":"VENTA","clase":"afirmativa","frase":"Ana Gomez, Calle 9 numero 10, 20-12345678-9, A, 300.000, transferencia","esperado":"serie=B01 cant=1 precio=300000"},
 {"id":"F175","flujo":"VENTA","clase":"afirmativa","frase":"Nora Paz, San Juan 5, 23456789, C, 295000, tarjeta","esperado":"serie=B01 cant=1 precio=295000"},
 {"id":"F176","flujo":"FACT","clase":"contraria","frase":"no hacer factura Juan Perez, Corrientes 123, 12345678, B, Mojave, 280000","esperado":"no"},

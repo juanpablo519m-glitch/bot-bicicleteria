@@ -127,9 +127,11 @@ sim.correr([
     await sim.planilla({ USUARIOS: [jp, rafa], STOCK: [bici({ stock_actual: 1 })], VENTAS_BICICLETAS: [] });
     await ir(sim.boton(rafa.telegram_id, 'vrap_B01'));          // Rafael abre la venta y la deja a medias
     await ventaRapida(jp, 'B01');                              // Juan Pablo la vende
-    await ir(sim.texto(rafa.telegram_id, 'Pedro, Efectivo'), sim.boton(rafa.telegram_id, 'vrap_ok_B01'));
+    await ir(sim.texto(rafa.telegram_id, 'Pedro, Efectivo'));
+    assert.match(sim.ultimo(rafa.telegram_id).text, /sin stock/i);   // (22/12/2026: se lo dice al mandar los datos; antes, recien al tocar Confirmar)
+    await ir(sim.boton(rafa.telegram_id, 'vrap_ok_B01'));
     assert.strictEqual(sim.filas('VENTAS_BICICLETAS').length, 1);
-    assert.match(sim.ultimo(rafa.telegram_id).text, /sin stock|vendid/i);
+    assert.match(sim.ultimo(rafa.telegram_id).text, /ya no está abierta/);
   }],
 
   ['confirmar con el boton de OTRA venta no mezcla los datos de las dos', async () => {

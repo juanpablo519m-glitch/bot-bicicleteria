@@ -31,7 +31,6 @@ sim.correr([
       ['los centavos: junto', con(M, '300000, 12, cuotas'), /^1️⃣/], ['los centavos: suelto', con(M, '300000, 12, cuotas'), /^2️⃣/],
       ['el precio raro', con(M, '300, efectivo'), /^\$300\.000/], ['dos importes', con(M, '300000, efectivo 280000'), /^\$280\.000/], ['una corrección', con(M, '300000 no 280000, efectivo'), /^\$280\.000/],
       ['una duda', `Ana no se cual, ${M}, 300000, efectivo`, /Es así: seguir/], ['cuántas', con(M, '300000 cada una, efectivo'), /^1 unidad/], ['cuál se lleva', con(`${M} talle 19`, '300000, efectivo'), /Raleigh/],
-      ['la forma, sin que calce justo', con(`${M} talle 19`, '300000, a convenir'), /Efectivo/],
     ]) {
       const [q, otro, u] = await dos();
       await q.toca('venta_rapida', 'vr_bici');
@@ -68,6 +67,103 @@ sim.correr([
     await q.dice(con(M, '290000, efectivo'));
     await unaSola(q, u, 'editada');
   }],
+  ['escrita de cero, sin ninguna pregunta antes, cuando ya se vendió: lo dice, y no ofrece Confirmar', async () => {
+    for (const d of [M, `${M} talle 17`, '1 Raleigh Mojave 2.0', 'B01', `${M} negra`, `${M} rodado 29`]) for (const pago of ['300000, efectivo', '300000, a convenir', '300000, 12, cuotas', '300, efectivo']) {
+      const [q, otro, u] = await dos();
+      await vende(otro);
+      await q.toca('venta_rapida', 'vr_bici');
+      await q.dice(con(d, pago));
+      await unaSola(q, u, `${d}, ${pago}`);
+    }
+  }],
+  ['...y con el nombre a medias no hay certeza: pregunta (nunca Confirmar de esa bici)', async () => {
+    for (const d of ['la mojave 2.0', 'Raleigh Mojave negra']) for (const antes of [true, false]) {
+      const [q, otro, u] = await dos();
+      await q.toca('venta_rapida', 'vr_bici');
+      if (antes) await q.dice(con(d, '300000, a convenir'));
+      const b = antes && elDe(q, /Efectivo/);
+      await vende(otro);
+      if (antes) await q.tocaCrudo(b); else await q.dice(con(d, '300000, efectivo'));
+      assert.match(q.texto(), /¿Cuál se lleva\?[^]*ya figura vendido o sin unidades/, d);
+      assert.ok(!q.botones().includes('vr_ok'), d);
+      await q.toca(elDe(q, /Es otra/));
+      assert.deepStrictEqual([sesionDe(u).estado, datosDe(u).serie], ['VR_CONF', ''], d);
+    }
+  }],
+  ['...también con otra parecida a la venta (la que nombra justo es la vendida), y un accesorio que se terminó', async () => {
+    let [q, otro, u] = await dos([bici(), bici({ numero_serie: 'B03', talle: 19 })]);
+    await vende(otro);
+    await q.toca('venta_rapida', 'vr_bici');
+    await q.dice(con(`${M} talle 17`, '300000, efectivo'));
+    await unaSola(q, u, 'la 17');
+    await q.dice(con(M, '300000, efectivo'));   // (sin el talle, calza la que queda)
+    assert.deepStrictEqual([sesionDe(u).estado, datosDe(u).serie], ['VR_CONF', 'B03']);
+    [q, , u] = await dos([bici(), acc({ stock_actual: 0 }), acc({ marca: 'Bell', modelo: 'Luz', numero_serie: 'A05' })]);
+    await q.toca('venta_rapida', 'vr_acc');
+    await q.dice('Ana, 2 Bell Casco Sport, 30000, efectivo');
+    assert.match(q.texto(), /^❌ Sin stock: <b>Bell Casco Sport<\/b> \(A01\)/);
+    assert.strictEqual(sesionDe(u).estado, 'VR_DATA');
+  }],
+  ['...pero otro modelo que no está cargado se vende igual, sin bajar el stock ("ya figura vendida" era de otra)', async () => {
+    for (const d of ['Raleigh Scout', 'Trek Fuel']) {   // (otro talle, color, serie o número de modelo: pregunta; tests/venta-sin-stock)
+      const [q, otro, u] = await dos();
+      await q.toca('venta_rapida', 'vr_bici');
+      await q.dice(con(d, '300000, a convenir'));
+      const b = elDe(q, /Efectivo/);
+      await vende(otro);
+      for (const sigue of [() => q.tocaCrudo(b), async () => { await q.toca('venta_rapida', 'vr_bici'); await q.dice(con(d, '300000, efectivo')); }]) {   // (contestando, y escrita de cero)
+        await sigue();
+        assert.deepStrictEqual([sesionDe(u).estado, datosDe(u).serie], ['VR_CONF', ''], d);
+        assert.match(q.texto(), /No bajo el stock/, d);
+      }
+    }
+  }],
+  ['lo que no es una venta sigue contestando lo suyo, aunque esa bici ya se haya vendido', async () => {
+    const [q, otro, u] = await dos();
+    await vende(otro);
+    await q.toca('venta_rapida', 'vr_bici');
+    await q.dice(con(M, '300000, la devuelve'));
+    assert.match(q.texto(), /^🤔 Parece una devolución/);
+    await q.dice('Ana');
+    assert.match(q.texto(), /^❌ Faltan datos/);
+    assert.strictEqual(sesionDe(u).estado, 'VR_DATA');
+  }],
+  ['desde la ficha y con factura: se lo dice al mandar los datos, no recién al tocar Confirmar', async () => {
+    const F = 'Ana, Calle 1, 12345678, B, 300000, ';
+    for (const [boton, ...textos] of [['vrap_B01', 'Ana, efectivo', 'Ana, trueque', 'Ana, 280000, efectivo'], ['vender_B01', `${F}Efectivo`, `${F}trueque`, `${F}12`]]) for (const texto of textos) {
+      const [q, otro, u] = await dos();
+      await q.toca(boton);
+      await vende(otro);
+      await q.dice(texto);
+      await unaSola(q, u, `${boton}: ${texto}`);
+      assert.match(sesionDe(u).estado, /_DATA$/, texto);
+    }
+    const [q, otro, u] = await dos();   // (y si la venden mientras contesta una pregunta, al contestarla)
+    await q.toca('vrap_B01');
+    await q.dice('Ana, trueque');
+    const b = elDe(q, /Efectivo/);
+    await vende(otro);
+    await q.tocaCrudo(b);
+    await unaSola(q, u, 'la pregunta de la ficha');
+  }],
+  ['desde la ficha, si la fila ya no está, o hay otra con la misma serie a la venta, sigue como siempre', async () => {
+    const { cache } = require('./ayudas');
+    for (const cambia of [() => { cache.stock = cache.stock.filter(p => p.numero_serie !== 'B01'); }, () => { cache.stock.unshift({ ...cache.stock.find(p => p.numero_serie === 'B01'), stock_actual: 0 }); }]) {
+      const [q, , u] = await dos();
+      await q.toca('vrap_B01');
+      cambia();
+      await q.dice('Ana, efectivo');
+      assert.strictEqual(sesionDe(u).estado, 'VRAP_CONF');
+    }
+    const [q, , u] = await dos([bici(), bici({ numero_serie: 'B03' })]);   // (y en el menú, la que eligió es la que queda, no la vendida con su misma serie)
+    await q.toca('venta_rapida', 'vr_bici');
+    await q.dice(con(M, '300000, efectivo'));
+    const b = elDe(q, /n\.º B01/);
+    cache.stock.unshift({ ...cache.stock.find(p => p.numero_serie === 'B01'), stock_actual: 0 });
+    await q.tocaCrudo(b);
+    assert.deepStrictEqual([sesionDe(u).estado, datosDe(u).serie], ['VR_CONF', 'B01']);
+    assert.match(q.texto(), /Bajo 1 de /);
+  }],
   ['con los dos en Confirmar, uno después del otro o a la vez, se vende una', async () => {
     for (const aLaVez of [false, true]) {
       const [q, otro] = await dos();
@@ -81,7 +177,7 @@ sim.correr([
       assert.deepStrictEqual([ventas(), stockDe('B01')], [1, 0]);
     }
   }],
-  ['lo que sigue a la venta se vende igual: otra bici, la que queda de dos iguales, o "Ninguna: no bajes el stock"', async () => {
+  ['lo que sigue a la venta se vende igual: otra bici, la que queda de dos iguales, o "Es otra: registrala sin bajar el stock"', async () => {
     let [q, otro, u] = await dos();
     await q.toca('venta_rapida', 'vr_bici');
     await q.dice(con(M, '300000, a convenir'));
@@ -104,7 +200,7 @@ sim.correr([
     [q, otro, u] = await dos();
     await q.toca('venta_rapida', 'vr_bici');
     await q.dice(con(`${M} talle 19`, '300000, efectivo'));
-    const ninguna = elDe(q, /Ninguna/);
+    const ninguna = elDe(q, /Es otra/);
     await vende(otro);
     await q.tocaCrudo(ninguna);
     assert.deepStrictEqual([sesionDe(u).estado, datosDe(u).serie], ['VR_CONF', '']);
