@@ -153,6 +153,16 @@ sim.correr([
     assert.deepStrictEqual(bajo(q), ['VR_CONF', 'A01', 1, '12500.50']);
     for (const [escrito, precio] of [['son 12500', '12500'], ['Son $ 12.500', '12500'], ['son 12 mil', '12000']]) assert.deepStrictEqual(bajo(await venta('vr_acc', `Ana, casco sport bell, ${escrito}, efectivo`)), ['VR_CONF', 'A01', 1, precio], escrito);
   }],
+  ['...y desde la ficha se entiende igual que sin el "son" (contestaba «No entiendo «50»: se vende una sola unidad», 23/12/2026)', async () => {
+    for (const t of ['Ana, son 12.500,50, efectivo', 'Ana, Son $ 12.500,50, efectivo', 'Ana, son 12.500,50 efectivo']) {
+      const q = await abrir('vrap_A01');
+      await q.dice(t);
+      assert.match(q.texto(), /¿Cuál es el precio\?/, t);
+      await q.toca(q.botones()[0]);
+      const { precio, forma_pago } = datosDe(q.u);
+      assert.deepStrictEqual([sesionDe(q.u).estado, Number(precio), forma_pago], ['VRAP_CONF', 12500.5, 'efectivo'], t);
+    }
+  }],
   ['"son 3" en un campo que no es el suyo es una cantidad que no se sabe dónde va: se pregunta, nunca se pierde callada', async () => {
     for (const [t, son] of [['Ana, casco sport bell, 30000, efectivo, son 3', 'son 3'], ['Ana, casco sport bell, 30000, son 2, efectivo', 'son 2'], ['Ana, casco sport bell, son 2, 15000, efectivo', 'son 2'],
       ['Ana, son 2, casco sport bell, 30000, efectivo', 'son 2'], ['son 2 cascos, casco sport bell, 15000, efectivo', 'son 2 cascos'], ['Ana, casco sport bell, 15000 cada uno, son 2, efectivo', 'son 2'],

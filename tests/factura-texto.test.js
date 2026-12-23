@@ -46,6 +46,8 @@ sim.correr([
   ['...ni en una bici escrita con espacios despues de las comas, si solo esa coma esta pegada ("150.000,20" eran $150.000 y rodado 20)', () => {
     for (const tipo of ['bicicleta', 'cuadro']) assert.deepStrictEqual(lee(`${tipo}, Raleigh, Scout, 2, 150.000,20`),
       [null, 'no sé si 20 son los centavos o el rodado: con un espacio adelante (150.000, 20) es el rodado; con una coma al final (150.000,20,) son centavos', '']);
+    for (const linea of ['bicicleta, Raleigh, Scout, 2,150.000,20', 'bicicleta,Raleigh, Scout,2,150.000,20', 'cuadro, Raleigh, Scout,2,150.000,20']) assert.match(lee(linea)[1], /^no sé si 20 son los centavos o el rodado/, linea);   // (tambien con la coma de antes del precio pegada, 23/12/2026)
+    bien('bicicleta,Raleigh,Scout,2,150.000,20', 2, '150000', '20');   // (con TODAS pegadas sigue siendo el rodado)
     bien('bicicleta, Raleigh, Scout, 2, 150.000,20,', 2, '150000,20', '');
     bien('bicicleta, Raleigh, Scout, 2, 150.000,20, 26', 2, '150000,20', '26');
     bien('bicicleta, Raleigh, Scout, 2, 150.000, 20', 2, '150000', '20');

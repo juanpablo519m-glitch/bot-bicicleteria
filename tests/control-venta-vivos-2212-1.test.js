@@ -119,13 +119,13 @@ sim.correr([
   }],
 
   ['los centavos pegados a la forma de pago se separan, con o sin espacios, "$", "son" o millones', () => {
-    for (const t of ['Ana,14000,50 efectivo', 'Ana, $ 14000,50 efectivo', 'Ana, 1.400.000,50 efectivo']) {
+    for (const t of ['Ana,14000,50 efectivo', 'Ana, $ 14000,50 efectivo', 'Ana, 1.400.000,50 efectivo', 'Ana, son 14000,50 efectivo', 'Ana, son  14000,50 efectivo']) {
       const r = ficha(t);
       assert.match(decir(r), /¿Cuál es el precio\?/, t);
       assert.ok(r.opciones.every(o => !/50 efectivo/.test(o.texto)), `${t}: ${JSON.stringify(r.opciones)}`);
     }
-    // Sin nombre, o con "son" adelante, los centavos quedan sueltos y se pide escribirlo de nuevo (no se guarda nada).
-    for (const t of ['15000,50 efectivo', 'Ana, son 14000,50 efectivo', 'Ana, son  14000,50 efectivo']) suelto(ficha(t), '50');
+    // Sin nombre, los centavos quedan sueltos y se pide escribirlo de nuevo (no se guarda nada). (Con "son" adelante pasaba lo mismo hasta el 23/12/2026: o478)
+    suelto(ficha('15000,50 efectivo'), '50');
   }],
   ['lo que sigue a los centavos queda separado por una coma y un solo espacio', () => {
     assert.deepStrictEqual(menu('Ana, Bell Casco Sport, 14000,50  efectivo'), { texto: 'Ana, Bell Casco Sport, 14000,50, efectivo' });

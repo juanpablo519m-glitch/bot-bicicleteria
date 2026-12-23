@@ -33,6 +33,7 @@ const llamadas = [];       // todo lo que se le pidio a la "red": { metodo, url,
 const telegram = { enviados: [], webhook: null, secreto: null, transcripcion: '', ocr: '[]' };
 const fallarLectura = new Set();   // hojas cuya proxima lectura falla (para simular a Google caido)
 const columnasMax = {};            // hoja -> cuantas columnas tiene la pestana (sin nada: todas). Escribir mas alla falla como en Google ("exceeds grid limits")
+const bandas = {};                 // hoja -> sus bandas de colores alternados, como las da Google: [{ bandedRangeId, range }]
 let enVuelo = 0;           // pedidos hechos y todavia sin contestar
 let enVueloLento = 0;      // (de esos, los que esperan un reloj real: ver `responder`)
 
@@ -77,6 +78,30 @@ function borrar(a1) {
   const r = rango(a1), filas = hojas[r.hoja] || [];
   for (let f = r.f0; f <= Math.min(filas.length, r.f1); f++)
     for (let c = r.c0; c <= r.c1; c++) if (filas[f - 1]) filas[f - 1][c] = '';
+}
+
+/** Una banda de colores cuando se mueve una fila, como Google (medido contra el de verdad, 23/12/2026): la fila que entra justo en el borde de arriba la EMPUJA (no queda adentro). */
+function correrBanda(range, desde, cuantas, hasta) {
+  const sacadas = i => i - Math.max(0, Math.min(i, desde + cuantas) - desde);
+  const a = sacadas(range.startRowIndex), b = sacadas(range.endRowIndex);
+  range.startRowIndex = hasta <= a ? a + cuantas : a;
+  range.endRowIndex = hasta < b ? b + cuantas : b;
+}
+/** Mover filas ENTERAS, como Google: destinationIndex cuenta la hoja de ANTES de sacarlas. (sheetId: el lugar de la hoja, como lo dan las propiedades) */
+function moverFilas({ source: { sheetId, dimension, startIndex, endIndex }, destinationIndex }) {
+  const filas = Object.values(hojas)[sheetId];
+  if (!filas || dimension !== 'ROWS') throw new Error('moveDimension que el simulador no entiende');
+  while (filas.length < endIndex) filas.push([]);
+  const van = filas.splice(startIndex, endIndex - startIndex);
+  const hasta = destinationIndex > startIndex ? destinationIndex - van.length : destinationIndex;
+  filas.splice(hasta, 0, ...van);
+  for (const b of bandas[Object.keys(hojas)[sheetId]] || []) correrBanda(b.range, startIndex, van.length, hasta);
+}
+/** Volver a poner una banda en su rango (lo unico que el bot le cambia). */
+function ponerBanda({ bandedRange: { bandedRangeId, range }, fields }) {
+  const banda = Object.values(bandas).flat().find(b => b.bandedRangeId === bandedRangeId);
+  if (!banda || fields !== 'range') throw new Error('updateBanding que el simulador no entiende');
+  banda.range = { ...range };
 }
 
 // Un pedido "normal" (la demora de siempre, o menos) se contesta en el proximo turno del ciclo de eventos (setImmediate), sin
@@ -125,8 +150,11 @@ function atender(metodo, url, body) {
   if (/drive\/v3\/files\/[^/]+\/permissions/.test(url)) return responder(() => ({ id: 'permiso-de-prueba' }));
   if (url.includes('api.telegram.org/file/')) return responder(() => Buffer.from('foto de prueba'));
   if (url.includes('sheets.googleapis.com')) {
+    if (url.includes('?fields=sheets(properties,bandedRanges)')) return responder(() => ({   // (Google no manda bandedRanges en una hoja sin bandas)
+      sheets: Object.keys(hojas).map((title, sheetId) => ({ properties: { title, sheetId }, ...(bandas[title] && { bandedRanges: JSON.parse(JSON.stringify(bandas[title])) }) })),
+    }));
     if (url.includes('?fields=sheets.properties')) return responder(() => ({ sheets: Object.keys(hojas).map((title, sheetId) => ({ properties: { title, sheetId } })) }));
-    if (/:batchUpdate$/.test(url) && !url.includes('/values')) return responder(() => ({}));   // formato (colores, merges)
+    if (/:batchUpdate$/.test(url) && !url.includes('/values')) return responder(() => { for (const r of body.requests) { if (r.moveDimension) moverFilas(r.moveDimension); if (r.updateBanding) ponerBanda(r.updateBanding); } return {}; }, demora.escritura);   // lo demas es formato (colores, merges)
     if (url.endsWith('/values:batchUpdate')) return responder(() => {
       for (const d of body.data) escribir(d.range, d.values, body.valueInputOption);
       return { totalUpdatedCells: body.data.reduce((n, d) => n + d.values.flat().length, 0) };
@@ -210,6 +238,7 @@ async function planilla(datos) {
   diferidos.length = 0;
   fallarLectura.clear();
   for (const k of Object.keys(columnasMax)) delete columnasMax[k];
+  for (const k of Object.keys(bandas)) delete bandas[k];
   demora.lectura = demora.escritura = DEMORA;
   state.cacheReady = false;
   state.sesionesCargadas = false;
@@ -284,6 +313,6 @@ function correr(pruebas) {
 }
 
 module.exports = {
-  hojas, llamadas, telegram, fallarLectura, columnasMax, demora, planilla, filas, esperarRed, esperarQue, lecturasDe, correrDiferidos,
+  hojas, llamadas, telegram, fallarLectura, columnasMax, bandas, demora, planilla, filas, esperarRed, esperarQue, lecturasDe, correrDiferidos,
   texto, boton, botonCrudo, mensaje, mensajesA, ultimo, botonesDe, correr,
 };

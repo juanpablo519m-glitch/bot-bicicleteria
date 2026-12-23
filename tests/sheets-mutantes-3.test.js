@@ -10,7 +10,7 @@ const fila = (o) => S.HEADERS.STOCK.map((h) => (o[h] === undefined ? '' : o[h]))
 const stockDe = (...xs) => xs.map((x, i) => ({ _rowNum: i + 2, ...x }));
 
 dorados('sheets-mutantes-3', [
-  ['ordenar STOCK: cuadros al final, la marca con mas productos primero, despues marca, modelo de la Z a la A y precio de mayor a menor; las filas se rellenan o se cortan al ancho; las vacias del medio se descartan', async (g) => {
+  ['ordenar STOCK: cuadros al final, la marca con mas productos primero, despues marca, modelo de la Z a la A y precio de mayor a menor; cada fila se mueve entera, sin reescribirla; las vacias del medio quedan al final', async (g) => {
     await g.planilla({ STOCK: [] });
     sim.hojas.STOCK.length = 1;
     sim.hojas.STOCK.push(
@@ -44,7 +44,7 @@ dorados('sheets-mutantes-3', [
     g.hojas('STOCK');
   }],
 
-  ['ordenar STOCK con lo que Google manda crudo: una fila con SOLO nulos o vacios se descarta, con un dato queda; las cortas se rellenan con vacios y las largas se cortan al ancho', async (g) => {
+  ['ordenar STOCK con lo que Google manda crudo: una fila con SOLO nulos o vacios va al final, con un dato se ordena; las cortas y las largas se mueven enteras', async (g) => {
     await g.planilla({ STOCK: [] });
     const ancho = S.HEADERS.STOCK.length;
     const get = axios.get;
