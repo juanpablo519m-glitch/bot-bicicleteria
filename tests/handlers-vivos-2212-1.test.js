@@ -70,15 +70,16 @@ sim.correr([
     assert.strictEqual(estado(u), 'WAIT_REJ_CONF');
     assert.strictEqual(estadoDelMov('MOV-2'), 'pendiente');
   }],
-  ['un alta vieja a medias que no se entiende se termina sin preguntar nada, sin agregar a nadie, y se puede escribir de nuevo', async () => {
+  ['un alta vieja a medias que no se entiende se termina sin preguntar nada, sin agregar a nadie, y se empieza de nuevo desde Admin', async () => {
     const u = admin();
     await armar(u, { SESIONES: [sesion(u, 'ADM_USER', { op: operacion('ADM_USER', '', 'cancelar') })] });
     const q = como(u);
     await q.toca('op_terminar');
     assert.strictEqual(q.texto(), 'No entendí los datos de ese usuario y no lo agregué. Empezá de nuevo desde ⚙️ Admin.');
     assert.strictEqual(sim.filas('USUARIOS').length, 2);
-    assert.strictEqual(estado(u), 'ADM_USER');
+    assert.strictEqual(estado(u), '');   // (lo que escriba ahora no es un alta: el mensaje dice "Empezá de nuevo")
     assert.ok(!datosDe(u).op);
+    await q.toca('adm_user');
     await q.dice('555,Beto,operador');
     assert.match(q.texto(), /¿Le doy acceso al bot a <b>Beto<\/b>/);
   }],

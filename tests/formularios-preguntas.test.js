@@ -290,5 +290,6 @@ sim.correr([
     assert.strictEqual(q.texto(), 'No entendí los datos de ese usuario y no lo agregué. Empezá de nuevo desde ⚙️ Admin.');
     assert.strictEqual(sim.filas('USUARIOS').length, 2);
     assert.ok(!datosDe(u).op);
+    assert.strictEqual(estado(u), '');
   }],
 ]);

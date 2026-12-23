@@ -83,7 +83,7 @@ function borrar(a1) {
 /** Una banda de colores cuando se mueve una fila, como Google (medido contra el de verdad, 23/12/2026): la fila que entra justo en el borde de arriba la EMPUJA (no queda adentro). */
 function correrBanda(range, desde, cuantas, hasta) {
   const sacadas = i => i - Math.max(0, Math.min(i, desde + cuantas) - desde);
-  const a = sacadas(range.startRowIndex), b = sacadas(range.endRowIndex);
+  const a = sacadas(range.startRowIndex || 0), b = sacadas(range.endRowIndex);
   range.startRowIndex = hasta <= a ? a + cuantas : a;
   range.endRowIndex = hasta < b ? b + cuantas : b;
 }
@@ -97,10 +97,12 @@ function moverFilas({ source: { sheetId, dimension, startIndex, endIndex }, dest
   filas.splice(hasta, 0, ...van);
   for (const b of bandas[Object.keys(hojas)[sheetId]] || []) correrBanda(b.range, startIndex, van.length, hasta);
 }
-/** Volver a poner una banda en su rango (lo unico que el bot le cambia). */
+/** Volver a poner una banda en su rango (lo unico que el bot le cambia). Como Google, no deja que quede arriba de otra: dos bandas pegadas se reponen de arriba para abajo. */
 function ponerBanda({ bandedRange: { bandedRangeId, range }, fields }) {
   const banda = Object.values(bandas).flat().find(b => b.bandedRangeId === bandedRangeId);
   if (!banda || fields !== 'range') throw new Error('updateBanding que el simulador no entiende');
+  const sePisan = (a, b) => (a.startRowIndex || 0) < b.endRowIndex && (b.startRowIndex || 0) < a.endRowIndex && a.startColumnIndex < b.endColumnIndex && b.startColumnIndex < a.endColumnIndex;
+  if (Object.values(bandas).flat().some(b => b !== banda && b.range.sheetId === range.sheetId && sePisan(b.range, range))) throw new Error('simulador: 400, esa banda pisa a otra');
   banda.range = { ...range };
 }
 

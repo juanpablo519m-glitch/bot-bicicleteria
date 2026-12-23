@@ -36,7 +36,8 @@ sim.correr([
     const trek = [S({ marca: 'Trek', modelo: 'Marlin 5', numero_serie: 'B02' })];
     assert.strictEqual(buscar('trek marlin', trek), '|B02');
     assert.strictEqual(buscar('marlin 5', trek), '|B02');
-    for (const t of ['trek', 'marlin', 'trek 5', 'giant talon']) assert.strictEqual(buscar(t, trek), '|', t);
+    assert.strictEqual(buscar('marlin', trek), '|B02');   // (el modelo a medias: venta-modelo-suelto)
+    for (const t of ['trek', 'trek 5', 'giant talon']) assert.strictEqual(buscar(t, trek), '|', t);
   }],
   ['el número del principio es la cantidad, o parte del nombre', () => {
     const guantes = [acc({ marca: '100 Percent', modelo: 'Guante', numero_serie: 'A09' })];

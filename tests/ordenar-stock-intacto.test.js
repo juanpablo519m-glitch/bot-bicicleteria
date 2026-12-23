@@ -77,9 +77,9 @@ sim.correr([
 
   ['las bandas de colores quedan en las filas de siempre, en el mismo pedido que mueve; las de otra hoja no se tocan', async () => {
     await armar();
-    const banda = (bandedRangeId, startRowIndex, endRowIndex) => ({ bandedRangeId, range: { sheetId: Object.keys(sim.hojas).indexOf('STOCK'), startRowIndex, endRowIndex, startColumnIndex: 0, endColumnIndex: 20 } });
+    const banda = (bandedRangeId, startRowIndex, endRowIndex, hoja = 'STOCK') => ({ bandedRangeId, range: { sheetId: Object.keys(sim.hojas).indexOf(hoja), startRowIndex, endRowIndex, startColumnIndex: 0, endColumnIndex: 20 } });
     sim.bandas.STOCK = [banda(77, 1, 4), banda(78, 4, 500)];
-    sim.bandas.USUARIOS = [banda(79, 1, 9)];
+    sim.bandas.USUARIOS = [banda(79, 1, 9, 'USUARIOS')];
     const antes = JSON.stringify(sim.bandas);
     assert.ok((await movidas()).length);
     const pedidos = sim.llamadas.filter(l => l.body && (l.body.requests || []).some(r => r.moveDimension || r.updateBanding));
@@ -88,6 +88,31 @@ sim.correr([
     assert.deepStrictEqual(pedidos[0].body.requests.filter(r => r.updateBanding).map(r => r.updateBanding.bandedRange.bandedRangeId), [77, 78]);
     assert.deepStrictEqual(await movidas(), []);
     assert.ok(!sim.llamadas.some(l => /bandedRanges/.test(l.url)), 'ya ordenado no pregunta por las bandas');
+  }],
+
+  ['dos bandas pegadas vuelven a su lugar aunque Google las diga en otro orden, o una arranque en la primera fila de la hoja (sin su numero)', async () => {
+    const banda = (bandedRangeId, startRowIndex, endRowIndex, desdeCol = 0) => ({ bandedRangeId,
+      range: { sheetId: Object.keys(sim.hojas).indexOf('STOCK'), ...(startRowIndex && { startRowIndex }), endRowIndex, startColumnIndex: desdeCol, endColumnIndex: desdeCol + 10 } });
+    for (const primera of [1, 0]) {
+      await armar();
+      sim.bandas.STOCK = [banda(79, 5, 500), banda(78, 3, 5), banda(77, primera, 3), banda(76, 2, 9, 10)];
+      const antes = JSON.stringify(sim.bandas), filas = foto();
+      assert.ok((await movidas()).length);
+      const pedido = sim.llamadas.find(l => l.body && l.body.requests).body.requests;
+      assert.deepStrictEqual(pedido.filter(r => r.updateBanding).map(r => r.updateBanding.bandedRange.bandedRangeId), [77, 76, 78, 79]);
+      assert.strictEqual(JSON.stringify(sim.bandas), antes);
+      assert.deepStrictEqual(foto(), filas);
+      assert.deepStrictEqual(sim.filas('STOCK').map(f => f.marca), ['Alfa', 'Alfa', 'Beta', 'Beta', 'Zeta']);
+    }
+  }],
+
+  ['la fila de los titulos no se mueve nunca: un total escrito ahi, con la columna entera (F:F), queda igual', async () => {
+    await armar();
+    sim.hojas.STOCK[0][23] = '=SUM(F:F)';
+    const titulos = JSON.stringify(sim.hojas.STOCK[0]), van = await movidas();
+    assert.ok(van.length);
+    for (const m of van) assert.ok(m.source.startIndex > m.destinationIndex && m.destinationIndex >= 1, JSON.stringify(m));
+    assert.strictEqual(JSON.stringify(sim.hojas.STOCK[0]), titulos);
   }],
 
   ['una fila vacia del medio baja al final, sin llevarse ni pisar nada', async () => {

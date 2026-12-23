@@ -108,6 +108,7 @@ sim.correr([
       await q.dice(`Ana, ${texto}`);
       assert.ok(q.botones().length > 1, paso);   // (le pregunta algo, o llega a Confirmar)
       Object.assign(cache.stock[0], YA, { ultima_actualizacion: `${AYER} ${hora}` });
+      sesionDe(q.u).datos = JSON.stringify({ ...datosDe(q.u), vistas: undefined });   // (aca manda la hora: lo que la charla vio a la venta, en venta-en-cero-a-mano)
       await sigue(q);
       assert.strictEqual(sesionDe(q.u).estado, estado, `${paso}, vendida ${hora}`);
       if (estado === 'VR_DATA') assert.match(q.texto(), CUAL, paso);

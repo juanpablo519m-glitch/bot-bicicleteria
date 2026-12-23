@@ -156,8 +156,8 @@ sim.correr([
     const r = factura('Juan del Taller, Calle 1, 12345678, B, 300000 perdón 280000, efectivo');
     assert.strictEqual(r.opciones && r.opciones.length, 2, decir(r));
   }],
-  ['factura: si el domicilio o el documento traen algo raro, no se ofrecen botones de precio', () => {
-    for (const t of ['Ana, Pasaje del Taller 5, 12345678, B, 300000 perdón 280000, efectivo', 'Ana, Calle 1, 12345678 anulado, B, 300000 perdón 280000, efectivo']) {
+  ['factura: si el domicilio trae una corrección, o el documento algo raro, no se ofrecen botones de precio', () => {
+    for (const t of ['Ana, Calle 1 digo 5, 12345678, B, 300000 perdón 280000, efectivo', 'Ana, Calle 1, 12345678 anulado, B, 300000 perdón 280000, efectivo']) {
       const r = factura(t);
       assert.match(decir(r), /^🤔 /, t);
       sinPrecios(r, t);
